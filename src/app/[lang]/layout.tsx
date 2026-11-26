@@ -96,6 +96,11 @@ export default async function RootLayout({ children, params }: Props) {
                   '@type': 'ImageObject',
                   url: 'https://www.moliosempire.com/og-image.png',
                 },
+                sameAs: [
+                  'https://www.instagram.com/moliosempire0/',
+                  'https://www.facebook.com/MOLIOSEMPIRO',
+                  'https://www.tiktok.com/@MOLIOSEMPIRE',
+                ],
               },
             }),
           }}

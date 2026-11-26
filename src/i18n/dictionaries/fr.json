@@ -2,13 +2,13 @@
   "meta": {
     "siteName": "Molios Empire",
     "title": "🐴 Molios Empire | Votre réseau social",
-    "description": "Partagez vos idées et vos photos, retrouvez vos amis sur Molios Empire. Une plateforme sociale moderne et rapide.",
+    "description": "Partagez publications, rejoignez des groupes et discutez en direct sur Molios Empire — le réseau social arabe né au Maroc, disponible en français, en anglais et en arabe.",
     "locale": "fr_MA",
-    "homeTitle": "🐴 Molios Empire | Votre réseau social",
+    "homeTitle": "Molios Empire | Réseau social arabe du Maroc et de la diaspora",
     "helpTitle": "🐴 Centre d'aide | Molios Empire — FAQ et guides",
-    "aboutTitle": "🐴 À propos | Molios Empire — Le réseau social né au Maroc",
+    "aboutTitle": "À propos de Molios Empire | Un réseau social arabe né au Maroc",
     "pricingTitle": "Tarifs et offres | Molios Empire — Gratuit et Premium",
-    "blogTitle": "🐴 Blog | Molios Empire — Marketing et e-commerce"
+    "blogTitle": "Blog | Molios Empire — Marketing, e-commerce et croissance"
   },
   "nav": {
     "pages": "Pages",
@@ -160,18 +160,18 @@
     "readMinutes": "min de lecture"
   },
   "metaExtra": {
-    "landingTitle": "Molios Empire B2B | La communauté e-commerce du Maroc",
-    "landingDescription": "Rejoignez la plus grande communauté arabe du e-commerce au Maroc : boutiques, marketing, soutien et conseils.",
+    "landingTitle": "Molios Empire B2B | Communauté e-commerce des entrepreneurs marocains",
+    "landingDescription": "Rejoignez une communauté de commerçants et de créateurs au Maroc : fournisseurs fiables, conseils marketing et stratégies éprouvées.",
     "campaignTitle": "Campagne de croissance gratuite | Molios Empire",
     "campaignDescription": "Une campagne de croissance 100 % gratuite — parrainages, défi contenu et communauté de commerçants. Sans publicité.",
     "newsletterTitle": "Newsletter | Molios Empire",
-    "newsletterDescription": "Inscrivez-vous à la newsletter de Molios Empire — e-commerce, marketing digital et croissance au Maroc, chaque semaine.",
+    "newsletterDescription": "Conseils hebdomadaires en e-commerce et marketing digital pour le Maroc et la communauté marocaine dans le monde.",
     "privacyTitle": "Politique de confidentialité | Molios Empire",
     "privacyDescription": "Politique de confidentialité de Molios Empire — comment nous collectons, utilisons et protégeons vos données.",
     "termsTitle": "Conditions d'utilisation | Molios Empire",
     "termsDescription": "Conditions d'utilisation de Molios Empire — les règles qui encadrent la plateforme.",
     "groupsTitle": "Groupes | Molios Empire",
-    "groupsDescription": "Découvrez les groupes Molios Empire et rejoignez la communauté des commerçants et créateurs marocains. Créez votre propre groupe."
+    "groupsDescription": "Découvrez les groupes Molios Empire et échangez avec les commerçants et créateurs marocains, où qu'ils soient. Créez votre propre groupe."
   },
   "home": {
     "loading": "Chargement..."

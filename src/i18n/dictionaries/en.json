@@ -2,13 +2,13 @@
   "meta": {
     "siteName": "Molios Empire",
     "title": "🐴 Molios Empire | Your social network",
-    "description": "Share ideas, photos and connect with friends on Molios Empire. A modern, fast social platform.",
+    "description": "Share posts, join groups and message instantly on Molios Empire — the Arabic social network built for Morocco, North Africa and the diaspora. Available in English, French and Arabic.",
     "locale": "en_US",
-    "homeTitle": "🐴 Molios Empire | Your social network",
+    "homeTitle": "Molios Empire | Arabic Social Network for Morocco & Beyond",
     "helpTitle": "🐴 Help Center | Molios Empire — FAQs and guides",
-    "aboutTitle": "🐴 About us | Molios Empire — The social network built in Morocco",
+    "aboutTitle": "About Molios Empire | A Global Arabic Social Network from Morocco",
     "pricingTitle": "Pricing & plans | Molios Empire — Free and Premium",
-    "blogTitle": "🐴 Blog | Molios Empire — Marketing and e-commerce"
+    "blogTitle": "Blog | Molios Empire — Marketing, E-commerce & Growth"
   },
   "nav": {
     "pages": "Pages",
@@ -160,18 +160,18 @@
     "readMinutes": "min read"
   },
   "metaExtra": {
-    "landingTitle": "Molios Empire B2B | Morocco's e-commerce community",
-    "landingDescription": "Join the largest Arabic e-commerce community in Morocco: stores, marketing, support and tips.",
+    "landingTitle": "Molios Empire B2B | E-commerce Community for Moroccan Entrepreneurs",
+    "landingDescription": "Join a community of merchants and creators in Morocco: trusted suppliers, marketing tips and proven growth strategies.",
     "campaignTitle": "Free growth campaign | Molios Empire",
     "campaignDescription": "A 100% free growth campaign — referrals, content challenge and a merchant community. No ads.",
     "newsletterTitle": "Newsletter | Molios Empire",
-    "newsletterDescription": "Subscribe to the Molios Empire newsletter — e-commerce, digital marketing and growth tips in Morocco, every week.",
+    "newsletterDescription": "Weekly e-commerce and digital marketing tips for Morocco and the global Moroccan community.",
     "privacyTitle": "Privacy policy | Molios Empire",
     "privacyDescription": "Molios Empire's privacy policy — how we collect, use and protect your data.",
     "termsTitle": "Terms of use | Molios Empire",
     "termsDescription": "Molios Empire's terms of use — the rules governing use of the platform.",
     "groupsTitle": "Groups | Molios Empire",
-    "groupsDescription": "Discover Molios Empire groups and join Moroccan merchants and creators. Create your own group."
+    "groupsDescription": "Discover Molios Empire groups and connect with Moroccan merchants, creators and the diaspora. Create your own group."
   },
   "home": {
     "loading": "Loading..."
