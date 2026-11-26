@@ -217,7 +217,7 @@ export default function Groups() {
                   </button>
                 ) : (
                   <button onClick={() => joinGroup(selectedGroup)} className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition text-sm">
-                    <UserPlus size={16} /> {selectedGroup?.is_paid && Number(selectedGroup?.price) > 0 ? `{tr("انضمام بـ")} ${selectedGroup.price} ${selectedGroup.currency || 'MAD'}` : tr("انضمام")}
+                    <UserPlus size={16} /> {selectedGroup?.is_paid && Number(selectedGroup?.price) > 0 ? `${tr("انضمام بـ")} ${selectedGroup.price} ${selectedGroup.currency || 'MAD'}` : tr("انضمام")}
                   </button>
                 )}
               </div>

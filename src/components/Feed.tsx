@@ -6,6 +6,7 @@ import { localeOf } from '@/i18n'
 import { createClient } from '@/utils/supabase/client'
 import { Send, MessageCircle, Image as ImageIcon, X, UserPlus, Check, User, Search, Moon, Sun, Trash2, Bell, Loader, Share2, Pencil, Save, Bookmark, ThumbsUp, Heart, Plus, ChevronLeft, ChevronRight, BellOff, BellRing, Ban, Hash, Reply, RefreshCw, Users, BarChart3, Vote, FileText, TrendingUp, Activity, Globe, Rocket } from 'lucide-react'
 import Link from '@/components/LocaleLink'
+import { useT } from '@/i18n/useT'
 
 export default function Feed() {
   const [user, setUser] = useState<any>(null)
@@ -307,6 +308,7 @@ export default function Feed() {
   }
 
   const t = translations[language]
+  const uiT = useT()
 
   useEffect(() => {
 
@@ -598,11 +600,11 @@ export default function Feed() {
   const handleBlock = async (targetUserId: string) => {
     if (!user || targetUserId === user.id) return
     if (blockedUsers.has(targetUserId)) {
-      if (!confirm(language === 'ar' ? 'واش متأكد بغيتي تلغي الحظر؟' : 'Are you sure you want to unblock?')) return
+      if (!confirm(language === 'ar' ? 'واش متأكد بغيتي تلغي الحظر؟' : language === 'fr' ? 'Voulez-vous vraiment lever le blocage ?' : 'Are you sure you want to unblock?')) return
       await supabase.from('blocks').delete().eq('blocker_id', user.id).eq('blocked_id', targetUserId)
       setBlockedUsers(prev => { const next = new Set(prev); next.delete(targetUserId); return next })
     } else {
-      if (!confirm(language === 'ar' ? 'واش متأكد بغيتي تحظر هاد المستخدم؟' : 'Are you sure you want to block this user?')) return
+      if (!confirm(language === 'ar' ? 'واش متأكد بغيتي تحظر هاد المستخدم؟' : language === 'fr' ? 'Voulez-vous vraiment bloquer cet utilisateur ?' : 'Are you sure you want to block this user?')) return
       await supabase.from('blocks').insert({ blocker_id: user.id, blocked_id: targetUserId })
       setBlockedUsers(prev => new Set(prev).add(targetUserId))
       if (following.has(targetUserId)) {
@@ -636,7 +638,7 @@ export default function Feed() {
 
   const createPoll = async (postId: string) => {
     if (!pollQuestion.trim() || pollOptions.filter(o => o.trim()).length < 2) {
-      alert(language === 'ar' ? 'خاص السؤال و 2 خيارات على الأقل' : 'Question and at least 2 options are required')
+      alert(language === 'ar' ? 'خاص السؤال و 2 خيارات على الأقل' : language === 'fr' ? 'Une question et au moins 2 options sont requises' : 'Question and at least 2 options are required')
       return null
     }
     const expiresAt = new Date(Date.now() + pollDuration * 60 * 60 * 1000).toISOString()
@@ -756,21 +758,21 @@ export default function Feed() {
   }
 
   const handleDeletePost = async (postId: string) => {
-    if (!confirm(language === 'ar' ? 'واش متأكد بغيتي تحيد هاد المنشور؟' : 'Are you sure you want to delete this post?')) return
+    if (!confirm(language === 'ar' ? 'واش متأكد بغيتي تحيد هاد المنشور؟' : language === 'fr' ? 'Voulez-vous vraiment supprimer cette publication ?' : 'Are you sure you want to delete this post?')) return
     const { error } = await supabase.from('posts').delete().eq('id', postId)
     if (!error) await fetchPosts(true)
     else alert('Error deleting: ' + error.message)
   }
 
   const handleDeleteComment = async (commentId: string) => {
-    if (!confirm(language === 'ar' ? 'واش متأكد بغيتي تحيد هاد التعليق؟' : 'Are you sure you want to delete this comment?')) return
+    if (!confirm(language === 'ar' ? 'واش متأكد بغيتي تحيد هاد التعليق؟' : language === 'fr' ? 'Voulez-vous vraiment supprimer ce commentaire ?' : 'Are you sure you want to delete this comment?')) return
     const { error } = await supabase.from('comments').delete().eq('id', commentId)
     if (!error) await fetchPosts(true)
     else alert('Error deleting: ' + error.message)
   }
 
   const handleDeleteReply = async (replyId: string) => {
-    if (!confirm(language === 'ar' ? 'واش متأكد بغيتي تحيد هاد الرد؟' : 'Are you sure you want to delete this reply?')) return
+    if (!confirm(language === 'ar' ? 'واش متأكد بغيتي تحيد هاد الرد؟' : language === 'fr' ? 'Voulez-vous vraiment supprimer cette réponse ?' : 'Are you sure you want to delete this reply?')) return
     const { error } = await supabase.from('comment_replies').delete().eq('id', replyId)
     if (!error) await fetchPosts(true)
     else alert('Error deleting: ' + error.message)
@@ -808,7 +810,7 @@ export default function Feed() {
   const handleShare = async (post: any) => {
     const shareData = { title: 'Post from Molios Empire', text: post.content.substring(0, 100) + (post.content.length > 100 ? '...' : ''), url: window.location.href }
     if (navigator.share) { try { await navigator.share(shareData) } catch (err) { console.log('Error sharing:', err) } }
-    else { navigator.clipboard.writeText(`${shareData.text}\n${shareData.url}`); alert(language === 'ar' ? 'تم نسخ رابط المنشور!' : 'Post link copied!') }
+    else { navigator.clipboard.writeText(`${shareData.text}\n${shareData.url}`); alert(language === 'ar' ? 'تم نسخ رابط المنشور!' : language === 'fr' ? 'Lien de la publication copié !' : 'Post link copied!') }
   }
 
   // 🚀 تعزيز المنشور
@@ -977,7 +979,7 @@ export default function Feed() {
 
             <Link href="/messages" className={`flex items-center gap-2 text-sm transition ${darkMode ? 'text-gray-300 hover:text-blue-400' : 'text-gray-600 hover:text-blue-600'}`}><MessageCircle size={18} /> <span className="hidden sm:inline">{t.messages}</span></Link>
             <Link href="/groups" className={`flex items-center gap-2 text-sm transition ${darkMode ? 'text-gray-300 hover:text-blue-400' : 'text-gray-600 hover:text-blue-600'}`}><Users size={18} /> <span className="hidden sm:inline">{t.groups}</span></Link>
-            <Link href="/landing" className={`flex items-center gap-2 text-sm transition ${darkMode ? 'text-gray-300 hover:text-blue-400' : 'text-gray-600 hover:text-blue-600'}`}><TrendingUp size={18} /> <span className="hidden sm:inline">{language === 'ar' ? 'المجتمع' : 'Community'}</span></Link>
+            <Link href="/landing" className={`flex items-center gap-2 text-sm transition ${darkMode ? 'text-gray-300 hover:text-blue-400' : 'text-gray-600 hover:text-blue-600'}`}><TrendingUp size={18} /> <span className="hidden sm:inline">{language === 'ar' ? 'المجتمع' : language === 'fr' ? 'Communauté' : 'Community'}</span></Link>
             <Link href="/profile" className={`flex items-center gap-2 text-sm transition ${darkMode ? 'text-gray-300 hover:text-blue-400' : 'text-gray-600 hover:text-blue-600'}`}><User size={18} /> <span className="hidden sm:inline">{t.profile}</span></Link>
           </div>
         </div>
@@ -1198,7 +1200,7 @@ export default function Feed() {
             onClick={() => ads[0].link_url && window.open(ads[0].link_url, '_blank')}
           >
             <div className="flex items-center gap-2 mb-1">
-              <span className="text-xs bg-blue-100 text-blue-600 px-2 py-0.5 rounded-full font-medium">إعلان</span>
+              <span className="text-xs bg-blue-100 text-blue-600 px-2 py-0.5 rounded-full font-medium">{uiT("إعلان")}</span>
             </div>
             <p className={`font-bold ${textPrimary}`}>{ads[0].title}</p>
             <button className="mt-2 text-sm bg-blue-600 text-white px-3 py-1.5 rounded-lg hover:bg-blue-700">{ads[0].cta || 'اكتشف المزيد'}</button>
@@ -1224,7 +1226,7 @@ export default function Feed() {
                       {post.profiles?.avatar_url ? <img src={post.profiles.avatar_url} alt="Avatar" className="w-8 h-8 rounded-full object-cover" /> : <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold">{post.profiles?.username?.[0]?.toUpperCase() || 'U'}</div>}
                       <span className={`font-bold ${textPrimary}`}>{post.profiles?.full_name || post.profiles?.username}</span>
                       {post.boosted_until && new Date(post.boosted_until) > new Date() && (
-                        <span className="text-xs bg-orange-100 text-orange-600 px-2 py-0.5 rounded-full font-medium">⭐ مميز</span>
+                        <span className="text-xs bg-orange-100 text-orange-600 px-2 py-0.5 rounded-full font-medium">{uiT("⭐ مميز")}</span>
                       )}
                     </div>
                     <div className="flex items-center gap-2">
@@ -1302,7 +1304,7 @@ export default function Feed() {
                     <button onClick={() => setShowComments({ ...showComments, [post.id]: !showComments[post.id] })} className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg transition ${textSecondary} hover:bg-gray-100 dark:hover:bg-gray-700`}><MessageCircle size={18} /> <span className="text-sm">{post.comments?.length || 0} {t.comments}</span></button>
                     <button onClick={() => handleShare(post)} className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg transition ${textSecondary} hover:bg-gray-100 dark:hover:bg-gray-700`}><Share2 size={18} /> <span className="text-sm hidden sm:inline">{t.share}</span></button>
                     <button onClick={() => handleBookmark(post.id)} className={`flex items-center justify-center p-2 rounded-lg transition ${bookmarks.has(post.id) ? 'text-yellow-500' : `${textSecondary} hover:bg-gray-100 dark:hover:bg-gray-700`}`} title={bookmarks.has(post.id) ? t.unbookmark : t.bookmark}><Bookmark size={18} className={bookmarks.has(post.id) ? 'fill-yellow-500' : ''} /></button>
-                    <button onClick={() => handleBoost(post)} className={`flex items-center justify-center p-2 rounded-lg transition ${post.boosted_until && new Date(post.boosted_until) > new Date() ? 'text-orange-500' : `${textSecondary} hover:bg-gray-100 dark:hover:bg-gray-700`}`} title="تعزيز المنشور"><Rocket size={18} className={post.boosted_until && new Date(post.boosted_until) > new Date() ? 'fill-orange-400' : ''} /></button>
+                    <button onClick={() => handleBoost(post)} className={`flex items-center justify-center p-2 rounded-lg transition ${post.boosted_until && new Date(post.boosted_until) > new Date() ? 'text-orange-500' : `${textSecondary} hover:bg-gray-100 dark:hover:bg-gray-700`}`} title={uiT("تعزيز المنشور")}><Rocket size={18} className={post.boosted_until && new Date(post.boosted_until) > new Date() ? 'fill-orange-400' : ''} /></button>
                   </div>
 
                   {showComments[post.id] && (

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { serverT } from '@/i18n/server'
 import { createClient } from '@supabase/supabase-js'
 
 const PAYZONE_BASE = 'https://paiement.payzone.ma'
@@ -7,9 +8,9 @@ const PASSWORD = process.env.PAYZONE_PASSWORD || ''
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.moliosempire.com'
 
 const PLANS: Record<string, { amount: number; hours: number; label: string }> = {
-  '24h': { amount: 10, hours: 24, label: '24 ساعة' },
-  '72h': { amount: 30, hours: 72, label: '72 ساعة' },
-  '7d': { amount: 50, hours: 168, label: '7 أيام' },
+  '24h': { amount: 10, hours: 24, label: "24 ساعة" },
+  '72h': { amount: 30, hours: 72, label: "72 ساعة" },
+  '7d': { amount: 50, hours: 168, label: "7 أيام" },
 }
 
 function getSupabase() {
@@ -26,15 +27,15 @@ export async function POST(req: NextRequest) {
     const { userId, postId, plan } = await req.json()
     const p = PLANS[plan]
     if (!userId || !postId || !p) {
-      return NextResponse.json({ error: 'بيانات ناقصة' }, { status: 400 })
+      return NextResponse.json({ error: serverT(req, "بيانات ناقصة") }, { status: 400 })
     }
     if (!ORIGINATOR || !PASSWORD) {
-      return NextResponse.json({ error: 'PayZone غير مُعد' }, { status: 500 })
+      return NextResponse.json({ error: serverT(req, "PayZone غير مُعد") }, { status: 500 })
     }
 
     const { data: post } = await supabase.from('posts').select('user_id').eq('id', postId).single()
     if (!post || post.user_id !== userId) {
-      return NextResponse.json({ error: 'غير مسموح' }, { status: 403 })
+      return NextResponse.json({ error: serverT(req, "غير مسموح") }, { status: 403 })
     }
 
     const { data: userData } = await supabase.auth.admin.getUserById(userId)
@@ -63,7 +64,7 @@ export async function POST(req: NextRequest) {
           orderId,
           currency: 'MAD',
           amount: p.amount.toFixed(2),
-          description: `تعزيز منشور - ${p.label}`,
+          description: `${serverT(req, "تعزيز منشور")} - ${serverT(req, p.label)}`,
         },
         paymentMode: 'Single',
         operation: 'Sale',
@@ -75,7 +76,7 @@ export async function POST(req: NextRequest) {
 
     const data = await res.json()
     if (data.status !== 'OK' && data.status !== 'SUCCESS') {
-      return NextResponse.json({ error: data.message || 'فشل إنشاء الدفع' }, { status: 400 })
+      return NextResponse.json({ error: data.message || serverT(req, "فشل إنشاء الدفع") }, { status: 400 })
     }
 
     const merchantToken = data.merchantToken || data.transactionID

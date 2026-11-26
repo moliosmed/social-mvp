@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { serverT } from '@/i18n/server'
 import { createClient } from '@supabase/supabase-js'
 
 const PAYZONE_BASE = 'https://paiement.payzone.ma'
@@ -19,17 +20,17 @@ export async function POST(req: NextRequest) {
     const { userId, plan } = await req.json()
 
     if (!userId) {
-      return NextResponse.json({ error: 'المستخدم غير موجود' }, { status: 400 })
+      return NextResponse.json({ error: serverT(req, "المستخدم غير موجود") }, { status: 400 })
     }
 
     if (!ORIGINATOR || !PASSWORD) {
-      return NextResponse.json({ error: 'PayZone غير مُعد' }, { status: 500 })
+      return NextResponse.json({ error: serverT(req, "PayZone غير مُعد") }, { status: 500 })
     }
 
     // جلب المستخدم و البروفايل
     const { data: userData, error: userError } = await supabase.auth.admin.getUserById(userId)
     if (userError || !userData?.user) {
-      return NextResponse.json({ error: 'المستخدم غير موجود' }, { status: 404 })
+      return NextResponse.json({ error: serverT(req, "المستخدم غير موجود") }, { status: 404 })
     }
 
     const { data: profile } = await supabase
@@ -64,7 +65,7 @@ export async function POST(req: NextRequest) {
           orderId: orderId,
           currency: 'MAD',
           amount: '29.90',
-          description: 'اشتراك Molios Empire Premium - شهري',
+          description: serverT(req, "اشتراك Molios Empire Premium - شهري"),
         },
         paymentMode: 'Single',
         operation: 'Sale',
@@ -78,7 +79,7 @@ export async function POST(req: NextRequest) {
 
     if (payzoneData.status !== 'OK' && payzoneData.status !== 'SUCCESS') {
       return NextResponse.json(
-        { error: payzoneData.message || 'فشل إنشاء الدفع' },
+        { error: payzoneData.message || serverT(req, "فشل إنشاء الدفع") },
         { status: 400 }
       )
     }

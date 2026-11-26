@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { serverT } from '@/i18n/server'
 import { createClient } from '@supabase/supabase-js'
 
 function getSupabase() {
@@ -12,7 +13,7 @@ export async function POST(req: NextRequest) {
   try {
     const { userId, subscriptionId } = await req.json()
     if (!userId || !subscriptionId) {
-      return NextResponse.json({ error: 'بيانات ناقصة' }, { status: 400 })
+      return NextResponse.json({ error: serverT(req, "بيانات ناقصة") }, { status: 400 })
     }
 
     const supabase = getSupabase()

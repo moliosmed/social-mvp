@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { serverT } from '@/i18n/server'
 import { createClient } from '@supabase/supabase-js'
 
 const PAYZONE_BASE = 'https://paiement.payzone.ma'
@@ -18,12 +19,12 @@ export async function POST(req: NextRequest) {
   const supabase = getSupabase()
   try {
     const { userId, groupId } = await req.json()
-    if (!userId || !groupId) return NextResponse.json({ error: 'بيانات ناقصة' }, { status: 400 })
-    if (!ORIGINATOR || !PASSWORD) return NextResponse.json({ error: 'PayZone غير مُعد' }, { status: 500 })
+    if (!userId || !groupId) return NextResponse.json({ error: serverT(req, "بيانات ناقصة") }, { status: 400 })
+    if (!ORIGINATOR || !PASSWORD) return NextResponse.json({ error: serverT(req, "PayZone غير مُعد") }, { status: 500 })
 
     const { data: group } = await supabase.from('groups').select('*').eq('id', groupId).single()
-    if (!group) return NextResponse.json({ error: 'المجموعة غير موجودة' }, { status: 404 })
-    if (!group.is_paid || !group.price) return NextResponse.json({ error: 'المجموعة مجانية' }, { status: 400 })
+    if (!group) return NextResponse.json({ error: serverT(req, "المجموعة غير موجودة") }, { status: 404 })
+    if (!group.is_paid || !group.price) return NextResponse.json({ error: serverT(req, "المجموعة مجانية") }, { status: 400 })
 
     const { data: userData } = await supabase.auth.admin.getUserById(userId)
     const email = userData?.user?.email || ''
@@ -51,7 +52,7 @@ export async function POST(req: NextRequest) {
           orderId,
           currency: group.currency || 'MAD',
           amount: Number(group.price).toFixed(2),
-          description: `اشتراك مجموعة ${group.name}`,
+          description: `${serverT(req, "اشتراك مجموعة")} ${group.name}`,
         },
         paymentMode: 'Single',
         operation: 'Sale',
@@ -63,7 +64,7 @@ export async function POST(req: NextRequest) {
 
     const data = await res.json()
     if (data.status !== 'OK' && data.status !== 'SUCCESS') {
-      return NextResponse.json({ error: data.message || 'فشل إنشاء الدفع' }, { status: 400 })
+      return NextResponse.json({ error: data.message || serverT(req, "فشل إنشاء الدفع") }, { status: 400 })
     }
 
     const merchantToken = data.merchantToken || data.transactionID
