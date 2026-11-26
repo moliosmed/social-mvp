@@ -1,11 +1,13 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
+import { useT } from '@/i18n/useT'
 import { createClient } from '@/utils/supabase/client'
 import { ArrowLeft, Plus, Users, UserPlus, UserMinus, X, Image as ImageIcon, Send, Trash2, Settings, Globe, Lock } from 'lucide-react'
 import Link from '@/components/LocaleLink'
 
 export default function Groups() {
+  const tr = useT()
   const [user, setUser] = useState<any>(null)
   const [groups, setGroups] = useState<any[]>([])
   const [myGroups, setMyGroups] = useState<any[]>([])
@@ -107,7 +109,7 @@ export default function Groups() {
       setShowCreateModal(false)
       await fetchGroups()
       await fetchMyGroups(user.id)
-    } catch (err: any) { alert('خطأ: ' + err.message) }
+    } catch (err: any) { alert(tr("خطأ: ") + err.message) }
     finally { setLoading(false) }
   }
 
@@ -122,7 +124,7 @@ export default function Groups() {
       })
       const data = await res.json()
       if (data.url) { window.location.href = data.url; return }
-      alert(data.error || 'فشل إنشاء الدفع')
+      alert(data.error || tr("فشل إنشاء الدفع"))
       return
     }
     await supabase.from('group_members').insert({ group_id: group.id, user_id: user.id })
@@ -159,12 +161,12 @@ export default function Groups() {
       setNewContent(''); setImageFile(null)
       if (fileInputRef.current) fileInputRef.current.value = ''
       await fetchGroupPosts(selectedGroup.id)
-    } catch (err: any) { alert('خطأ: ' + err.message) }
+    } catch (err: any) { alert(tr("خطأ: ") + err.message) }
     finally { setLoading(false) }
   }
 
   const handleDeletePost = async (postId: string) => {
-    if (!confirm('واش متأكد؟')) return
+    if (!confirm(tr("واش متأكد؟"))) return
     await supabase.from('group_posts').delete().eq('id', postId)
     if (selectedGroup) await fetchGroupPosts(selectedGroup.id)
   }
@@ -182,7 +184,7 @@ export default function Groups() {
             <Link href="/" className="flex items-center gap-2 text-gray-600 dark:text-gray-300 hover:text-blue-600 transition">
               <ArrowLeft size={20} /> رجوع
             </Link>
-            <h1 className="text-xl font-bold text-gray-900 dark:text-white">المجموعات</h1>
+            <h1 className="text-xl font-bold text-gray-900 dark:text-white">{tr("المجموعات")}</h1>
           </div>
           <button onClick={() => setShowCreateModal(true)} className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition text-sm font-medium">
             <Plus size={18} /> مجموعة جديدة
@@ -206,7 +208,7 @@ export default function Groups() {
                   </h2>
                   {selectedGroup.description && <p className="text-gray-600 dark:text-gray-300 mt-2">{selectedGroup.description}</p>}
                   <p className="text-sm text-gray-500 mt-2 flex items-center gap-1">
-                    <Users size={14} /> {members.length} عضو
+                    <Users size={14} /> {members.length} {tr("عضو")}
                   </p>
                 </div>
                 {isMember(selectedGroup.id) ? (
@@ -215,7 +217,7 @@ export default function Groups() {
                   </button>
                 ) : (
                   <button onClick={() => joinGroup(selectedGroup)} className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition text-sm">
-                    <UserPlus size={16} /> {selectedGroup?.is_paid && Number(selectedGroup?.price) > 0 ? `انضمام بـ ${selectedGroup.price} ${selectedGroup.currency || 'MAD'}` : 'انضمام'}
+                    <UserPlus size={16} /> {selectedGroup?.is_paid && Number(selectedGroup?.price) > 0 ? `{tr("انضمام بـ")} ${selectedGroup.price} ${selectedGroup.currency || 'MAD'}` : tr("انضمام")}
                   </button>
                 )}
               </div>
@@ -224,7 +226,7 @@ export default function Groups() {
             {isMember(selectedGroup.id) && (
               <div className="bg-white dark:bg-gray-800 p-4 rounded-xl shadow mb-4">
                 <form onSubmit={handlePost} className="space-y-3">
-                  <textarea value={newContent} onChange={(e) => setNewContent(e.target.value)} placeholder="شارك شي حاجة مع المجموعة..." className="w-full p-3 border dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-white" rows={3} />
+                  <textarea value={newContent} onChange={(e) => setNewContent(e.target.value)} placeholder={tr("شارك شي حاجة مع المجموعة...")} className="w-full p-3 border dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-white" rows={3} />
                   {imageFile && (
                     <div className="relative w-fit">
                       <img src={URL.createObjectURL(imageFile)} alt="Preview" className="max-h-40 rounded-lg" />
@@ -237,7 +239,7 @@ export default function Groups() {
                       <ImageIcon size={18} /> أضف صورة
                     </label>
                     <button type="submit" disabled={loading} className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 disabled:opacity-50 flex items-center gap-2 text-sm">
-                      <Send size={16} /> {loading ? 'جاري النشر...' : 'انشر'}
+                      <Send size={16} /> {loading ? tr("جاري النشر...") : tr("انشر")}
                     </button>
                   </div>
                 </form>
@@ -246,7 +248,7 @@ export default function Groups() {
 
             <div className="space-y-4">
               {groupPosts.length === 0 ? (
-                <p className="text-center text-gray-500 bg-white dark:bg-gray-800 p-6 rounded-xl shadow">مازال ما كاين حتى منشور فـ هاد المجموعة</p>
+                <p className="text-center text-gray-500 bg-white dark:bg-gray-800 p-6 rounded-xl shadow">{tr("مازال ما كاين حتى منشور فـ هاد المجموعة")}</p>
               ) : (
                 groupPosts.map((post: any) => (
                   <div key={post.id} className="bg-white dark:bg-gray-800 p-4 rounded-xl shadow">
@@ -271,7 +273,7 @@ export default function Groups() {
         ) : (
           <>
             <div className="flex gap-2 mb-4">
-              <button onClick={() => setView('list')} className={`flex-1 py-2 rounded-lg font-medium text-sm transition ${view === 'list' ? 'bg-blue-600 text-white' : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300'}`}>كل المجموعات</button>
+              <button onClick={() => setView('list')} className={`flex-1 py-2 rounded-lg font-medium text-sm transition ${view === 'list' ? 'bg-blue-600 text-white' : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300'}`}>{tr("كل المجموعات")}</button>
               <button onClick={() => setView('my')} className={`flex-1 py-2 rounded-lg font-medium text-sm transition ${view === 'my' ? 'bg-blue-600 text-white' : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300'}`}>مجموعاتي ({myGroups.length})</button>
             </div>
 
@@ -283,7 +285,7 @@ export default function Groups() {
                       {group.is_private ? <Lock size={14} /> : <Globe size={14} />}
                       {group.name}
                     </h3>
-                    {isMember(group.id) && <span className="text-xs bg-green-100 text-green-600 px-2 py-1 rounded-full">عضو</span>}
+                    {isMember(group.id) && <span className="text-xs bg-green-100 text-green-600 px-2 py-1 rounded-full">{tr("عضو")}</span>}
                   </div>
                   {group.description && <p className="text-sm text-gray-600 dark:text-gray-300 mb-2 line-clamp-2">{group.description}</p>}
                   <p className="text-xs text-gray-500 flex items-center gap-1"><Users size={12} /> {group.creator?.username}</p>
@@ -293,7 +295,7 @@ export default function Groups() {
 
             {(view === 'list' ? groups : myGroups).length === 0 && (
               <p className="text-center text-gray-500 bg-white dark:bg-gray-800 p-8 rounded-xl shadow">
-                {view === 'list' ? 'مازال ما كاين حتى مجموعة' : 'مازال ما انضميتي حتى مجموعة'}
+                {view === 'list' ? tr("مازال ما كاين حتى مجموعة") : tr("مازال ما انضميتي حتى مجموعة")}
               </p>
             )}
           </>
@@ -304,23 +306,23 @@ export default function Groups() {
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
           <div className="bg-white dark:bg-gray-800 rounded-xl shadow-xl w-full max-w-md p-6">
             <div className="flex justify-between items-center mb-4">
-              <h2 className="text-lg font-bold text-gray-900 dark:text-white">مجموعة جديدة</h2>
+              <h2 className="text-lg font-bold text-gray-900 dark:text-white">{tr("مجموعة جديدة")}</h2>
               <button onClick={() => setShowCreateModal(false)} className="text-gray-500 hover:text-gray-700"><X size={20} /></button>
             </div>
             <div className="space-y-3">
-              <input type="text" value={newGroupName} onChange={(e) => setNewGroupName(e.target.value)} placeholder="اسم المجموعة" className="w-full p-2 border dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-white" />
-              <textarea value={newGroupDesc} onChange={(e) => setNewGroupDesc(e.target.value)} placeholder="وصف المجموعة (اختياري)" rows={3} className="w-full p-2 border dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-white resize-none" />
+              <input type="text" value={newGroupName} onChange={(e) => setNewGroupName(e.target.value)} placeholder={tr("اسم المجموعة")} className="w-full p-2 border dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-white" />
+              <textarea value={newGroupDesc} onChange={(e) => setNewGroupDesc(e.target.value)} placeholder={tr("وصف المجموعة (اختياري)")} rows={3} className="w-full p-2 border dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-white resize-none" />
               <label className="flex items-center gap-2 cursor-pointer">
                 <input type="checkbox" checked={newGroupPrivate} onChange={(e) => setNewGroupPrivate(e.target.checked)} className="w-4 h-4" />
-                <span className="text-sm text-gray-700 dark:text-gray-300">مجموعة خاصة</span>
+                <span className="text-sm text-gray-700 dark:text-gray-300">{tr("مجموعة خاصة")}</span>
               </label>
               <div>
-                <label className="text-sm text-gray-700 dark:text-gray-300 mb-1 block">سعر الاشتراك (MAD) — 0 = مجاني</label>
+                <label className="text-sm text-gray-700 dark:text-gray-300 mb-1 block">{tr("سعر الاشتراك (MAD) — 0 = مجاني")}</label>
                 <input type="number" min="0" value={newGroupPrice} onChange={(e) => setNewGroupPrice(e.target.value)} placeholder="0" className="w-full p-2 border dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-white" />
               </div>
               <div className="flex gap-2">
-                <button onClick={() => setShowCreateModal(false)} className="flex-1 bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition text-sm">إلغاء</button>
-                <button onClick={createGroup} disabled={loading || !newGroupName.trim()} className="flex-1 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 disabled:opacity-50 transition text-sm">{loading ? 'جاري الإنشاء...' : 'إنشاء'}</button>
+                <button onClick={() => setShowCreateModal(false)} className="flex-1 bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition text-sm">{tr("إلغاء")}</button>
+                <button onClick={createGroup} disabled={loading || !newGroupName.trim()} className="flex-1 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 disabled:opacity-50 transition text-sm">{loading ? tr("جاري الإنشاء...") : tr("إنشاء")}</button>
               </div>
             </div>
           </div>

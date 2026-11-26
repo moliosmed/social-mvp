@@ -1,6 +1,8 @@
 'use client'
 
 import { useState, useEffect, useRef, Fragment } from 'react'
+import { useParams, useRouter } from 'next/navigation'
+import { localeOf } from '@/i18n'
 import { createClient } from '@/utils/supabase/client'
 import { Send, MessageCircle, Image as ImageIcon, X, UserPlus, Check, User, Search, Moon, Sun, Trash2, Bell, Loader, Share2, Pencil, Save, Bookmark, ThumbsUp, Heart, Plus, ChevronLeft, ChevronRight, BellOff, BellRing, Ban, Hash, Reply, RefreshCw, Users, BarChart3, Vote, FileText, TrendingUp, Activity, Globe, Rocket } from 'lucide-react'
 import Link from '@/components/LocaleLink'
@@ -71,7 +73,9 @@ export default function Feed() {
   const [ads, setAds] = useState<any[]>([])
 
   // 🌐 حالات اللغة
-  const [language, setLanguage] = useState<'ar' | 'en'>('ar')
+  const params = useParams<{ lang: string }>()
+  const router = useRouter()
+  const language = localeOf(params?.lang)
   const [showLangMenu, setShowLangMenu] = useState(false)
   
   const fileInputRef = useRef<HTMLInputElement>(null)
@@ -230,15 +234,82 @@ export default function Feed() {
       wow: 'Wow',
       sad: 'Sad',
       angry: 'Angry'
+    },
+    fr: {
+      whatsOnYourMind: "Qu'avez-vous en tête ? Utilisez #hashtag...",
+      title: "Empire Molios",
+      searchPlaceholder: "Rechercher des publications ou des utilisateurs...",
+      notifications: "Notifications",
+      noNotifications: "Aucune nouvelle notification 🎉",
+      messages: "Messages",
+      groups: "Groupes",
+      profile: "Profil",
+      yourStory: "Votre histoire",
+      suggestedForYou: "suggéré pour vous",
+      refresh: "Actualiser",
+      follow: "Suivre",
+      following: "Suite",
+      trendingHashtags: "Hashtags tendance",
+      cancelFilter: "Annuler le filtre",
+      addImage: "Ajouter une image",
+      image: "Images",
+      poll: "Sondage",
+      createPoll: "Créer un sondage",
+      pollQuestion: "Question de sondage...",
+      option: "Options",
+      addOption: "Ajouter une option",
+      duration: "Durée du sondage :",
+      hour: "Heure",
+      hours: "Horaires",
+      day: "Jour",
+      days: "Jours",
+      publish: "Publier",
+      publishing: "Publication...",
+      noPosts: "Pas encore de messages",
+      noSearchResults: "Aucun résultat trouvé 🔍",
+      noHashtagPosts: "Aucun message avec #",
+      editPost: "Modifier le message",
+      deletePost: "Supprimer le message",
+      save: "Enregistrer",
+      cancel: "Annuler",
+      interact: "Interagir",
+      comments: "Commentaires",
+      share: "Partager",
+      bookmark: "Enregistrer",
+      unbookmark: "Annuler l'enregistrement",
+      writeComment: "Écrivez un commentaire...",
+      send: "Envoyer",
+      reply: "Répondre",
+      hide: "Masquer",
+      showReplies: "Afficher",
+      replyText: "Écrivez une réponse...",
+      endOfFeed: "Vous êtes arrivé au bout 🎉",
+      loadingMore: "Chargement plus...",
+      communityStats: "Statistiques de la communauté",
+      appActive: "L'application est active et vivante !",
+      members: "Membres",
+      postsStat: "Messages",
+      interactions: "Interactions",
+      commentsStat: "Commentaires",
+      groupsStat: "Groupes",
+      messagesStat: "Messages",
+      updateStats: "Mettre à jour les statistiques",
+      ended: "Sondage terminé",
+      endsIn: "Se termine dans",
+      votes: "Votes",
+      like: "Comme",
+      love: "Amour",
+      haha: "Haha",
+      wow: "Waouh",
+      sad: "Triste",
+      angry: "En colère"
     }
   }
 
   const t = translations[language]
 
   useEffect(() => {
-    const savedLang = localStorage.getItem('language') as 'ar' | 'en'
-    if (savedLang) setLanguage(savedLang)
-    
+
     const saved = localStorage.getItem('darkMode')
     if (saved === 'true') setDarkMode(true)
     const savedDraft = localStorage.getItem('post_draft')
@@ -249,8 +320,6 @@ export default function Feed() {
     localStorage.setItem('darkMode', darkMode.toString()) 
     localStorage.setItem('language', language)
     // تغيير اتجاه الصفحة حسب اللغة
-    document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr'
-    document.documentElement.lang = language
   }, [darkMode, language])
 
   useEffect(() => {
@@ -884,7 +953,7 @@ export default function Feed() {
                   {notifications.length === 0 ? <div className="p-4 text-center text-sm text-gray-500">{t.noNotifications}</div> : notifications.map((n) => (
                     <div key={n.id} className={`p-3 border-b text-sm flex gap-3 items-start ${!n.read ? (darkMode ? 'bg-gray-700/50' : 'bg-blue-50/50') : ''} ${darkMode ? 'border-gray-700' : 'border-gray-100'}`}>
                       {n.actor?.avatar_url ? <img src={n.actor.avatar_url} alt="" className="w-8 h-8 rounded-full object-cover flex-shrink-0" /> : <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold text-xs flex-shrink-0">{n.actor?.username?.[0]?.toUpperCase() || 'U'}</div>}
-                      <div><p className={textPrimary} dangerouslySetInnerHTML={{ __html: getNotificationText(n) }} /><p className="text-xs text-gray-500 mt-1">{new Date(n.created_at).toLocaleDateString(language === 'ar' ? 'ar-MA' : 'en-US')}</p></div>
+                      <div><p className={textPrimary} dangerouslySetInnerHTML={{ __html: getNotificationText(n) }} /><p className="text-xs text-gray-500 mt-1">{new Date(n.created_at).toLocaleDateString(language === 'ar' ? 'ar-MA' : language === 'fr' ? 'fr-FR' : 'en-US')}</p></div>
                     </div>
                   ))}
                 </div>
@@ -899,8 +968,9 @@ export default function Feed() {
               </button>
               {showLangMenu && (
                 <div className={`absolute ${language === 'ar' ? 'left-0' : 'right-0'} mt-2 w-32 rounded-xl shadow-xl border z-50 ${darkMode ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-200'}`}>
-                  <button onClick={() => { setLanguage('ar'); setShowLangMenu(false) }} className={`w-full p-2 text-sm text-left hover:bg-gray-100 dark:hover:bg-gray-700 ${language === 'ar' ? 'font-bold text-blue-600' : ''}`}>🇲🇦 العربية</button>
-                  <button onClick={() => { setLanguage('en'); setShowLangMenu(false) }} className={`w-full p-2 text-sm text-left hover:bg-gray-100 dark:hover:bg-gray-700 ${language === 'en' ? 'font-bold text-blue-600' : ''}`}>🇺🇸 English</button>
+                  {(['ar','en','fr'] as const).map((l) => (
+                    <button key={l} onClick={() => { document.cookie = `NEXT_LOCALE=${l}; path=/; max-age=31536000; samesite=lax`; router.push(`/${l}`); setShowLangMenu(false) }} className={`w-full p-2 text-sm text-left hover:bg-gray-100 dark:hover:bg-gray-700 ${language === l ? 'font-bold text-blue-600' : ''}`}>{l === 'ar' ? '🇲🇦 العربية' : l === 'en' ? '🇺🇸 English' : '🇫🇷 Français'}</button>
+                  ))}
                 </div>
               )}
             </div>
@@ -1206,7 +1276,7 @@ export default function Feed() {
                       </div>
                       <div className="mt-3 flex items-center justify-between text-xs text-gray-500">
                         <span className="flex items-center gap-1"><Vote size={12} /> {pollResults.totalVotes} {t.votes}</span>
-                        {pollResults.isExpired ? (<span className="text-red-500 font-medium">{t.ended}</span>) : poll.expires_at ? (<span>{t.endsIn} {new Date(poll.expires_at).toLocaleDateString(language === 'ar' ? 'ar-MA' : 'en-US')} {new Date(poll.expires_at).toLocaleTimeString(language === 'ar' ? 'ar-MA' : 'en-US', { hour: '2-digit', minute: '2-digit' })}</span>) : null}
+                        {pollResults.isExpired ? (<span className="text-red-500 font-medium">{t.ended}</span>) : poll.expires_at ? (<span>{t.endsIn} {new Date(poll.expires_at).toLocaleDateString(language === 'ar' ? 'ar-MA' : language === 'fr' ? 'fr-FR' : 'en-US')} {new Date(poll.expires_at).toLocaleTimeString(language === 'ar' ? 'ar-MA' : language === 'fr' ? 'fr-FR' : 'en-US', { hour: '2-digit', minute: '2-digit' })}</span>) : null}
                       </div>
                     </div>
                   )}
@@ -1283,7 +1353,7 @@ export default function Feed() {
                                         <div className="flex-1"><span className={`font-bold ${textPrimary} text-xs`}>{reply.profiles?.username}: </span><span className={`${textPrimary} text-xs`}>{reply.content}</span></div>
                                         {reply.user_id === user.id && (<button onClick={() => handleDeleteReply(reply.id)} className="text-red-500 hover:text-red-700 transition p-1" title="Delete Reply"><Trash2 size={10} /></button>)}
                                       </div>
-                                      <p className="text-xs text-gray-500 mt-1">{new Date(reply.created_at).toLocaleDateString(language === 'ar' ? 'ar-MA' : 'en-US')}</p>
+                                      <p className="text-xs text-gray-500 mt-1">{new Date(reply.created_at).toLocaleDateString(language === 'ar' ? 'ar-MA' : language === 'fr' ? 'fr-FR' : 'en-US')}</p>
                                     </div>
                                   </div>
                                 </div>
@@ -1323,7 +1393,7 @@ export default function Feed() {
             <div className="absolute top-4 left-4 flex items-center gap-2 text-white">
               <img src={viewingStory.profiles?.avatar_url} alt="" className="w-10 h-10 rounded-full object-cover border-2 border-white" />
               <span className="font-bold">{viewingStory.profiles?.username}</span>
-              <span className="text-sm opacity-75">{new Date(viewingStory.created_at).toLocaleTimeString(language === 'ar' ? 'ar-MA' : 'en-US', { hour: '2-digit', minute: '2-digit' })}</span>
+              <span className="text-sm opacity-75">{new Date(viewingStory.created_at).toLocaleTimeString(language === 'ar' ? 'ar-MA' : language === 'fr' ? 'fr-FR' : 'en-US', { hour: '2-digit', minute: '2-digit' })}</span>
             </div>
             {currentStoryIndex > 0 && (<button onClick={() => { setCurrentStoryIndex(currentStoryIndex - 1); setViewingStory(stories[currentStoryIndex - 1]) }} className="absolute left-4 text-white hover:text-gray-300"><ChevronLeft size={48} /></button>)}
             {currentStoryIndex < stories.length - 1 && (<button onClick={() => { setCurrentStoryIndex(currentStoryIndex + 1); setViewingStory(stories[currentStoryIndex + 1]) }} className="absolute right-4 text-white hover:text-gray-300"><ChevronRight size={48} /></button>)}

@@ -1,11 +1,13 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { useT } from '@/i18n/useT'
 import { createClient } from '@/utils/supabase/client'
 import { ArrowLeft, Users, UserCheck, FileText, LogOut, Camera, Pencil, Save, X, Trash2, AlertTriangle, Bookmark } from 'lucide-react'
 import Link from '@/components/LocaleLink'
 
 export default function Profile() {
+  const tr = useT()
   const [user, setUser] = useState<any>(null)
   const [profile, setProfile] = useState<any>(null)
   const [posts, setPosts] = useState<any[]>([])
@@ -83,7 +85,7 @@ export default function Profile() {
 
       setProfile({ ...profile, avatar_url: publicUrl })
     } catch (error: any) {
-      alert('خطأ ف رفع الصورة: ' + error.message)
+      alert(tr("خطأ ف رفع الصورة: ") + error.message)
     } finally {
       setUploading(false)
     }
@@ -102,7 +104,7 @@ export default function Profile() {
       setProfile({ ...profile, full_name: editName, bio: editBio })
       setIsEditing(false)
     } catch (error: any) {
-      alert('خطأ ف الحفظ: ' + error.message)
+      alert(tr("خطأ ف الحفظ: ") + error.message)
     } finally {
       setSaving(false)
     }
@@ -110,7 +112,7 @@ export default function Profile() {
 
   // 🌟 ميزة حذف الحساب
   const handleDeleteAccount = async () => {
-    if (deleteConfirmText !== 'حذف') return
+    if (deleteConfirmText !== tr("حذف")) return
     if (!user) return
     
     setDeleting(true)
@@ -146,20 +148,20 @@ export default function Profile() {
       await supabase.auth.signOut()
 
       // 5. رسالة النجاح
-      alert('✅ تم حذف حسابك بنجاح. نشكرك على تجربتك مع Molios Empire!')
+      alert(tr("✅ تم حذف حسابك بنجاح. نشكرك على تجربتك مع Molios Empire!"))
       
       // 6. التوجيه للصفحة الرئيسية
       window.location.href = '/'
     } catch (error: any) {
       console.error('Error deleting account:', error)
-      alert('خطأ ف حذف الحساب: ' + error.message)
+      alert(tr("خطأ ف حذف الحساب: ") + error.message)
     } finally {
       setDeleting(false)
     }
   }
 
   if (!user || !profile) {
-    return <div className="min-h-screen flex items-center justify-center text-gray-500">جاري التحميل...</div>
+    return <div className="min-h-screen flex items-center justify-center text-gray-500">{tr("جاري التحميل...")}</div>
   }
 
   return (
@@ -200,19 +202,19 @@ export default function Profile() {
                       type="text" 
                       value={editName} 
                       onChange={(e) => setEditName(e.target.value)} 
-                      placeholder="الاسم الكامل" 
+                      placeholder={tr("الاسم الكامل")} 
                       className="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
                     />
                     <textarea 
                       value={editBio} 
                       onChange={(e) => setEditBio(e.target.value)} 
-                      placeholder="نبذة تعريفية عنك..." 
+                      placeholder={tr("نبذة تعريفية عنك...")} 
                       rows={2}
                       className="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none resize-none"
                     />
                     <div className="flex gap-2">
                       <button onClick={handleSaveProfile} disabled={saving} className="flex items-center gap-1 bg-blue-600 text-white px-3 py-1.5 rounded-lg text-sm hover:bg-blue-700 disabled:opacity-50">
-                        <Save size={16} /> {saving ? 'جاري الحفظ...' : 'حفظ'}
+                        <Save size={16} /> {saving ? tr("جاري الحفظ...") : tr("حفظ")}
                       </button>
                       <button onClick={() => { setIsEditing(false); setEditName(profile.full_name || ''); setEditBio(profile.bio || ''); }} className="flex items-center gap-1 bg-gray-200 text-gray-700 px-3 py-1.5 rounded-lg text-sm hover:bg-gray-300">
                         <X size={16} /> إلغاء
@@ -224,7 +226,7 @@ export default function Profile() {
                     <h1 className="text-2xl font-bold text-gray-900">{profile.full_name || profile.username}</h1>
                     <p className="text-gray-500">@{profile.username}</p>
                     {profile.bio && <p className="text-gray-700 mt-2 text-sm">{profile.bio}</p>}
-                    {uploading && <p className="text-sm text-blue-600 mt-1">جاري رفع الصورة...</p>}
+                    {uploading && <p className="text-sm text-blue-600 mt-1">{tr("جاري رفع الصورة...")}</p>}
                   </>
                 )}
               </div>
@@ -240,27 +242,27 @@ export default function Profile() {
           <div className="flex gap-6 border-t pt-4">
             <div className="text-center flex-1">
               <p className="text-xl font-bold text-gray-900">{stats.posts}</p>
-              <p className="text-sm text-gray-500 flex items-center gap-1 justify-center"><FileText size={14} /> منشورات</p>
+              <p className="text-sm text-gray-500 flex items-center gap-1 justify-center"><FileText size={14} />{tr("منشورات")}</p>
             </div>
             <div className="text-center flex-1">
               <p className="text-xl font-bold text-gray-900">{stats.followers}</p>
-              <p className="text-sm text-gray-500 flex items-center gap-1 justify-center"><Users size={14} /> متابعين</p>
+              <p className="text-sm text-gray-500 flex items-center gap-1 justify-center"><Users size={14} />{tr("متابعين")}</p>
             </div>
             <div className="text-center flex-1">
               <p className="text-xl font-bold text-gray-900">{stats.following}</p>
-              <p className="text-sm text-gray-500 flex items-center gap-1 justify-center"><UserCheck size={14} /> متابَعين</p>
+              <p className="text-sm text-gray-500 flex items-center gap-1 justify-center"><UserCheck size={14} />{tr("متابَعين")}</p>
             </div>
           </div>
         </div>
 
         {/* 🎁 دعوة الأصدقاء */}
         <div className="bg-white p-6 rounded-xl shadow mb-6">
-          <h3 className="text-lg font-bold text-gray-900 mb-2">🎁 دعوة الأصدقاء</h3>
-          <p className="text-sm text-gray-500 mb-3">شارك رابط الدعوة ديالك و ربح مكافآت.</p>
+          <h3 className="text-lg font-bold text-gray-900 mb-2">{tr("🎁 دعوة الأصدقاء")}</h3>
+          <p className="text-sm text-gray-500 mb-3">{tr("شارك رابط الدعوة ديالك و ربح مكافآت.")}</p>
           <div className="flex items-center gap-2 mb-3">
-            <span className="text-sm font-medium text-gray-700">عدد الدعوات:</span>
+            <span className="text-sm font-medium text-gray-700">{tr("عدد الدعوات:")}</span>
             <span className="text-lg font-bold text-blue-600">{referralCount}</span>
-            {referralCount >= 3 && <span className="text-xs bg-green-100 text-green-600 px-2 py-0.5 rounded-full font-medium">🎁 مكافأة مفعلة</span>}
+            {referralCount >= 3 && <span className="text-xs bg-green-100 text-green-600 px-2 py-0.5 rounded-full font-medium">{tr("🎁 مكافأة مفعلة")}</span>}
           </div>
           <div className="flex gap-2">
             <input
@@ -271,20 +273,20 @@ export default function Profile() {
             <button
               onClick={() => {
                 navigator.clipboard.writeText(`https://www.moliosempire.com/?ref=${profile?.username || user?.id || ''}`)
-                alert('تم نسخ رابط الدعوة!')
+                alert(tr("تم نسخ رابط الدعوة!"))
               }}
               className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700"
             >
-              نسخ
+              {tr("نسخ")}
             </button>
           </div>
-          <p className="text-xs text-gray-400 mt-2">🎯 3 دعوات = مكافأة (7 أيام Premium)</p>
+          <p className="text-xs text-gray-400 mt-2">{tr("🎯 3 دعوات = مكافأة (7 أيام Premium)")}</p>
         </div>
 
-        <h2 className="text-xl font-bold text-gray-900 mb-4">منشوراتي</h2>
+        <h2 className="text-xl font-bold text-gray-900 mb-4">{tr("منشوراتي")}</h2>
         <div className="space-y-4">
           {posts.length === 0 ? (
-            <p className="text-center text-gray-500 bg-white p-6 rounded-xl shadow">مازال ما نشرتي والو</p>
+            <p className="text-center text-gray-500 bg-white p-6 rounded-xl shadow">{tr("مازال ما نشرتي والو")}</p>
           ) : (
             posts.map((post: any) => (
               <div key={post.id} className="bg-white p-4 rounded-xl shadow">
@@ -302,7 +304,7 @@ export default function Profile() {
             <AlertTriangle size={20} /> منطقة الخطر
           </h3>
           <p className="text-sm text-gray-600 mb-4">
-            حذف الحساب هو إجراء نهائي. سيتم حذف جميع بياناتك ومنشوراتك ورسائلك بشكل دائم.
+            {tr("حذف الحساب هو إجراء نهائي. سيتم حذف جميع بياناتك ومنشوراتك ورسائلك بشكل دائم.")}
           </p>
           <button 
             onClick={() => setShowDeleteModal(true)}
@@ -322,31 +324,31 @@ export default function Profile() {
                 <AlertTriangle className="text-red-600" size={24} />
               </div>
               <div>
-                <h2 className="text-lg font-bold text-gray-900">حذف الحساب نهائياً</h2>
-                <p className="text-sm text-gray-500">هاد الإجراء ما يمكنش التراجع عنو</p>
+                <h2 className="text-lg font-bold text-gray-900">{tr("حذف الحساب نهائياً")}</h2>
+                <p className="text-sm text-gray-500">{tr("هاد الإجراء ما يمكنش التراجع عنو")}</p>
               </div>
             </div>
 
             <div className="bg-red-50 border border-red-200 rounded-lg p-3 mb-4">
-              <p className="text-sm text-red-800 mb-2">غادي يتحيد من حسابك:</p>
+              <p className="text-sm text-red-800 mb-2">{tr("غادي يتحيد من حسابك:")}</p>
               <ul className="text-sm text-red-700 list-disc list-inside space-y-1">
-                <li>كل المنشورات والصور ديالك</li>
-                <li>كل التعليقات والإعجابات</li>
-                <li>كل الرسائل والمحادثات</li>
-                <li>كل المتابعين والمتابَعين</li>
-                <li>كل الإشعارات</li>
-                <li>صورة البروفايل والـ Bio</li>
+                <li>{tr("كل المنشورات والصور ديالك")}</li>
+                <li>{tr("كل التعليقات والإعجابات")}</li>
+                <li>{tr("كل الرسائل والمحادثات")}</li>
+                <li>{tr("كل المتابعين والمتابَعين")}</li>
+                <li>{tr("كل الإشعارات")}</li>
+                <li>{tr("صورة البروفايل والـ Bio")}</li>
               </ul>
             </div>
 
             <label className="block text-sm font-medium text-gray-700 mb-2">
-              باش تتأكد، كتب <b className="text-red-600">"حذف"</b> فـ الخانة تحت:
+              {tr("باش تتأكد، كتب")} <b className="text-red-600">{tr("حذف")}</b> {tr("فـ الخانة تحت:")}
             </label>
             <input 
               type="text"
               value={deleteConfirmText}
               onChange={(e) => setDeleteConfirmText(e.target.value)}
-              placeholder='اكتب "حذف" هنا'
+              placeholder={tr("اكتب \"حذف\" هنا")}
               className="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 outline-none mb-4"
             />
 
@@ -355,17 +357,17 @@ export default function Profile() {
                 onClick={() => { setShowDeleteModal(false); setDeleteConfirmText('') }}
                 className="flex-1 bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition text-sm font-medium"
               >
-                إلغاء
+                {tr("إلغاء")}
               </button>
               <button 
                 onClick={handleDeleteAccount}
-                disabled={deleteConfirmText !== 'حذف' || deleting}
+                disabled={deleteConfirmText !== tr("حذف") || deleting}
                 className="flex-1 bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed transition text-sm font-medium flex items-center justify-center gap-2"
               >
                 {deleting ? (
                   <>
                     <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                    جاري الحذف...
+                    {tr("جاري الحذف...")}
                   </>
                 ) : (
                   <>

@@ -277,6 +277,7 @@ export default async function PostPage({ params }: { params: Promise<{ lang: str
   const title = local?.title ?? p.title
   const category = local?.category ?? p.cat
   const isArabic = locale === 'ar'
+  const bodies = isArabic ? p.body : ((t.articleBodies as Record<string, string[]>)[slug] ?? p.body)
 
   return (
     <div className="min-h-screen bg-gray-900 text-white">
@@ -307,14 +308,8 @@ export default async function PostPage({ params }: { params: Promise<{ lang: str
           <span className="text-gray-500">{local?.read ?? `${p.date}`}</span>
         </div>
         <h1 className="text-3xl md:text-5xl font-extrabold leading-tight mb-8">{title}</h1>
-        {!isArabic && (
-          <p className="mb-8 rounded-xl border border-blue-500/30 bg-blue-600/10 p-4 text-sm text-blue-200">
-            {t.article.notice}{' '}
-            <Link href="/ar" className="underline">{t.article.readingArabic}</Link>
-          </p>
-        )}
-        <div lang="ar" dir="rtl" className="space-y-5 text-lg text-gray-300 leading-relaxed">
-          {p.body.map((para, i) => (
+        <div lang={locale} dir={isArabic ? 'rtl' : 'ltr'} className="space-y-5 text-lg text-gray-300 leading-relaxed">
+          {bodies.map((para, i) => (
             <p key={i}>{para.replace(/\*\*(.+?)\*\*/g, '$1')}</p>
           ))}
         </div>

@@ -1,11 +1,13 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
+import { useT } from '@/i18n/useT'
 import { createClient } from '@/utils/supabase/client'
 import { ArrowLeft, Send, MessageCircle, Plus, X, Users } from 'lucide-react'
 import Link from '@/components/LocaleLink'
 
 export default function Messages() {
+  const tr = useT()
   const [user, setUser] = useState<any>(null)
   const [conversations, setConversations] = useState<any[]>([])
   const [selectedConversation, setSelectedConversation] = useState<any>(null)
@@ -144,7 +146,7 @@ export default function Messages() {
       setShowNewChatModal(false)
     } catch (err: any) {
       console.error('Error starting conversation:', err)
-      setError('خطأ ف بدء المحادثة: ' + err.message)
+      setError(tr("خطأ ف بدء المحادثة: ") + err.message)
     }
   }
 
@@ -193,7 +195,7 @@ export default function Messages() {
             <Link href="/" className="flex items-center gap-2 text-gray-600 dark:text-gray-300 hover:text-blue-600 transition">
               <ArrowLeft size={20} /> رجوع
             </Link>
-            <h1 className="text-xl font-bold text-gray-900 dark:text-white">الرسائل</h1>
+            <h1 className="text-xl font-bold text-gray-900 dark:text-white">{tr("الرسائل")}</h1>
           </div>
           
           <button 
@@ -220,12 +222,12 @@ export default function Messages() {
           {conversations.length === 0 ? (
             <div className="p-6 text-center text-sm text-gray-500">
               <Users size={32} className="mx-auto mb-2 opacity-30" />
-              <p>ما كاين حتى محادثة</p>
+              <p>{tr("ما كاين حتى محادثة")}</p>
               <button 
                 onClick={() => setShowNewChatModal(true)}
                 className="mt-3 text-blue-600 hover:text-blue-700 font-medium text-sm"
               >
-                + ابدأ محادثة جديدة
+                + {tr("ابدأ محادثة جديدة")}
               </button>
             </div>
           ) : (
@@ -293,7 +295,7 @@ export default function Messages() {
               <div className="flex-1 overflow-y-auto p-4 space-y-3">
                 {messages.length === 0 ? (
                   <div className="h-full flex items-center justify-center text-gray-500 text-sm">
-                    ابدأ المحادثة بإرسال رسالة 👋
+                    {tr("ابدأ المحادثة بإرسال رسالة 👋")}
                   </div>
                 ) : (
                   messages.map((msg: any) => (
@@ -324,7 +326,7 @@ export default function Messages() {
                   type="text"
                   value={newMessage}
                   onChange={(e) => setNewMessage(e.target.value)}
-                  placeholder="اكتب رسالة..."
+                  placeholder={tr("اكتب رسالة...")}
                   className="flex-1 p-2 border border-gray-200 dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none"
                 />
                 <button
@@ -340,12 +342,12 @@ export default function Messages() {
             <div className="flex-1 flex items-center justify-center text-gray-500">
               <div className="text-center">
                 <MessageCircle size={48} className="mx-auto mb-2 opacity-50" />
-                <p>اختار محادثة أو ابدأ واحدة جديدة</p>
+                <p>{tr("اختار محادثة أو ابدأ واحدة جديدة")}</p>
                 <button 
                   onClick={() => setShowNewChatModal(true)}
                   className="mt-3 text-blue-600 hover:text-blue-700 font-medium text-sm"
                 >
-                  + محادثة جديدة
+                  + {tr("محادثة جديدة")}
                 </button>
               </div>
             </div>
@@ -358,7 +360,7 @@ export default function Messages() {
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
           <div className="bg-white dark:bg-gray-800 rounded-xl shadow-xl w-full max-w-md">
             <div className="p-4 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center">
-              <h2 className="text-lg font-bold text-gray-900 dark:text-white">محادثة جديدة</h2>
+              <h2 className="text-lg font-bold text-gray-900 dark:text-white">{tr("محادثة جديدة")}</h2>
               <button onClick={() => setShowNewChatModal(false)} className="text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">
                 <X size={20} />
               </button>
@@ -369,13 +371,13 @@ export default function Messages() {
                 type="text"
                 value={searchUser}
                 onChange={(e) => setSearchUser(e.target.value)}
-                placeholder="ابحث عن مستخدم..."
+                placeholder={tr("ابحث عن مستخدم...")}
                 className="w-full p-2 border border-gray-200 dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-white mb-3 focus:ring-2 focus:ring-blue-500 outline-none"
               />
               
               <div className="max-h-96 overflow-y-auto space-y-2">
                 {filteredUsers.length === 0 ? (
-                  <p className="text-center text-gray-500 py-4">ما لقينا حتى مستخدم</p>
+                  <p className="text-center text-gray-500 py-4">{tr("ما لقينا حتى مستخدم")}</p>
                 ) : (
                   filteredUsers.map((u: any) => (
                     <div
