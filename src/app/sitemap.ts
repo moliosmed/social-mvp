@@ -1,35 +1,32 @@
 import type { MetadataRoute } from 'next'
 
 const BASE = 'https://www.moliosempire.com'
+const locales = ['ar', 'en', 'fr'] as const
+const routes = [
+  '', '/landing', '/pricing', '/about', '/help', '/privacy', '/terms',
+  '/newsletter', '/blog', '/campaign',
+]
+const posts = [
+  'whatsapp-business-ma', 'instagram-reels-ma', 'email-marketing-ma',
+  'google-my-business-ma', 'freelance-morocco', 'morocco-social-media',
+  'online-money-ma', 'ecommerce-payments', 'ecommerce-morocco',
+  'social-media-tips', 'moliosempire-features', 'dropshipping-guide',
+  'content-marketing', 'grow-store', 'product-selection',
+  'personal-brand', 'social-income',
+]
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    { url: BASE, changeFrequency: 'daily', priority: 1 },
-    { url: `${BASE}/landing`, changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${BASE}/pricing`, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE}/about`, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE}/help`, changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${BASE}/privacy`, changeFrequency: 'yearly', priority: 0.4 },
-    { url: `${BASE}/terms`, changeFrequency: 'yearly', priority: 0.4 },
-    { url: `${BASE}/newsletter`, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE}/blog`, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${BASE}/campaign`, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${BASE}/blog/whatsapp-business-ma`, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE}/blog/instagram-reels-ma`, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE}/blog/email-marketing-ma`, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE}/blog/google-my-business-ma`, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE}/blog/freelance-morocco`, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE}/blog/morocco-social-media`, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE}/blog/online-money-ma`, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE}/blog/ecommerce-payments`, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE}/blog/ecommerce-morocco`, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE}/blog/social-media-tips`, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE}/blog/moliosempire-features`, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE}/blog/dropshipping-guide`, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE}/blog/content-marketing`, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE}/blog/grow-store`, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE}/blog/product-selection`, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE}/blog/personal-brand`, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE}/blog/social-income`, changeFrequency: 'monthly', priority: 0.7 },
-  ]
+  const paths = [...routes, ...posts.map((slug) => `/blog/${slug}`)]
+
+  return locales.flatMap((locale) =>
+    paths.map((path) => ({
+      url: `${BASE}/${locale}${path}`,
+      lastModified: new Date(),
+      changeFrequency: path === '' ? 'daily' : path.startsWith('/blog/') ? 'monthly' : 'weekly',
+      priority: path === '' ? 1 : path.startsWith('/blog/') ? 0.6 : 0.8,
+      alternates: {
+        languages: Object.fromEntries(locales.map((l) => [l, `${BASE}/${l}${path}`])),
+      },
+    }))
+  )
 }

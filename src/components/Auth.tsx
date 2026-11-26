@@ -1,6 +1,8 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { useParams } from 'next/navigation'
+import { getDictionary, localeOf } from '@/i18n'
 import { createClient } from '@/utils/supabase/client'
 
 export default function Auth() {
@@ -11,6 +13,11 @@ export default function Auth() {
   const [isSignUp, setIsSignUp] = useState(false)
   const [loading, setLoading] = useState(false)
   const [message, setMessage] = useState('')
+  const [isSuccess, setIsSuccess] = useState(false)
+  const params = useParams<{ lang: string }>()
+  const locale = localeOf(params?.lang)
+  const d = getDictionary(locale)
+  const t = d.authUi
   
   const supabase = createClient()
 
@@ -61,17 +68,17 @@ export default function Auth() {
 
   const handleForgotPassword = async () => {
     if (!email) {
-      setMessage('كتب الإيميل ديالك أولاً')
+      setMessage(t.enterEmailFirst)
       return
     }
     setLoading(true)
     setMessage('')
     try {
       const { error } = await supabase.auth.resetPasswordForEmail(email, {
-        redirectTo: 'https://www.moliosempire.com/',
+        redirectTo: `https://www.moliosempire.com/${locale}`,
       })
       if (error) throw error
-      setMessage('تم إرسال رابط استعادة كلمة المرور للإيميل ديالك ✅')
+      setMessage(t.resetSent); setIsSuccess(true)
     } catch (error: any) {
       setMessage(error.message)
     } finally {
@@ -83,6 +90,7 @@ export default function Auth() {
     e.preventDefault()
     setLoading(true)
     setMessage('')
+    setIsSuccess(false)
 
     try {
       if (isSignUp) {
@@ -93,12 +101,12 @@ export default function Auth() {
         })
         if (error) throw error
         if (data?.user) await recordReferral(data.user.id)
-        setMessage('تم إنشاء الحساب! يمكنك الدخول الآن.')
+        setMessage(t.accountCreated); setIsSuccess(true)
         setIsSignUp(false)
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password })
         if (error) throw error
-        window.location.href = '/'
+        window.location.href = `/${locale}`
       }
     } catch (error: any) {
       setMessage(error.message)
@@ -112,10 +120,10 @@ export default function Auth() {
       <div className="w-full max-w-md space-y-8 rounded-xl bg-white p-8 shadow-lg">
         <div className="text-center">
           <h1 className="text-3xl font-bold text-gray-900">
-            {isSignUp ? 'إنشاء حساب جديد' : 'مرحبا بك'}
+            {isSignUp ? t.createAccount : d.auth.welcome}
             </h1>
           <p className="mt-2 text-sm text-gray-600">
-            {isSignUp ? 'انضم إلينا' : 'سجل دخولك للمتابعة'}
+            {isSignUp ? t.joinUs : d.auth.signInToContinue}
           </p>
         </div>
 
@@ -125,7 +133,7 @@ export default function Auth() {
               type="email"
               required
               className="block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
-              placeholder="البريد الإلكتروني"
+              placeholder={t.emailPlaceholder}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
@@ -134,14 +142,14 @@ export default function Auth() {
                 type={showPassword ? 'text' : 'password'}
                 required
                 className="block w-full rounded-md border border-gray-300 px-3 py-2 pl-10 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
-                placeholder="كلمة المرور"
+                placeholder={t.passwordPlaceholder}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                aria-label={showPassword ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور'}
+                aria-label={showPassword ? t.hidePassword : t.showPassword}
                 className="absolute left-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
               >
                 {showPassword ? (
@@ -160,11 +168,11 @@ export default function Auth() {
               onChange={(e) => setRememberMe(e.target.checked)}
               className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
             />
-            تذكرني (حفظ بيانات الدخول)
+            {d.auth.rememberMe}
           </label>
 
           {message && (
-            <div className={`text-sm text-center ${message.includes('تم') ? 'text-green-600' : 'text-red-600'}`}>
+            <div className={`text-sm text-center ${isSuccess ? 'text-green-600' : 'text-red-600'}`}>
               {message}
             </div>
           )}
@@ -174,7 +182,7 @@ export default function Auth() {
             disabled={loading}
             className="w-full rounded-md bg-blue-600 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-500 disabled:opacity-50"
           >
-            {loading ? 'جاري التحميل...' : (isSignUp ? 'تسجيل' : 'دخول')}
+            {loading ? t.loading : (isSignUp ? t.signUp : d.auth.signIn)}
           </button>
         </form>
 
@@ -184,7 +192,7 @@ export default function Auth() {
             onClick={() => { setIsSignUp(!isSignUp); setMessage('') }}
             className="text-sm font-medium text-blue-600 hover:text-blue-500"
           >
-            {isSignUp ? 'لديك حساب؟ سجل دخول' : "ليس لديك حساب؟ سجل الآن"}
+            {isSignUp ? t.haveAccount : `${d.auth.noAccount} ${d.auth.signUpNow}`}
           </button>
         </div>
 
@@ -195,7 +203,7 @@ export default function Auth() {
               onClick={handleForgotPassword}
               className="text-sm font-medium text-gray-500 hover:text-blue-500"
             >
-              نسيت كلمة المرور؟
+              {d.auth.forgotPassword}
             </button>
           </div>
         )}

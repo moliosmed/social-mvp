@@ -1,10 +1,15 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { useParams } from 'next/navigation'
+import { getDictionary, localeOf } from '@/i18n'
 
 export default function Pwa() {
   const [installEvt, setInstallEvt] = useState<any>(null)
   const [installed, setInstalled] = useState(false)
+  const params = useParams<{ lang: string }>()
+  const locale = localeOf(params?.lang)
+  const t = getDictionary(locale).pwa
 
   useEffect(() => {
     if ('serviceWorker' in navigator) {
@@ -31,7 +36,7 @@ export default function Pwa() {
 
   return (
     <div className="fixed bottom-4 right-4 z-50 flex items-center gap-3 rounded-2xl border border-gray-700 bg-gray-900/95 px-4 py-3 shadow-2xl">
-      <span className="text-sm text-gray-200">ثبّت Molios Empire على هاتفك</span>
+      <span className="text-sm text-gray-200">{t.title}</span>
       <button
         onClick={async () => {
           try {
@@ -41,12 +46,12 @@ export default function Pwa() {
         }}
         className="rounded-full bg-green-600 px-4 py-1.5 text-sm font-bold text-white hover:bg-green-700"
       >
-        تثبيت
+        {t.button}
       </button>
       <button
         onClick={() => setInstallEvt(null)}
         className="text-gray-400 hover:text-white"
-        aria-label="إغلاق"
+        aria-label={t.close}
       >
         ✕
       </button>

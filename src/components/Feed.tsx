@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, Fragment } from 'react'
 import { createClient } from '@/utils/supabase/client'
 import { Send, MessageCircle, Image as ImageIcon, X, UserPlus, Check, User, Search, Moon, Sun, Trash2, Bell, Loader, Share2, Pencil, Save, Bookmark, ThumbsUp, Heart, Plus, ChevronLeft, ChevronRight, BellOff, BellRing, Ban, Hash, Reply, RefreshCw, Users, BarChart3, Vote, FileText, TrendingUp, Activity, Globe, Rocket } from 'lucide-react'
-import Link from 'next/link'
+import Link from '@/components/LocaleLink'
 
 export default function Feed() {
   const [user, setUser] = useState<any>(null)

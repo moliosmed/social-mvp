@@ -1,0 +1,585 @@
+{
+  "meta": {
+    "siteName": "Molios Empire",
+    "title": "🐴 Molios Empire | Your social network",
+    "description": "Share ideas, photos and connect with friends on Molios Empire. A modern, fast social platform.",
+    "locale": "en_US",
+    "homeTitle": "🐴 Molios Empire | Your social network",
+    "helpTitle": "🐴 Help Center | Molios Empire — FAQs and guides",
+    "aboutTitle": "🐴 About us | Molios Empire — The social network built in Morocco",
+    "pricingTitle": "Pricing & plans | Molios Empire — Free and Premium",
+    "blogTitle": "🐴 Blog | Molios Empire — Marketing and e-commerce"
+  },
+  "nav": {
+    "pages": "Pages",
+    "homeB2B": "Home (B2B)",
+    "pricing": "Pricing",
+    "groups": "Groups",
+    "about": "About us",
+    "blog": "Blog",
+    "newsletter": "Newsletter",
+    "freeCampaign": "Free campaign",
+    "helpSection": "Help",
+    "helpCenter": "Help Center",
+    "privacy": "Privacy",
+    "terms": "Terms of use",
+    "contact": "Contact",
+    "email": "Email"
+  },
+  "auth": {
+    "welcome": "Welcome back",
+    "signInToContinue": "Sign in to continue",
+    "rememberMe": "Remember me",
+    "signIn": "Sign in",
+    "noAccount": "Don't have an account?",
+    "signUpNow": "Sign up",
+    "forgotPassword": "Forgot password?",
+    "signUpFree": "Sign up free 🚀",
+    "joinToday": "Join us today"
+  },
+  "install": {
+    "title": "Install Molios Empire on your phone",
+    "button": "Install",
+    "close": "✕"
+  },
+  "footer": {
+    "tagline": "Your Moroccan-Arabic network — posts, interactions, instant messages, groups.",
+    "rights": "© 2026 Molios Empire — All rights reserved"
+  },
+  "help": {
+    "heading": "💬 Help Center",
+    "subtitle": "How can we help you?",
+    "description": "Answers to frequently asked questions.",
+    "faq": [
+      {
+        "q": "How do I sign up?",
+        "a": "Open moliosempire.com, click \"Sign up\" and enter your email. We'll send you a confirmation link."
+      },
+      {
+        "q": "How do I create a post?",
+        "a": "From the home page, click \"Create post\", write your text or add a photo, then publish."
+      },
+      {
+        "q": "How do I edit my profile?",
+        "a": "Open your profile, click \"Edit profile\", then change your name, photo or bio."
+      },
+      {
+        "q": "How do I delete my account?",
+        "a": "Go to Settings → Account → Delete account. This action is permanent and cannot be undone."
+      },
+      {
+        "q": "How do I use dark mode?",
+        "a": "Use the moon icon in the top bar to toggle between light and dark mode."
+      },
+      {
+        "q": "How do I change the language?",
+        "a": "Use the top bar to switch between Arabic, English and French."
+      },
+      {
+        "q": "How can we collaborate?",
+        "a": "Email us or message us on social media and tell us what you have in mind."
+      }
+    ],
+    "stillQuestion": "Still have a question?"
+  },
+  "about": {
+    "storyEyebrow": "👋 Our story",
+    "storyTitle": "From a simple idea to an empire",
+    "storyBody": "Molios Empire was born from one simple question: why isn't there an Arabic social network built for Morocco and North Africa? Now there is.",
+    "missionEyebrow": "🎯 Our mission",
+    "missionBody": "To build a safe, useful digital space where creators, merchants and curious people exchange ideas, collaborate and grow together.",
+    "visionEyebrow": "🚀 Our vision",
+    "visionBody": "To become the leading Arabic social network — a global platform with Moroccan roots, serving millions of users around the world.",
+    "valuesEyebrow": "Our values",
+    "values": [
+      {
+        "icon": "🌍",
+        "title": "Arabic first",
+        "body": "A platform in Moroccan Arabic and North African dialects."
+      },
+      {
+        "icon": "⚡",
+        "title": "Fast",
+        "body": "Instant interaction, no page refresh."
+      },
+      {
+        "icon": "🔒",
+        "title": "Secure",
+        "body": "Your data is protected and backed up."
+      },
+      {
+        "icon": "💡",
+        "title": "Useful",
+        "body": "Content made for merchants and creators."
+      }
+    ]
+  },
+  "pricing": {
+    "back": "Back",
+    "title": "Molios Empire Premium",
+    "subtitle": "Upgrade your experience and support the platform",
+    "signInRequired": "🔒 You need to sign in to subscribe",
+    "signIn": "Sign in",
+    "free": "Free",
+    "freePrice": "0 MAD / month",
+    "freeForever": "Forever",
+    "freeFeatures": [
+      "Text posts",
+      "Photo uploads",
+      "Like posts",
+      "Comments",
+      "Follow users"
+    ],
+    "currentPlan": "Your current plan",
+    "recommended": "Recommended",
+    "premium": "Premium",
+    "premiumPrice": "29.90 MAD / month",
+    "cancelAnytime": "Cancel anytime",
+    "premiumFeatures": [
+      "Everything in Free",
+      "Verified badge ✓",
+      "No ads",
+      "Priority visibility",
+      "Advanced analytics",
+      "Priority support"
+    ],
+    "payPal": "Pay with PayPal",
+    "payPalNote": "Secure, encrypted payment by PayPal"
+  },
+  "blog": {
+    "heading": "📝 Blog",
+    "title": "Articles & tips",
+    "description": "Content made for merchants and creators.",
+    "categories": {
+      "marketing": "Marketing",
+      "content": "Content",
+      "commerce": "E-commerce",
+      "earning": "Making money",
+      "platform": "Platform"
+    },
+    "readMinutes": "min read"
+  },
+  "metaExtra": {
+    "landingTitle": "Molios Empire B2B | Morocco's e-commerce community",
+    "landingDescription": "Join the largest Arabic e-commerce community in Morocco: stores, marketing, support and tips.",
+    "campaignTitle": "Free growth campaign | Molios Empire",
+    "campaignDescription": "A 100% free growth campaign — referrals, content challenge and a merchant community. No ads.",
+    "newsletterTitle": "Newsletter | Molios Empire",
+    "newsletterDescription": "Subscribe to the Molios Empire newsletter — e-commerce, digital marketing and growth tips in Morocco, every week.",
+    "privacyTitle": "Privacy policy | Molios Empire",
+    "privacyDescription": "Molios Empire's privacy policy — how we collect, use and protect your data.",
+    "termsTitle": "Terms of use | Molios Empire",
+    "termsDescription": "Molios Empire's terms of use — the rules governing use of the platform.",
+    "groupsTitle": "Groups | Molios Empire",
+    "groupsDescription": "Discover Molios Empire groups and join Moroccan merchants and creators. Create your own group."
+  },
+  "home": {
+    "loading": "Loading..."
+  },
+  "authUi": {
+    "createAccount": "Create an account",
+    "joinUs": "Join us",
+    "emailPlaceholder": "Email address",
+    "passwordPlaceholder": "Password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "signUp": "Sign up",
+    "haveAccount": "Already have an account? Sign in",
+    "enterEmailFirst": "Enter your email first",
+    "resetSent": "Password reset link sent to your email ✅",
+    "accountCreated": "Account created! You can sign in now.",
+    "loading": "Loading..."
+  },
+  "pwa": {
+    "title": "Install Molios Empire on your phone",
+    "button": "Install",
+    "close": "Close"
+  },
+  "landing": {
+    "eyebrow": "🚀 Morocco's #1 e-commerce community",
+    "titleA": "Turn your store from an idea",
+    "titleB": "into a business empire",
+    "subtitle": "Join the largest Arabic e-commerce community — shop owners share the secrets, trusted suppliers and proven strategies.",
+    "stat1": "active merchants",
+    "stat2": "trusted suppliers",
+    "stat3": "24/7 support",
+    "featuresTitle": "What you get",
+    "features": [
+      {
+        "icon": "💡",
+        "t": "Proven strategies",
+        "d": "Profit tactics from merchants who have been there"
+      },
+      {
+        "icon": "🤝",
+        "t": "Trusted suppliers",
+        "d": "A vetted supplier list so you can start fast"
+      },
+      {
+        "icon": "🎓",
+        "t": "Live sessions",
+        "d": "Weekly workshops and Q&A sessions"
+      },
+      {
+        "icon": "📦",
+        "t": "Ready templates",
+        "d": "Store, ad and email templates"
+      },
+      {
+        "icon": "🛒",
+        "t": "Services marketplace",
+        "d": "Work with other merchants and save time"
+      },
+      {
+        "icon": "📈",
+        "t": "Analytics",
+        "d": "Track your store's performance and learn from others"
+      }
+    ],
+    "plansTitle": "Choose your plan",
+    "recommended": "Recommended",
+    "period": "/month",
+    "plan1": {
+      "name": "Free",
+      "features": [
+        "Access to 3 discussion rooms",
+        "Read public posts",
+        "Join discussions",
+        "Community support"
+      ],
+      "cta": "Start free"
+    },
+    "plan2": {
+      "name": "Basic",
+      "features": [
+        "Full access to all rooms",
+        "Download all templates",
+        "Attend live sessions",
+        "Trusted supplier list",
+        "Internal services marketplace"
+      ],
+      "cta": "Subscribe now"
+    },
+    "plan3": {
+      "name": "Premium",
+      "features": [
+        "Everything in Basic",
+        "Monthly consulting session",
+        "VIP badge",
+        "Priority support",
+        "Early access to features"
+      ],
+      "cta": "Subscribe now"
+    },
+    "ctaTitle": "Start your journey to success today",
+    "ctaText": "Join 500+ merchants growing their businesses daily",
+    "ctaButton": "Join free now",
+    "footerNote": "Molios Empire — where merchants meet and stores grow"
+  },
+  "campaign": {
+    "eyebrow": "🌱 100% free — no ads",
+    "titleA": "Grow with us",
+    "titleB": "without spending",
+    "subtitle": "Organic growth: referrals + content + community. The more you post and engage, the more you grow — and earn Premium for free.",
+    "cta": "Start the campaign 🚀",
+    "stepsTitle": "4 steps",
+    "steps": [
+      {
+        "icon": "🎁",
+        "t": "1. Invite friends",
+        "d": "Every 3 referrals = 7 days of Premium free. Share your personal link."
+      },
+      {
+        "icon": "✍️",
+        "t": "2. Post daily",
+        "d": "One post a day. Share your experience, tips or product."
+      },
+      {
+        "icon": "🎬",
+        "t": "3. Short video",
+        "d": "A short Reel/TikTok (15–30 seconds) — maximum reach."
+      },
+      {
+        "icon": "🤝",
+        "t": "4. Engage",
+        "d": "Reply to 20 posts a day. Engagement is the currency."
+      }
+    ],
+    "rewardsTitle": "Rewards",
+    "rewards": [
+      {
+        "n": "1",
+        "label": "post",
+        "reward": "More visibility"
+      },
+      {
+        "n": "3",
+        "label": "referrals",
+        "reward": "7 days of Premium"
+      },
+      {
+        "n": "7",
+        "label": "days in a row",
+        "reward": "\"Active\" badge"
+      },
+      {
+        "n": "30",
+        "label": "posts",
+        "reward": "\"Creator\" badge"
+      }
+    ],
+    "rulesTitle": "🎯 Rules",
+    "rules": [
+      "One post a day (text, photo or video)",
+      "Engage with 20 posts a day",
+      "No spam, no hate, no fake content",
+      "Share your referral link"
+    ],
+    "readyTitle": "Ready?",
+    "readyCta": "Sign up and start 🌱"
+  },
+  "newsletter": {
+    "eyebrow": "✉️ Free newsletter",
+    "titleA": "Weekly tips on e-commerce",
+    "titleB": "and digital marketing in Morocco",
+    "subtitle": "One email every Friday. No spam, no irrelevant offers. Unsubscribe anytime.",
+    "placeholder": "Your email address",
+    "submit": "Sign up free",
+    "submitting": "Signing up...",
+    "invalid": "Enter a valid email address.",
+    "duplicate": "You're already subscribed — thanks! 🌟",
+    "done": "You're in! Tips are on their way. 🚀",
+    "error": "Something went wrong. Try again.",
+    "question": "Have a question?",
+    "what": [
+      {
+        "icon": "🛒",
+        "title": "E-commerce",
+        "text": "Sell more: payments, delivery, new customers."
+      },
+      {
+        "icon": "📈",
+        "title": "Digital marketing",
+        "text": "Social media, Reels, email and SEO."
+      },
+      {
+        "icon": "🇲🇦",
+        "title": "Moroccan market",
+        "text": "News and case studies from Morocco."
+      },
+      {
+        "icon": "🎁",
+        "title": "Perks",
+        "text": "Deals and coupons for subscribers first."
+      }
+    ]
+  },
+  "legal": {
+    "lastUpdated": "Last updated: November 2026",
+    "privacyTitle": "🔒 Privacy policy",
+    "privacy": [
+      {
+        "t": "1. Data we collect",
+        "d": "We collect information you give us directly: name, email, password (encrypted) and profile photo. We also collect content you share: posts, comments and photos."
+      },
+      {
+        "t": "2. How we use it",
+        "d": "We use data to: (1) provide the service, (2) maintain accounts, (3) improve the experience, (4) contact you. We never sell your data to third parties."
+      },
+      {
+        "t": "3. How we protect it",
+        "d": "We use SSL encryption, secure authentication (Supabase) and strict access policies (RLS). Servers are hosted by Vercel and Supabase."
+      },
+      {
+        "t": "4. Your rights",
+        "d": "You can request a copy of your data, correct it, or delete your account entirely. Contact: privacy@moliosempire.com"
+      },
+      {
+        "t": "5. Cookies",
+        "d": "We use cookies for sessions and preferences (dark mode, language). You can delete them in your browser."
+      },
+      {
+        "t": "6. Changes",
+        "d": "We may update this policy. Any significant change will be communicated by email or in-app notice."
+      }
+    ],
+    "termsTitle": "📜 Terms of use",
+    "terms": [
+      {
+        "t": "1. Acceptance",
+        "d": "By using Molios Empire you accept these terms. If you do not accept them, do not use the platform."
+      },
+      {
+        "t": "2. Account",
+        "d": "You need an account to post and interact. You are responsible for keeping your password confidential. Accounts are personal and non-transferable."
+      },
+      {
+        "t": "3. Content",
+        "d": "You are responsible for what you post. Hate speech, violence, harassment, illegal content and impersonation are prohibited."
+      },
+      {
+        "t": "4. Respect",
+        "d": "Treat other users with respect. Insults, threats and spam are prohibited."
+      },
+      {
+        "t": "5. Intellectual property",
+        "d": "Your content stays yours, but you grant us a license to display it on the platform. Do not post someone else's content without permission."
+      },
+      {
+        "t": "6. Account termination",
+        "d": "We may suspend or delete any account that violates these terms. You can also delete your account in Settings."
+      },
+      {
+        "t": "7. Liability",
+        "d": "The platform is provided \"as is\". We do not guarantee uninterrupted or error-free operation. Our liability is limited by law."
+      },
+      {
+        "t": "8. Changes",
+        "d": "We may amend these terms. Continuing to use the platform means accepting the updated terms."
+      }
+    ]
+  },
+  "pricingUi": {
+    "back": "Back",
+    "subtitle": "Upgrade your experience and support the platform",
+    "signInRequired": "🔒 You need to sign in to subscribe",
+    "success": "🎉 Subscription successful! Welcome to Premium",
+    "errorGeneric": "Something went wrong. Try again",
+    "errorPrefix": "Error: ",
+    "free": "Free",
+    "perMonth": "MAD / month",
+    "forever": "Forever",
+    "currentPlan": "Your current plan",
+    "recommended": "Recommended",
+    "cancelAnytime": "Cancel anytime",
+    "youArePremium": "You are Premium ✓",
+    "paypal": "Pay with PayPal",
+    "paypalMissing": "PayPal not configured yet — add NEXT_PUBLIC_PAYPAL_CLIENT_ID",
+    "secureNote": "Secure, encrypted payment by"
+  },
+  "article": {
+    "notice": "The full version of this article is currently available in Arabic only.",
+    "readingArabic": "Read the article in Arabic"
+  },
+  "blogPosts": {
+    "whatsapp-business-ma": {
+      "title": "WhatsApp Business in Morocco: how to use it to sell more",
+      "excerpt": "A practical guide: profile, catalog, quick replies and broadcast lists.",
+      "category": "Marketing",
+      "read": "5 min read",
+      "date": "2026-11-24"
+    },
+    "instagram-reels-ma": {
+      "title": "Instagram Reels: how to reach thousands of views",
+      "excerpt": "6 golden rules to make your Reels take off.",
+      "category": "Content",
+      "read": "6 min read",
+      "date": "2026-11-24"
+    },
+    "email-marketing-ma": {
+      "title": "Email marketing in Morocco: the complete guide",
+      "excerpt": "36 MAD back for every dirham spent — yet most people ignore it.",
+      "category": "Marketing",
+      "read": "6 min read",
+      "date": "2026-11-24"
+    },
+    "google-my-business-ma": {
+      "title": "Google My Business in Morocco: free guide 2026",
+      "excerpt": "Show up on Maps and local search without spending a cent.",
+      "category": "E-commerce",
+      "read": "5 min read",
+      "date": "2026-11-24"
+    },
+    "freelance-morocco": {
+      "title": "Freelancing in Morocco: from zero to your first dollar",
+      "excerpt": "From scratch to your first paying client abroad — no scams.",
+      "category": "Making money",
+      "read": "7 min read",
+      "date": "2026-11-24"
+    },
+    "morocco-social-media": {
+      "title": "Best social platforms in Morocco 2026",
+      "excerpt": "Instagram, TikTok, Facebook, LinkedIn — which one is right for you and how to choose.",
+      "category": "Marketing",
+      "read": "5 min read",
+      "date": "2026-11-23"
+    },
+    "online-money-ma": {
+      "title": "How to make money online in Morocco (with no capital)",
+      "excerpt": "5 tried-and-tested ways to earn online without spending a single dirham.",
+      "category": "Making money",
+      "read": "6 min read",
+      "date": "2026-11-23"
+    },
+    "ecommerce-payments": {
+      "title": "Online payment methods in Morocco: PayZone, CIH, PayPal",
+      "excerpt": "Every payment option available to Moroccan stores — and which one fits your sales.",
+      "category": "E-commerce",
+      "read": "4 min read",
+      "date": "2026-11-23"
+    },
+    "ecommerce-morocco": {
+      "title": "How to start e-commerce in Morocco in 2026",
+      "excerpt": "A complete step-by-step guide to launching your online store.",
+      "category": "E-commerce",
+      "read": "5 min read",
+      "date": "2026-11-19"
+    },
+    "social-media-tips": {
+      "title": "5 tips to make money from social media",
+      "excerpt": "Proven strategies to grow your following and earn from your content.",
+      "category": "Marketing",
+      "read": "4 min read",
+      "date": "2026-11-19"
+    },
+    "moliosempire-features": {
+      "title": "Molios Empire: Morocco's first social network",
+      "excerpt": "Everything you need to know about Molios Empire — features, earnings and how to join.",
+      "category": "Platform",
+      "read": "3 min read",
+      "date": "2026-11-19"
+    },
+    "dropshipping-guide": {
+      "title": "Dropshipping for beginners",
+      "excerpt": "How to start dropshipping without big capital and sell in Morocco.",
+      "category": "E-commerce",
+      "read": "6 min read",
+      "date": "2026-11-19"
+    },
+    "content-marketing": {
+      "title": "Content marketing: how to write posts that sell",
+      "excerpt": "The craft of writing content that guides a visitor toward purchase.",
+      "category": "Marketing",
+      "read": "5 min read",
+      "date": "2026-11-19"
+    },
+    "grow-store": {
+      "title": "How to grow your online store in Morocco",
+      "excerpt": "Practical steps to increase your store's sales.",
+      "category": "E-commerce",
+      "read": "5 min read",
+      "date": "2026-11-21"
+    },
+    "product-selection": {
+      "title": "How to choose the right product to sell",
+      "excerpt": "5 criteria for picking a profitable product.",
+      "category": "E-commerce",
+      "read": "4 min read",
+      "date": "2026-11-21"
+    },
+    "personal-brand": {
+      "title": "Build a strong personal brand on social media",
+      "excerpt": "How to build a personal brand that earns trust and income.",
+      "category": "Marketing",
+      "read": "5 min read",
+      "date": "2026-11-21"
+    },
+    "social-income": {
+      "title": "Making money from social media: 7 proven ways",
+      "excerpt": "7 real ways to earn from social media.",
+      "category": "Making money",
+      "read": "6 min read",
+      "date": "2026-11-21"
+    }
+  }
+}

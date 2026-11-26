@@ -1,0 +1,585 @@
+{
+  "meta": {
+    "siteName": "Molios Empire",
+    "title": "🐴 Molios Empire | Votre réseau social",
+    "description": "Partagez vos idées et vos photos, retrouvez vos amis sur Molios Empire. Une plateforme sociale moderne et rapide.",
+    "locale": "fr_MA",
+    "homeTitle": "🐴 Molios Empire | Votre réseau social",
+    "helpTitle": "🐴 Centre d'aide | Molios Empire — FAQ et guides",
+    "aboutTitle": "🐴 À propos | Molios Empire — Le réseau social né au Maroc",
+    "pricingTitle": "Tarifs et offres | Molios Empire — Gratuit et Premium",
+    "blogTitle": "🐴 Blog | Molios Empire — Marketing et e-commerce"
+  },
+  "nav": {
+    "pages": "Pages",
+    "homeB2B": "Accueil (B2B)",
+    "pricing": "Tarifs",
+    "groups": "Groupes",
+    "about": "À propos",
+    "blog": "Blog",
+    "newsletter": "Newsletter",
+    "freeCampaign": "Campagne gratuite",
+    "helpSection": "Aide",
+    "helpCenter": "Centre d'aide",
+    "privacy": "Confidentialité",
+    "terms": "Conditions d'utilisation",
+    "contact": "Contact",
+    "email": "E-mail"
+  },
+  "auth": {
+    "welcome": "Bon retour",
+    "signInToContinue": "Connectez-vous pour continuer",
+    "rememberMe": "Se souvenir de moi",
+    "signIn": "Se connecter",
+    "noAccount": "Pas encore de compte ?",
+    "signUpNow": "Inscrivez-vous",
+    "forgotPassword": "Mot de passe oublié ?",
+    "signUpFree": "Inscrivez-vous gratuitement 🚀",
+    "joinToday": "Rejoignez-nous aujourd'hui"
+  },
+  "install": {
+    "title": "Installez Molios Empire sur votre téléphone",
+    "button": "Installer",
+    "close": "✕"
+  },
+  "footer": {
+    "tagline": "Votre réseau arabo-marocain — publications, interactions, messages instantanés, groupes.",
+    "rights": "© 2026 Molios Empire — Tous droits réservés"
+  },
+  "help": {
+    "heading": "💬 Centre d'aide",
+    "subtitle": "Comment pouvons-nous vous aider ?",
+    "description": "Réponses aux questions les plus fréquentes.",
+    "faq": [
+      {
+        "q": "Comment m'inscrire ?",
+        "a": "Ouvrez moliosempire.com, cliquez sur « Inscrivez-vous » et saisissez votre e-mail. Vous recevrez un lien de confirmation."
+      },
+      {
+        "q": "Comment publier un post ?",
+        "a": "Depuis l'accueil, cliquez sur « Créer une publication », rédigez votre texte ou ajoutez une photo, puis publiez."
+      },
+      {
+        "q": "Comment modifier mon profil ?",
+        "a": "Ouvrez votre profil, cliquez sur « Modifier le profil », puis changez votre nom, votre photo ou votre bio."
+      },
+      {
+        "q": "Comment supprimer mon compte ?",
+        "a": "Rendez-vous dans Paramètres → Compte → Supprimer le compte. Cette action est définitive et irréversible."
+      },
+      {
+        "q": "Comment activer le mode sombre ?",
+        "a": "Utilisez l'icône de la lune dans la barre supérieure pour basculer entre le mode clair et le mode sombre."
+      },
+      {
+        "q": "Comment changer de langue ?",
+        "a": "Utilisez la barre supérieure pour choisir l'arabe, l'anglais ou le français."
+      },
+      {
+        "q": "Comment collaborer avec vous ?",
+        "a": "Écrivez-nous par e-mail ou sur nos réseaux sociaux et présentez-nous votre projet."
+      }
+    ],
+    "stillQuestion": "Vous avez encore une question ?"
+  },
+  "about": {
+    "storyEyebrow": "👋 Notre histoire",
+    "storyTitle": "D'une simple idée à un empire",
+    "storyBody": "Molios Empire est née d'une question toute simple : pourquoi n'existe-t-il pas un réseau social arabe conçu pour le Maroc et l'Afrique du Nord ? Aujourd'hui, il existe.",
+    "missionEyebrow": "🎯 Notre mission",
+    "missionBody": "Créer un espace numérique sûr et utile où créateurs, commerçants et curieux échangent des idées, collaborent et grandissent ensemble.",
+    "visionEyebrow": "🚀 Notre vision",
+    "visionBody": "Devenir le premier réseau social arabe — une plateforme mondiale aux racines marocaines, au service de millions d'utilisateurs dans le monde.",
+    "valuesEyebrow": "Nos valeurs",
+    "values": [
+      {
+        "icon": "🌍",
+        "title": "L'arabe d'abord",
+        "body": "Une plateforme en arabe marocain et dans les dialectes d'Afrique du Nord."
+      },
+      {
+        "icon": "⚡",
+        "title": "Rapide",
+        "body": "Des interactions instantanées, sans rechargement."
+      },
+      {
+        "icon": "🔒",
+        "title": "Sécurisé",
+        "body": "Vos données sont protégées et sauvegardées."
+      },
+      {
+        "icon": "💡",
+        "title": "Utile",
+        "body": "Des contenus pensés pour les commerçants et les créateurs."
+      }
+    ]
+  },
+  "pricing": {
+    "back": "Retour",
+    "title": "Molios Empire Premium",
+    "subtitle": "Améliorez votre expérience et soutenez la plateforme",
+    "signInRequired": "🔒 Vous devez vous connecter pour vous abonner",
+    "signIn": "Se connecter",
+    "free": "Gratuit",
+    "freePrice": "0 MAD / mois",
+    "freeForever": "Pour toujours",
+    "freeFeatures": [
+      "Publications texte",
+      "Ajout de photos",
+      "Aimer les publications",
+      "Commentaires",
+      "Suivre des utilisateurs"
+    ],
+    "currentPlan": "Votre formule actuelle",
+    "recommended": "Recommandé",
+    "premium": "Premium",
+    "premiumPrice": "29,90 MAD / mois",
+    "cancelAnytime": "Résiliable à tout moment",
+    "premiumFeatures": [
+      "Tous les avantages de l'offre gratuite",
+      "Badge vérifié ✓",
+      "Sans publicité",
+      "Visibilité prioritaire",
+      "Statistiques avancées",
+      "Support prioritaire"
+    ],
+    "payPal": "Payer avec PayPal",
+    "payPalNote": "Paiement sécurisé et chiffré par PayPal"
+  },
+  "blog": {
+    "heading": "📝 Blog",
+    "title": "Articles et conseils",
+    "description": "Des contenus pensés pour les commerçants et les créateurs.",
+    "categories": {
+      "marketing": "Marketing",
+      "content": "Contenu",
+      "commerce": "E-commerce",
+      "earning": "Revenus",
+      "platform": "Plateforme"
+    },
+    "readMinutes": "min de lecture"
+  },
+  "metaExtra": {
+    "landingTitle": "Molios Empire B2B | La communauté e-commerce du Maroc",
+    "landingDescription": "Rejoignez la plus grande communauté arabe du e-commerce au Maroc : boutiques, marketing, soutien et conseils.",
+    "campaignTitle": "Campagne de croissance gratuite | Molios Empire",
+    "campaignDescription": "Une campagne de croissance 100 % gratuite — parrainages, défi contenu et communauté de commerçants. Sans publicité.",
+    "newsletterTitle": "Newsletter | Molios Empire",
+    "newsletterDescription": "Inscrivez-vous à la newsletter de Molios Empire — e-commerce, marketing digital et croissance au Maroc, chaque semaine.",
+    "privacyTitle": "Politique de confidentialité | Molios Empire",
+    "privacyDescription": "Politique de confidentialité de Molios Empire — comment nous collectons, utilisons et protégeons vos données.",
+    "termsTitle": "Conditions d'utilisation | Molios Empire",
+    "termsDescription": "Conditions d'utilisation de Molios Empire — les règles qui encadrent la plateforme.",
+    "groupsTitle": "Groupes | Molios Empire",
+    "groupsDescription": "Découvrez les groupes Molios Empire et rejoignez la communauté des commerçants et créateurs marocains. Créez votre propre groupe."
+  },
+  "home": {
+    "loading": "Chargement..."
+  },
+  "authUi": {
+    "createAccount": "Créer un compte",
+    "joinUs": "Rejoignez-nous",
+    "emailPlaceholder": "Adresse e-mail",
+    "passwordPlaceholder": "Mot de passe",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe",
+    "signUp": "S'inscrire",
+    "haveAccount": "Vous avez déjà un compte ? Connectez-vous",
+    "enterEmailFirst": "Saisissez d'abord votre e-mail",
+    "resetSent": "Lien de réinitialisation envoyé par e-mail ✅",
+    "accountCreated": "Compte créé ! Vous pouvez vous connecter.",
+    "loading": "Chargement..."
+  },
+  "pwa": {
+    "title": "Installez Molios Empire sur votre téléphone",
+    "button": "Installer",
+    "close": "Fermer"
+  },
+  "landing": {
+    "eyebrow": "🚀 La communauté e-commerce n°1 au Maroc",
+    "titleA": "Transformez votre boutique, d'une idée",
+    "titleB": "à un empire commercial",
+    "subtitle": "Rejoignez la plus grande communauté arabe du e-commerce — les commerçants partagent leurs secrets, leurs fournisseurs de confiance et des stratégies éprouvées.",
+    "stat1": "commerçants actifs",
+    "stat2": "fournisseurs fiables",
+    "stat3": "assistance 24h/24",
+    "featuresTitle": "Ce que vous obtenez",
+    "features": [
+      {
+        "icon": "💡",
+        "t": "Stratégies éprouvées",
+        "d": "Des tactics de commerçants qui sont passés par là"
+      },
+      {
+        "icon": "🤝",
+        "t": "Fournisseurs fiables",
+        "d": "Une liste vérifiée pour démarrer rapidement"
+      },
+      {
+        "icon": "🎓",
+        "t": "Sessions en direct",
+        "d": "Ateliers et questions-réponses chaque semaine"
+      },
+      {
+        "icon": "📦",
+        "t": "Modèles prêts",
+        "d": "Modèles de boutiques, publicités et e-mails"
+      },
+      {
+        "icon": "🛒",
+        "t": "Marché de services",
+        "d": "Collaborez avec d'autres commerçants et gagnez du temps"
+      },
+      {
+        "icon": "📈",
+        "t": "Statistiques",
+        "d": "Suivez votre boutique et apprenez des autres"
+      }
+    ],
+    "plansTitle": "Choisissez votre formule",
+    "recommended": "Recommandé",
+    "period": "/mois",
+    "plan1": {
+      "name": "Gratuit",
+      "features": [
+        "Accès à 3 salons de discussion",
+        "Lecture des publications publiques",
+        "Participation aux discussions",
+        "Soutien de la communauté"
+      ],
+      "cta": "Commencer gratuitement"
+    },
+    "plan2": {
+      "name": "Basique",
+      "features": [
+        "Accès complet à tous les salons",
+        "Téléchargement de tous les modèles",
+        "Sessions en direct",
+        "Liste de fournisseurs fiables",
+        "Marché de services interne"
+      ],
+      "cta": "S'abonner"
+    },
+    "plan3": {
+      "name": "Premium",
+      "features": [
+        "Tous les avantages Basique",
+        "Consultation mensuelle",
+        "Badge VIP",
+        "Support prioritaire",
+        "Accès anticipé aux nouveautés"
+      ],
+      "cta": "S'abonner"
+    },
+    "ctaTitle": "Commencez votre parcours vers la réussite dès aujourd'hui",
+    "ctaText": "Rejoignez plus de 500 commerçants qui développent leur activité chaque jour",
+    "ctaButton": "Rejoignez gratuitement",
+    "footerNote": "Molios Empire — là où les commerçants se rencontrent et les boutiques grandissent"
+  },
+  "campaign": {
+    "eyebrow": "🌱 100 % gratuit — sans publicité",
+    "titleA": "Grandissez avec nous",
+    "titleB": "sans argent",
+    "subtitle": "Croissance organique : parrainages + contenu + communauté. Plus vous publiez et interagissez, plus vous grandissez — et gagnez Premium gratuitement.",
+    "cta": "Lancer la campagne 🚀",
+    "stepsTitle": "4 étapes",
+    "steps": [
+      {
+        "icon": "🎁",
+        "t": "1. Invitez vos amis",
+        "d": "3 parrainages = 7 jours de Premium gratuit. Partagez votre lien personnel."
+      },
+      {
+        "icon": "✍️",
+        "t": "2. Publiez chaque jour",
+        "d": "Une publication par jour. Partagez votre expérience, vos conseils ou votre produit."
+      },
+      {
+        "icon": "🎬",
+        "t": "3. Vidéo courte",
+        "d": "Une Reel/TikTok courte (15–30 s) — portée maximale."
+      },
+      {
+        "icon": "🤝",
+        "t": "4. Interagissez",
+        "d": "Répondez à 20 publications par jour. L'engagement est la monnaie."
+      }
+    ],
+    "rewardsTitle": "Récompenses",
+    "rewards": [
+      {
+        "n": "1",
+        "label": "publication",
+        "reward": "Plus de visibilité"
+      },
+      {
+        "n": "3",
+        "label": "parrainages",
+        "reward": "7 jours de Premium"
+      },
+      {
+        "n": "7",
+        "label": "jours d'affilée",
+        "reward": "Badge « Actif »"
+      },
+      {
+        "n": "30",
+        "label": "publications",
+        "reward": "Badge « Créateur »"
+      }
+    ],
+    "rulesTitle": "🎯 Règles",
+    "rules": [
+      "Une publication par jour (texte, photo ou vidéo)",
+      "Interagissez avec 20 publications par jour",
+      "Pas de spam, pas de haine, pas de contenu fictif",
+      "Partagez votre lien de parrainage"
+    ],
+    "readyTitle": "Prêt ?",
+    "readyCta": "Inscrivez-vous et commencez 🌱"
+  },
+  "newsletter": {
+    "eyebrow": "✉️ Newsletter gratuite",
+    "titleA": "Conseils hebdomadaires sur le e-commerce",
+    "titleB": "et le marketing digital au Maroc",
+    "subtitle": "Un seul e-mail chaque vendredi. Pas de harcèlement, pas de publicités indésirables. Désabonnez-vous à tout moment.",
+    "placeholder": "Votre adresse e-mail",
+    "submit": "S'inscrire gratuitement",
+    "submitting": "Inscription...",
+    "invalid": "Saisissez une adresse e-mail valide.",
+    "duplicate": "Vous êtes déjà inscrit — merci ! 🌟",
+    "done": "Inscription confirmée ! Les conseils arrivent. 🚀",
+    "error": "Une erreur est survenue. Réessayez.",
+    "question": "Une question ?",
+    "what": [
+      {
+        "icon": "🛒",
+        "title": "E-commerce",
+        "text": "Vendre davantage : paiement, livraison, nouveaux clients."
+      },
+      {
+        "icon": "📈",
+        "title": "Marketing digital",
+        "text": "Réseaux sociaux, Reels, e-mail et SEO."
+      },
+      {
+        "icon": "🇲🇦",
+        "title": "Marché marocain",
+        "text": "Actualités et études de cas du Maroc."
+      },
+      {
+        "icon": "🎁",
+        "title": "Avantages",
+        "text": "Offres et coupons réservés aux abonnés."
+      }
+    ]
+  },
+  "legal": {
+    "lastUpdated": "Dernière mise à jour : novembre 2026",
+    "privacyTitle": "🔒 Politique de confidentialité",
+    "privacy": [
+      {
+        "t": "1. Données collectées",
+        "d": "Nous collectons les informations que vous nous donnez directement : nom, e-mail, mot de passe (chiffré) et photo de profil. Nous collectons aussi le contenu que vous partagez : publications, commentaires et photos."
+      },
+      {
+        "t": "2. Utilisation",
+        "d": "Nous utilisons les données pour : (1) fournir le service, (2) maintenir les comptes, (3) améliorer l'expérience, (4) vous contacter. Nous ne vendons jamais vos données à des tiers."
+      },
+      {
+        "t": "3. Protection",
+        "d": "Nous utilisons le chiffrement SSL, une authentification sécurisée (Supabase) et des politiques d'accès strictes (RLS). Les serveurs sont hébergés par Vercel et Supabase."
+      },
+      {
+        "t": "4. Vos droits",
+        "d": "Vous pouvez demander une copie de vos données, les corriger ou supprimer entièrement votre compte. Contact : privacy@moliosempire.com"
+      },
+      {
+        "t": "5. Cookies",
+        "d": "Nous utilisons des cookies pour les sessions et préférences (mode sombre, langue). Vous pouvez les supprimer dans votre navigateur."
+      },
+      {
+        "t": "6. Modifications",
+        "d": "Nous pouvons mettre à jour cette politique. Tout changement important vous sera communiqué par e-mail ou notification."
+      }
+    ],
+    "termsTitle": "📜 Conditions d'utilisation",
+    "terms": [
+      {
+        "t": "1. Acceptation",
+        "d": "En utilisant Molios Empire, vous acceptez ces conditions. Si vous les refusez, n'utilisez pas la plateforme."
+      },
+      {
+        "t": "2. Compte",
+        "d": "Vous devez avoir un compte pour publier et interagir. Vous êtes responsable de la confidentialité de votre mot de passe. Les comptes sont personnels et non transférables."
+      },
+      {
+        "t": "3. Contenu",
+        "d": "Vous êtes responsable de ce que vous publiez. Sont interdits : la haine, la violence, le harcèlement, les contenus illégaux et l'usurpation d'identité."
+      },
+      {
+        "t": "4. Respect",
+        "d": "Traitez les autres utilisateurs avec respect. Les insultes, menaces et le spam sont interdits."
+      },
+      {
+        "t": "5. Propriété intellectuelle",
+        "d": "Votre contenu vous appartient, mais vous nous accordez une licence pour l'afficher sur la plateforme. Ne publiez pas le contenu d'autrui sans autorisation."
+      },
+      {
+        "t": "6. Résiliation",
+        "d": "Nous pouvons suspendre ou supprimer tout compte qui enfreint ces conditions. Vous pouvez aussi supprimer votre compte dans les paramètres."
+      },
+      {
+        "t": "7. Responsabilité",
+        "d": "La plateforme est fournie « telle quelle ». Nous ne garantissons pas un fonctionnement sans interruption ni erreur. Notre responsabilité est limitée par la loi."
+      },
+      {
+        "t": "8. Modifications",
+        "d": "Nous pouvons modifier ces conditions. Continuer à utiliser la plateforme vaut acceptation des nouvelles conditions."
+      }
+    ]
+  },
+  "pricingUi": {
+    "back": "Retour",
+    "subtitle": "Améliorez votre expérience et soutenez la plateforme",
+    "signInRequired": "🔒 Vous devez vous connecter pour vous abonner",
+    "success": "🎉 Abonnement réussi ! Bienvenue dans Premium",
+    "errorGeneric": "Une erreur est survenue. Réessayez.",
+    "errorPrefix": "Erreur : ",
+    "free": "Gratuit",
+    "perMonth": "MAD / mois",
+    "forever": "Pour toujours",
+    "currentPlan": "Votre formule actuelle",
+    "recommended": "Recommandé",
+    "cancelAnytime": "Résiliable à tout moment",
+    "youArePremium": "Vous êtes Premium ✓",
+    "paypal": "Payer avec PayPal",
+    "paypalMissing": "PayPal non configuré — ajoutez NEXT_PUBLIC_PAYPAL_CLIENT_ID",
+    "secureNote": "Paiement sécurisé et chiffré par"
+  },
+  "article": {
+    "notice": "La version complète de cet article est actuellement disponible en arabe uniquement.",
+    "readingArabic": "Lire l'article en arabe"
+  },
+  "blogPosts": {
+    "whatsapp-business-ma": {
+      "title": "WhatsApp Business au Maroc : comment vendre davantage",
+      "excerpt": "Guide pratique : profil, catalogue, réponses rapides et listes de diffusion.",
+      "category": "Marketing",
+      "read": "5 min de lecture",
+      "date": "2026-11-24"
+    },
+    "instagram-reels-ma": {
+      "title": "Instagram Reels : comment atteindre des milliers de vues",
+      "excerpt": "6 règles d'or pour faire décoller vos Reels.",
+      "category": "Contenu",
+      "read": "6 min de lecture",
+      "date": "2026-11-24"
+    },
+    "email-marketing-ma": {
+      "title": "L'e-mail marketing au Maroc : le guide complet",
+      "excerpt": "36 MAD gagnés pour chaque dirham investi — et pourtant, beaucoup l'ignorent.",
+      "category": "Marketing",
+      "read": "6 min de lecture",
+      "date": "2026-11-24"
+    },
+    "google-my-business-ma": {
+      "title": "Google My Business au Maroc : guide gratuit 2026",
+      "excerpt": "Apparaissez sur Maps et dans la recherche locale sans dépenser un centime.",
+      "category": "E-commerce",
+      "read": "5 min de lecture",
+      "date": "2026-11-24"
+    },
+    "freelance-morocco": {
+      "title": "Le freelancing au Maroc : de zéro au premier dollar",
+      "excerpt": "De zéro au premier client à l'étranger — sans arnaque.",
+      "category": "Revenus",
+      "read": "7 min de lecture",
+      "date": "2026-11-24"
+    },
+    "morocco-social-media": {
+      "title": "Meilleures plateformes sociales au Maroc en 2026",
+      "excerpt": "Instagram, TikTok, Facebook, LinkedIn — laquelle vous convient et comment choisir.",
+      "category": "Marketing",
+      "read": "5 min de lecture",
+      "date": "2026-11-23"
+    },
+    "online-money-ma": {
+      "title": "Comment gagner de l'argent en ligne au Maroc (sans capital)",
+      "excerpt": "5 méthodes éprouvées pour gagner en ligne sans dépenser un seul dirham.",
+      "category": "Revenus",
+      "read": "6 min de lecture",
+      "date": "2026-11-23"
+    },
+    "ecommerce-payments": {
+      "title": "Moyens de paiement en ligne au Maroc : PayZone, CIH, PayPal",
+      "excerpt": "Toutes les options de paiement pour les boutiques marocaines — et la meilleure pour vos ventes.",
+      "category": "E-commerce",
+      "read": "4 min de lecture",
+      "date": "2026-11-23"
+    },
+    "ecommerce-morocco": {
+      "title": "Comment lancer une boutique en ligne au Maroc en 2026",
+      "excerpt": "Un guide complet, étape par étape, pour créer votre boutique en ligne.",
+      "category": "E-commerce",
+      "read": "5 min de lecture",
+      "date": "2026-11-19"
+    },
+    "social-media-tips": {
+      "title": "5 conseils pour gagner de l'argent avec les réseaux sociaux",
+      "excerpt": "Des stratégies éprouvées pour développer votre audience et monétiser votre contenu.",
+      "category": "Marketing",
+      "read": "4 min de lecture",
+      "date": "2026-11-19"
+    },
+    "moliosempire-features": {
+      "title": "Molios Empire : le premier réseau social marocain",
+      "excerpt": "Tout savoir sur Molios Empire — fonctionnalités, revenus et comment s'inscrire.",
+      "category": "Plateforme",
+      "read": "3 min de lecture",
+      "date": "2026-11-19"
+    },
+    "dropshipping-guide": {
+      "title": "Le dropshipping pour débutants",
+      "excerpt": "Comment démarrer le dropshipping sans gros capital et vendre au Maroc.",
+      "category": "E-commerce",
+      "read": "6 min de lecture",
+      "date": "2026-11-19"
+    },
+    "content-marketing": {
+      "title": "Content marketing : écrire des publications qui vendent",
+      "excerpt": "L'art d'écrire des contenus qui accompagnent le visiteur jusqu'à l'achat.",
+      "category": "Marketing",
+      "read": "5 min de lecture",
+      "date": "2026-11-19"
+    },
+    "grow-store": {
+      "title": "Comment développer votre boutique en ligne au Maroc",
+      "excerpt": "Des étapes concrètes pour augmenter les ventes de votre boutique.",
+      "category": "E-commerce",
+      "read": "5 min de lecture",
+      "date": "2026-11-21"
+    },
+    "product-selection": {
+      "title": "Comment choisir le bon produit à vendre",
+      "excerpt": "5 critères pour repérer un produit rentable.",
+      "category": "E-commerce",
+      "read": "4 min de lecture",
+      "date": "2026-11-21"
+    },
+    "personal-brand": {
+      "title": "Construire une marque personnelle forte sur les réseaux sociaux",
+      "excerpt": "Comment bâtir une marque personnelle qui inspire confiance et génère des revenus.",
+      "category": "Marketing",
+      "read": "5 min de lecture",
+      "date": "2026-11-21"
+    },
+    "social-income": {
+      "title": "Gagner de l'argent avec les réseaux sociaux : 7 méthodes éprouvées",
+      "excerpt": "7 façons concrètes de monétiser les réseaux sociaux.",
+      "category": "Revenus",
+      "read": "6 min de lecture",
+      "date": "2026-11-21"
+    }
+  }
+}

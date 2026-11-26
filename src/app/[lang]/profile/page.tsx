@@ -1,0 +1,382 @@
+'use client'
+
+import { useState, useEffect } from 'react'
+import { createClient } from '@/utils/supabase/client'
+import { ArrowLeft, Users, UserCheck, FileText, LogOut, Camera, Pencil, Save, X, Trash2, AlertTriangle, Bookmark } from 'lucide-react'
+import Link from '@/components/LocaleLink'
+
+export default function Profile() {
+  const [user, setUser] = useState<any>(null)
+  const [profile, setProfile] = useState<any>(null)
+  const [posts, setPosts] = useState<any[]>([])
+  const [stats, setStats] = useState({ posts: 0, followers: 0, following: 0 })
+  const [uploading, setUploading] = useState(false)
+  
+  const [isEditing, setIsEditing] = useState(false)
+  const [editName, setEditName] = useState('')
+  const [editBio, setEditBio] = useState('')
+  const [saving, setSaving] = useState(false)
+  
+  // حالات حذف الحساب
+  const [showDeleteModal, setShowDeleteModal] = useState(false)
+  const [deleteConfirmText, setDeleteConfirmText] = useState('')
+  const [deleting, setDeleting] = useState(false)
+  const [referralCount, setReferralCount] = useState(0)
+
+  const supabase = createClient()
+
+  useEffect(() => {
+    const getData = async () => {
+      const { data: { user } } = await supabase.auth.getUser()
+      if (!user) { 
+        window.location.href = '/'
+        return 
+      }
+      setUser(user)
+      
+      const { data: profileData } = await supabase.from('profiles').select('*').eq('id', user.id).single()
+      setProfile(profileData)
+      setEditName(profileData?.full_name || '')
+      setEditBio(profileData?.bio || '')
+
+      const { data: postsData } = await supabase.from('posts').select('*').eq('user_id', user.id).order('created_at', { ascending: false })
+      setPosts(postsData || [])
+      setStats({ posts: postsData?.length || 0, followers: 0, following: 0 })
+
+      const { count: followers } = await supabase.from('follows').select('*', { count: 'exact', head: true }).eq('following_id', user.id)
+      const { count: following } = await supabase.from('follows').select('*', { count: 'exact', head: true }).eq('follower_id', user.id)
+      
+      setStats({ 
+        posts: postsData?.length || 0, 
+        followers: followers || 0, 
+        following: following || 0 
+      })
+
+      // عدد الدعوات
+      const { count: refCount } = await supabase.from('referrals').select('*', { count: 'exact', head: true }).eq('referrer_id', user.id)
+      setReferralCount(refCount || 0)
+    }
+    getData()
+  }, [])
+
+  const handleLogout = async () => {
+    await supabase.auth.signOut()
+    window.location.href = '/'
+  }
+
+  const handleAvatarUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file || !user) return
+
+    setUploading(true)
+    try {
+      const fileExt = file.name.split('.').pop()
+      const fileName = `${user.id}-${Date.now()}.${fileExt}`
+      
+      const { error: uploadError } = await supabase.storage.from('avatars').upload(fileName, file, { upsert: true })
+      if (uploadError) throw uploadError
+
+      const { data: { publicUrl } } = supabase.storage.from('avatars').getPublicUrl(fileName)
+
+      const { error: updateError } = await supabase.from('profiles').update({ avatar_url: publicUrl }).eq('id', user.id)
+      if (updateError) throw updateError
+
+      setProfile({ ...profile, avatar_url: publicUrl })
+    } catch (error: any) {
+      alert('خطأ ف رفع الصورة: ' + error.message)
+    } finally {
+      setUploading(false)
+    }
+  }
+
+  const handleSaveProfile = async () => {
+    setSaving(true)
+    try {
+      const { error } = await supabase
+        .from('profiles')
+        .update({ full_name: editName, bio: editBio })
+        .eq('id', user.id)
+      
+      if (error) throw error
+      
+      setProfile({ ...profile, full_name: editName, bio: editBio })
+      setIsEditing(false)
+    } catch (error: any) {
+      alert('خطأ ف الحفظ: ' + error.message)
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  // 🌟 ميزة حذف الحساب
+  const handleDeleteAccount = async () => {
+    if (deleteConfirmText !== 'حذف') return
+    if (!user) return
+    
+    setDeleting(true)
+    try {
+      // 1. حذف الصور من Storage (avatars)
+      const { data: avatarFiles } = await supabase.storage.from('avatars').list()
+      const userAvatars = avatarFiles?.filter(f => f.name.startsWith(user.id)) || []
+      if (userAvatars.length > 0) {
+        await supabase.storage.from('avatars').remove(userAvatars.map(f => f.name))
+      }
+
+      // 2. حذف الصور من Storage (posts)
+      const { data: postFiles } = await supabase.storage.from('posts').list()
+      const userPosts = postFiles?.filter(f => f.name.startsWith(user.id)) || []
+      if (userPosts.length > 0) {
+        await supabase.storage.from('posts').remove(userPosts.map(f => f.name))
+      }
+
+      // 3. حذف كل البيانات المرتبطة بالمستخدم (الترتيب مهم بسبب foreign keys)
+      await supabase.from('messages').delete().eq('sender_id', user.id)
+      await supabase.from('comment_likes').delete().eq('user_id', user.id)
+      await supabase.from('comments').delete().eq('user_id', user.id)
+      await supabase.from('likes').delete().eq('user_id', user.id)
+      await supabase.from('notifications').delete().eq('user_id', user.id)
+      await supabase.from('notifications').delete().eq('actor_id', user.id)
+      await supabase.from('follows').delete().eq('follower_id', user.id)
+      await supabase.from('follows').delete().eq('following_id', user.id)
+      await supabase.from('posts').delete().eq('user_id', user.id)
+      await supabase.from('conversations').delete().or(`participant_1.eq.${user.id},participant_2.eq.${user.id}`)
+      await supabase.from('profiles').delete().eq('id', user.id)
+
+      // 4. تسجيل الخروج
+      await supabase.auth.signOut()
+
+      // 5. رسالة النجاح
+      alert('✅ تم حذف حسابك بنجاح. نشكرك على تجربتك مع Molios Empire!')
+      
+      // 6. التوجيه للصفحة الرئيسية
+      window.location.href = '/'
+    } catch (error: any) {
+      console.error('Error deleting account:', error)
+      alert('خطأ ف حذف الحساب: ' + error.message)
+    } finally {
+      setDeleting(false)
+    }
+  }
+
+  if (!user || !profile) {
+    return <div className="min-h-screen flex items-center justify-center text-gray-500">جاري التحميل...</div>
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-50 p-4">
+      <div className="max-w-2xl mx-auto">
+        <div className="flex justify-between items-center mb-6">
+          <Link href="/" className="flex items-center gap-2 text-gray-600 hover:text-blue-600">
+            <ArrowLeft size={20} /> رجوع للرئيسية
+          </Link>
+          <button onClick={handleLogout} className="flex items-center gap-2 text-red-600 hover:text-red-700 text-sm">
+            <LogOut size={18} /> خروج
+          </button>
+        </div>
+
+        <div className="bg-white p-6 rounded-xl shadow mb-6">
+          <div className="flex items-start justify-between mb-6">
+            <div className="flex items-center gap-4">
+              <div className="relative group cursor-pointer" onClick={() => !isEditing && (document.getElementById('avatar-input') as HTMLInputElement)?.click()}>
+                {profile.avatar_url ? (
+                  <img src={profile.avatar_url} alt="Avatar" className="w-20 h-20 rounded-full object-cover border-2 border-blue-500" />
+                ) : (
+                  <div className="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold text-3xl border-2 border-blue-500">
+                    {profile.username?.[0]?.toUpperCase() || 'U'}
+                  </div>
+                )}
+                {!isEditing && (
+                  <div className="absolute inset-0 bg-black/50 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                    <Camera className="text-white" size={24} />
+                  </div>
+                )}
+                <input id="avatar-input" type="file" accept="image/*" onChange={handleAvatarUpload} className="hidden" />
+              </div>
+              
+              <div className="flex-1">
+                {isEditing ? (
+                  <div className="space-y-2">
+                    <input 
+                      type="text" 
+                      value={editName} 
+                      onChange={(e) => setEditName(e.target.value)} 
+                      placeholder="الاسم الكامل" 
+                      className="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
+                    />
+                    <textarea 
+                      value={editBio} 
+                      onChange={(e) => setEditBio(e.target.value)} 
+                      placeholder="نبذة تعريفية عنك..." 
+                      rows={2}
+                      className="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none resize-none"
+                    />
+                    <div className="flex gap-2">
+                      <button onClick={handleSaveProfile} disabled={saving} className="flex items-center gap-1 bg-blue-600 text-white px-3 py-1.5 rounded-lg text-sm hover:bg-blue-700 disabled:opacity-50">
+                        <Save size={16} /> {saving ? 'جاري الحفظ...' : 'حفظ'}
+                      </button>
+                      <button onClick={() => { setIsEditing(false); setEditName(profile.full_name || ''); setEditBio(profile.bio || ''); }} className="flex items-center gap-1 bg-gray-200 text-gray-700 px-3 py-1.5 rounded-lg text-sm hover:bg-gray-300">
+                        <X size={16} /> إلغاء
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <>
+                    <h1 className="text-2xl font-bold text-gray-900">{profile.full_name || profile.username}</h1>
+                    <p className="text-gray-500">@{profile.username}</p>
+                    {profile.bio && <p className="text-gray-700 mt-2 text-sm">{profile.bio}</p>}
+                    {uploading && <p className="text-sm text-blue-600 mt-1">جاري رفع الصورة...</p>}
+                  </>
+                )}
+              </div>
+            </div>
+            
+            {!isEditing && (
+              <button onClick={() => setIsEditing(true)} className="flex items-center gap-1 border border-gray-300 px-3 py-1.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">
+                <Pencil size={16} /> تعديل
+              </button>
+            )}
+          </div>
+
+          <div className="flex gap-6 border-t pt-4">
+            <div className="text-center flex-1">
+              <p className="text-xl font-bold text-gray-900">{stats.posts}</p>
+              <p className="text-sm text-gray-500 flex items-center gap-1 justify-center"><FileText size={14} /> منشورات</p>
+            </div>
+            <div className="text-center flex-1">
+              <p className="text-xl font-bold text-gray-900">{stats.followers}</p>
+              <p className="text-sm text-gray-500 flex items-center gap-1 justify-center"><Users size={14} /> متابعين</p>
+            </div>
+            <div className="text-center flex-1">
+              <p className="text-xl font-bold text-gray-900">{stats.following}</p>
+              <p className="text-sm text-gray-500 flex items-center gap-1 justify-center"><UserCheck size={14} /> متابَعين</p>
+            </div>
+          </div>
+        </div>
+
+        {/* 🎁 دعوة الأصدقاء */}
+        <div className="bg-white p-6 rounded-xl shadow mb-6">
+          <h3 className="text-lg font-bold text-gray-900 mb-2">🎁 دعوة الأصدقاء</h3>
+          <p className="text-sm text-gray-500 mb-3">شارك رابط الدعوة ديالك و ربح مكافآت.</p>
+          <div className="flex items-center gap-2 mb-3">
+            <span className="text-sm font-medium text-gray-700">عدد الدعوات:</span>
+            <span className="text-lg font-bold text-blue-600">{referralCount}</span>
+            {referralCount >= 3 && <span className="text-xs bg-green-100 text-green-600 px-2 py-0.5 rounded-full font-medium">🎁 مكافأة مفعلة</span>}
+          </div>
+          <div className="flex gap-2">
+            <input
+              readOnly
+              value={`https://www.moliosempire.com/?ref=${profile?.username || user?.id || ''}`}
+              className="flex-1 p-2 border rounded-lg text-sm text-gray-600 bg-gray-50"
+            />
+            <button
+              onClick={() => {
+                navigator.clipboard.writeText(`https://www.moliosempire.com/?ref=${profile?.username || user?.id || ''}`)
+                alert('تم نسخ رابط الدعوة!')
+              }}
+              className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700"
+            >
+              نسخ
+            </button>
+          </div>
+          <p className="text-xs text-gray-400 mt-2">🎯 3 دعوات = مكافأة (7 أيام Premium)</p>
+        </div>
+
+        <h2 className="text-xl font-bold text-gray-900 mb-4">منشوراتي</h2>
+        <div className="space-y-4">
+          {posts.length === 0 ? (
+            <p className="text-center text-gray-500 bg-white p-6 rounded-xl shadow">مازال ما نشرتي والو</p>
+          ) : (
+            posts.map((post: any) => (
+              <div key={post.id} className="bg-white p-4 rounded-xl shadow">
+                <p className="text-gray-800 mb-2 whitespace-pre-wrap">{post.content}</p>
+                {post.image_url && <img src={post.image_url} alt="Post" className="w-full rounded-lg max-h-64 object-cover mb-2" />}
+                <p className="text-xs text-gray-400">{new Date(post.created_at).toLocaleDateString('ar-MA')}</p>
+              </div>
+            ))
+          )}
+        </div>
+
+        {/* 🌟 منطقة الإعدادات الخطيرة */}
+        <div className="mt-8 bg-white p-6 rounded-xl shadow border-2 border-red-100">
+          <h3 className="text-lg font-bold text-red-600 mb-2 flex items-center gap-2">
+            <AlertTriangle size={20} /> منطقة الخطر
+          </h3>
+          <p className="text-sm text-gray-600 mb-4">
+            حذف الحساب هو إجراء نهائي. سيتم حذف جميع بياناتك ومنشوراتك ورسائلك بشكل دائم.
+          </p>
+          <button 
+            onClick={() => setShowDeleteModal(true)}
+            className="flex items-center gap-2 bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition text-sm font-medium"
+          >
+            <Trash2 size={16} /> حذف حسابي نهائياً
+          </button>
+        </div>
+      </div>
+
+      {/* Modal تأكيد الحذف */}
+      {showDeleteModal && (
+        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-xl shadow-xl w-full max-w-md p-6">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
+                <AlertTriangle className="text-red-600" size={24} />
+              </div>
+              <div>
+                <h2 className="text-lg font-bold text-gray-900">حذف الحساب نهائياً</h2>
+                <p className="text-sm text-gray-500">هاد الإجراء ما يمكنش التراجع عنو</p>
+              </div>
+            </div>
+
+            <div className="bg-red-50 border border-red-200 rounded-lg p-3 mb-4">
+              <p className="text-sm text-red-800 mb-2">غادي يتحيد من حسابك:</p>
+              <ul className="text-sm text-red-700 list-disc list-inside space-y-1">
+                <li>كل المنشورات والصور ديالك</li>
+                <li>كل التعليقات والإعجابات</li>
+                <li>كل الرسائل والمحادثات</li>
+                <li>كل المتابعين والمتابَعين</li>
+                <li>كل الإشعارات</li>
+                <li>صورة البروفايل والـ Bio</li>
+              </ul>
+            </div>
+
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              باش تتأكد، كتب <b className="text-red-600">"حذف"</b> فـ الخانة تحت:
+            </label>
+            <input 
+              type="text"
+              value={deleteConfirmText}
+              onChange={(e) => setDeleteConfirmText(e.target.value)}
+              placeholder='اكتب "حذف" هنا'
+              className="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 outline-none mb-4"
+            />
+
+            <div className="flex gap-2">
+              <button 
+                onClick={() => { setShowDeleteModal(false); setDeleteConfirmText('') }}
+                className="flex-1 bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition text-sm font-medium"
+              >
+                إلغاء
+              </button>
+              <button 
+                onClick={handleDeleteAccount}
+                disabled={deleteConfirmText !== 'حذف' || deleting}
+                className="flex-1 bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed transition text-sm font-medium flex items-center justify-center gap-2"
+              >
+                {deleting ? (
+                  <>
+                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                    جاري الحذف...
+                  </>
+                ) : (
+                  <>
+                    <Trash2 size={16} /> حذف نهائياً
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}

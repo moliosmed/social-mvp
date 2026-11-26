@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { createClient } from '@/utils/supabase/client'
 import { ArrowLeft, Plus, Users, UserPlus, UserMinus, X, Image as ImageIcon, Send, Trash2, Settings, Globe, Lock } from 'lucide-react'
-import Link from 'next/link'
+import Link from '@/components/LocaleLink'
 
 export default function Groups() {
   const [user, setUser] = useState<any>(null)

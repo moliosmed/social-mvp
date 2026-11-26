@@ -1,26 +1,11 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
+import { useParams } from 'next/navigation'
+import { getDictionary, localeOf } from '@/i18n'
 import { createClient } from '@/utils/supabase/client'
 import { Check, X, Sparkles, ArrowLeft, Loader2 } from 'lucide-react'
-import Link from 'next/link'
-
-const FREE_FEATURES = [
-  'إنشاء منشورات نصية',
-  'إضافة صور',
-  'الإعجاب بالمنشورات',
-  'التعليقات',
-  'متابعة المستخدمين',
-]
-
-const PREMIUM_FEATURES = [
-  'كل مميزات المجاني',
-  'علامة التوثيق ✓',
-  'بدون إعلانات',
-  'أولوية في الظهور',
-  'إحصائيات متقدمة',
-  'دعم أولوية',
-]
+import Link from '@/components/LocaleLink'
 
 export default function Pricing() {
   const [user, setUser] = useState<any>(null)
@@ -29,6 +14,12 @@ export default function Pricing() {
   const [error, setError] = useState('')
   const [success, setSuccess] = useState(false)
   const paypalRef = useRef<any>(null)
+  const params = useParams<{ lang: string }>()
+  const locale = localeOf(params?.lang)
+  const d = getDictionary(locale)
+  const t = d.pricingUi
+  const FREE_FEATURES = d.pricing.freeFeatures
+  const PREMIUM_FEATURES = d.pricing.premiumFeatures
 
   const supabase = createClient()
 
@@ -88,7 +79,7 @@ export default function Pricing() {
     }
 
     const script = document.createElement('script')
-    script.src = `https://www.paypal.com/sdk/js?client-id=${clientId}&vault=true&intent=subscription&locale=ar_MA&currency=MAD`
+    script.src = `https://www.paypal.com/sdk/js?client-id=${clientId}&vault=true&intent=subscription&locale=${locale === 'fr' ? 'fr_FR' : locale === 'en' ? 'en_US' : 'ar_MA'}&currency=MAD`
     script.setAttribute('data-paypal-sdk', 'true')
     script.setAttribute('data-namespace', 'paypalSdk')
     script.onload = renderPaypal
@@ -96,7 +87,7 @@ export default function Pricing() {
   }, [user, profile])
 
   const handleSubscribe = async () => {
-    if (!user) { window.location.href = '/'; return }
+    if (!user) { window.location.href = `/${locale}`; return }
     setLoading(true)
     setError('')
     try {
@@ -109,10 +100,10 @@ export default function Pricing() {
       if (data.url) {
         window.location.href = data.url
       } else {
-        setError(data.error || 'حدث خطأ، حاول مرة أخرى')
+        setError(data.error || t.errorGeneric)
       }
     } catch (e: any) {
-      setError('حدث خطأ: ' + e.message)
+      setError(t.errorPrefix + e.message)
     } finally {
       setLoading(false)
     }
@@ -125,7 +116,7 @@ export default function Pricing() {
       <div className="max-w-4xl mx-auto">
         <div className="flex items-center gap-3 mb-8">
           <Link href="/" className="flex items-center gap-2 text-gray-600 hover:text-blue-600">
-            <ArrowLeft size={20} /> رجوع
+            <ArrowLeft size={20} /> {t.back}
           </Link>
         </div>
 
@@ -133,21 +124,21 @@ export default function Pricing() {
           <h1 className="text-4xl font-bold text-gray-900 mb-3">
             <span className="text-blue-600">Molios Empire</span> Premium
           </h1>
-          <p className="text-gray-500 text-lg">طور تجربتك و ادعم المنصة</p>
+          <p className="text-gray-500 text-lg">{t.subtitle}</p>
         </div>
 
         {!user && (
           <div className="bg-blue-50 border border-blue-200 text-blue-700 px-4 py-4 rounded-xl mb-6 text-center">
-            <p className="font-semibold mb-2">🔒 خاصك تسجل الدخول باش تشترك</p>
+            <p className="font-semibold mb-2">{t.signInRequired}</p>
             <Link href="/" className="inline-block bg-blue-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-blue-700">
-              تسجيل الدخول
+              {d.auth.signIn}
             </Link>
           </div>
         )}
 
         {success && (
           <div className="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-xl mb-6 text-center">
-            🎉 تم الاشتراك بنجاح! مرحبا بك في Premium
+            {t.success}
           </div>
         )}
 
@@ -160,11 +151,11 @@ export default function Pricing() {
         <div className="grid md:grid-cols-2 gap-6">
           {/* المجاني */}
           <div className="bg-white p-6 rounded-2xl shadow border border-gray-100">
-            <h2 className="text-2xl font-bold text-gray-900 mb-2">مجاني</h2>
+            <h2 className="text-2xl font-bold text-gray-900 mb-2">{t.free}</h2>
             <div className="text-3xl font-bold text-gray-900 mb-1">
-              0 <span className="text-base font-normal text-gray-500">MAD / شهر</span>
+              0 <span className="text-base font-normal text-gray-500">{t.perMonth}</span>
             </div>
-            <p className="text-gray-500 text-sm mb-6">للأبد</p>
+            <p className="text-gray-500 text-sm mb-6">{t.forever}</p>
             <ul className="space-y-3 mb-8">
               {FREE_FEATURES.map((f, i) => (
                 <li key={i} className="flex items-center gap-2 text-gray-700">
@@ -177,20 +168,20 @@ export default function Pricing() {
               disabled
               className="w-full py-3 rounded-xl border-2 border-gray-200 text-gray-400 font-semibold"
             >
-              خطتك الحالية
+              {t.currentPlan}
             </button>
           </div>
 
           {/* البريميوم */}
           <div className="bg-white p-6 rounded-2xl shadow-lg border-2 border-blue-500 relative">
             <div className="absolute -top-3 right-6 bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
-              <Sparkles size={12} /> موصى به
+              <Sparkles size={12} /> {t.recommended}
             </div>
             <h2 className="text-2xl font-bold text-gray-900 mb-2">Premium</h2>
             <div className="text-3xl font-bold text-blue-600 mb-1">
-              29.90 <span className="text-base font-normal text-gray-500">MAD / شهر</span>
+              29.90 <span className="text-base font-normal text-gray-500">{t.perMonth}</span>
             </div>
-            <p className="text-gray-500 text-sm mb-6">إلغاء في أي وقت</p>
+            <p className="text-gray-500 text-sm mb-6">{t.cancelAnytime}</p>
             <ul className="space-y-3 mb-8">
               {PREMIUM_FEATURES.map((f, i) => (
                 <li key={i} className="flex items-center gap-2 text-gray-700">
@@ -204,16 +195,16 @@ export default function Pricing() {
                 disabled
                 className="w-full py-3 rounded-xl bg-green-500 text-white font-semibold flex items-center justify-center gap-2"
               >
-                <Check size={18} /> أنت Premium ✓
+                <Check size={18} /> {t.youArePremium}
               </button>
             ) : (
               <div className="space-y-3">
                 <div id="paypal-subscribe-button" className="w-full"></div>
                 {process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID ? (
-                  <p className="text-center text-xs text-gray-400">الدفع عبر PayPal</p>
+                  <p className="text-center text-xs text-gray-400">{t.paypal}</p>
                 ) : (
                   <p className="text-center text-xs text-gray-400">
-                    PayPal غير مُعد بعد — أضف NEXT_PUBLIC_PAYPAL_CLIENT_ID
+                    {t.paypalMissing}
                   </p>
                 )}
               </div>
@@ -222,7 +213,7 @@ export default function Pricing() {
         </div>
 
         <p className="text-center text-gray-400 text-sm mt-8">
-          الدفع آمن و مشفر بواسطة <span className="font-semibold">PayPal</span>
+          {t.secureNote} <span className="font-semibold">PayPal</span>
         </p>
       </div>
     </div>
