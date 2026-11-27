@@ -251,8 +251,9 @@ const POSTS: Record<string, { title: string; cat: string; date: string; body: st
 }
 
 export function generateStaticParams() {
+  const extra = Object.keys(getDictionary('ar').blogPosts as Record<string, unknown>)
   return ['ar', 'en', 'fr'].flatMap((lang) =>
-    Object.keys(POSTS).map((slug) => ({ lang, slug }))
+    [...new Set([...Object.keys(POSTS), ...extra])].map((slug) => ({ lang, slug }))
   )
 }
 
@@ -270,14 +271,15 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 export default async function PostPage({ params }: { params: Promise<{ lang: string; slug: string }> }) {
   const { lang, slug } = await params
   const locale = hasLocale(lang) ? lang : 'ar'
-  const p = POSTS[slug]
-  if (!p) notFound()
   const t = getDictionary(locale)
   const local = (t.blogPosts as Record<string, { title: string; excerpt: string; category: string; read: string; date: string }>)[slug]
-  const title = local?.title ?? p.title
-  const category = local?.category ?? p.cat
+  const legacy = POSTS[slug]
+  if (!legacy && !local) notFound()
+  const bodies = (t.articleBodies as Record<string, string[]>)[slug] ?? legacy?.body ?? []
+  const sourceDate = legacy?.date ?? local?.date ?? ''
+  const title = local?.title ?? legacy?.title ?? t.meta.blogTitle
+  const category = local?.category ?? legacy?.cat ?? t.blog.heading
   const isArabic = locale === 'ar'
-  const bodies = isArabic ? p.body : ((t.articleBodies as Record<string, string[]>)[slug] ?? p.body)
 
   return (
     <div className="min-h-screen bg-gray-900 text-white">
@@ -288,9 +290,9 @@ export default async function PostPage({ params }: { params: Promise<{ lang: str
             '@context': 'https://schema.org',
             '@type': 'BlogPosting',
             headline: title,
-            description: local?.excerpt ?? p.body[0],
+            description: local?.excerpt ?? legacy?.body[0] ?? '',
             inLanguage: locale === 'ar' ? 'ar-MA' : locale === 'fr' ? 'fr' : 'en',
-            datePublished: p.date,
+            datePublished: sourceDate,
             author: { '@type': 'Organization', name: 'Molios Empire', url: 'https://www.moliosempire.com' },
             publisher: {
               '@type': 'Organization',
@@ -305,7 +307,7 @@ export default async function PostPage({ params }: { params: Promise<{ lang: str
       <article className="max-w-3xl mx-auto px-6 py-16">
         <div className="flex items-center gap-3 mb-4 text-xs">
           <span className="bg-blue-600/20 text-blue-300 px-3 py-1 rounded-full">{category}</span>
-          <span className="text-gray-500">{local?.read ?? `${p.date}`}</span>
+          <span className="text-gray-500">{local?.read ?? sourceDate}</span>
         </div>
         <h1 className="text-3xl md:text-5xl font-extrabold leading-tight mb-8">{title}</h1>
         <div lang={locale} dir={isArabic ? 'rtl' : 'ltr'} className="space-y-5 text-lg text-gray-300 leading-relaxed">

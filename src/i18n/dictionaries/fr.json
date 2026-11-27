@@ -580,6 +580,34 @@
       "category": "Revenus",
       "read": "6 min de lecture",
       "date": "2026-11-21"
+    },
+    "arabic-social-network-diaspora": {
+      "title": "Réseau social arabe : relier le Maroc à la diaspora",
+      "excerpt": "Comment une plateforme née au Maroc rassemble les arabophones de part et d'autre des frontières — en arabe, en anglais et en français.",
+      "category": "platform",
+      "read": "6 min de lecture",
+      "date": "2026-11-27"
+    },
+    "social-network-moroccan-entrepreneurs": {
+      "title": "Le meilleur réseau social pour les entrepreneurs marocains en 2026",
+      "excerpt": "Là où les fondateurs marocains rencontrent fournisseurs, partagent leurs tactiques et trouvent leurs premiers clients.",
+      "category": "marketing",
+      "read": "5 min de lecture",
+      "date": "2026-11-27"
+    },
+    "personal-brand-moroccan-creator-abroad": {
+      "title": "Construire sa marque personnelle quand on est créateur marocain à l'étranger",
+      "excerpt": "Des étapes concrètes pour transformer vos origines en avantage face à un public international.",
+      "category": "content",
+      "read": "6 min de lecture",
+      "date": "2026-11-27"
+    },
+    "arabic-community-building-global-brands": {
+      "title": "Construire une communauté arabophone : guide pour les marques internationales",
+      "excerpt": "La localisation dépasse la traduction. Comment gagner la confiance des communautés arabophones.",
+      "category": "marketing",
+      "read": "7 min de lecture",
+      "date": "2026-11-27"
     }
   },
   "articleBodies": {
@@ -741,6 +769,38 @@
       "**6. Parrainages** — collaborations avec des marques.",
       "**7. Premium** — Molos Empire propose Premium pour que vous puissiez gagner.",
       "Commencez par 1-2 et développez."
+    ],
+    "arabic-social-network-diaspora": [
+      "Le monde arabophone n'est pas un marché unique. C'est une diaspora qui s'étend de Casablanca à Paris, Londres et Dubaï — et la plupart des plateformes la traitent comme une option secondaire.",
+      "Molios Empire est née d'une idée simple : offrir aux arabophones, et surtout aux Marocains, un espace où leur langue et leur culture sont la norme, pas un filtre.",
+      "Une communauté internationale ne se contente pas d'une seule langue. C'est pourquoi chaque page fonctionne en arabe, en anglais et en français, avec une mise en page adaptée au sens d'écriture.",
+      "Groupes, messages instantanés, stories et hashtags sont les outils quotidiens qui transforment une audience en communauté. Les réunir au même endroit fait grandir la conversation.",
+      "Pour les marques, un seul profil touche un public local en darija et un public international en anglais ou en français — sans gérer trois réseaux distincts.",
+      "Commencez par la langue dans laquelle votre public pense. La confiance, l'engagement et la croissance suivront."
+    ],
+    "social-network-moroccan-entrepreneurs": [
+      "Chaque commerçant marocain connaît le problème : un bon produit, mais aucun endroit clair pour trouver des clients et apprendre des autres.",
+      "Les plateformes mondiales apportent du trafic, mais ratent le contexte local — moyens de paiement, réalités de livraison et langue réellement utilisée par les clients.",
+      "Molios Empire rassemble tout cela : groupes de commerçants, discussions sur les fournisseurs et publications sur ce qui s'est vraiment passé, pas sur la théorie.",
+      "Première étape concrète : choisissez un groupe et soyez régulier. Ceux qui donnent des conseils utiles trouvent des clients ensuite.",
+      "Deuxième : traitez votre profil comme une carte de visite claire — ce que vous vendez, si vous livrez dans tout le pays et quels moyens de paiement vous acceptez.",
+      "Troisième : connectez votre compte aux versions anglaise et française pour toucher la diaspora marocaine qui veut acheter au pays."
+    ],
+    "personal-brand-moroccan-creator-abroad": [
+      "Vivre à l'étranger avec des racines marocaines donne un avantage que peu de gens exploitent : vous comprenez deux cultures à la fois.",
+      "Premièrement, ne cachez pas vos origines. La darija, l'héritage amazigh et le contexte marocain rendent votre contenu unique parmi des millions de publications génériques.",
+      "Deuxièmement, écrivez dans la langue de votre public. Un post en anglais touche une audience mondiale ; un post en français atteint la diaspora en France, en Belgique et au Canada.",
+      "Troisièmement, racontez de vraies histoires — votre premier jour au travail, votre premier client, votre première erreur. Les gens suivent la sincérité, pas la perfection.",
+      "Quatrièmement, utilisez le même nom et la même photo partout, et reliez-les à votre profil Molios Empire pour être trouvé au même endroit.",
+      "Une marque personnelle ne se construit pas en un mois. Elle se construit avec une publication par jour, une réponse à chaque commentaire et de la patience."
+    ],
+    "arabic-community-building-global-brands": [
+      "Beaucoup de marques pensent que la traduction suffit pour toucher les publics arabophones. Elle déplace les mots, pas la confiance.",
+      "La première erreur est le ton : un post arabe écrit comme une publicité classique. Les gens veulent des conseils concrets et des réponses honnêtes, pas des slogans.",
+      "La deuxième est d'ignorer la réalité linguistique d'une même communauté. Un Marocain lit la darija, un lecteur basé en France utilise le français, et la diaspora souvent l'anglais.",
+      "La troisième est de publier sans relation. Rejoignez un groupe, participez à la discussion et répondez aux questions avant de mentionner un produit.",
+      "Écouter compte plus que parler. Observez ce que les gens demandent et partagent, puis construisez votre contenu autour de cela.",
+      "Au final, une communauté n'achète pas parce que vous avez traduit un site. Elle achète parce que vous étiez présent, honnête et utile au bon moment."
     ]
   },
   "ui": {

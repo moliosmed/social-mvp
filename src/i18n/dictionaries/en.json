@@ -580,6 +580,34 @@
       "category": "Making money",
       "read": "6 min read",
       "date": "2026-11-21"
+    },
+    "arabic-social-network-diaspora": {
+      "title": "Arabic Social Network: Connecting Morocco with the Diaspora",
+      "excerpt": "How a Moroccan-rooted platform brings Arabic speakers together across borders — in Arabic, English and French.",
+      "category": "platform",
+      "read": "6 min read",
+      "date": "2026-11-27"
+    },
+    "social-network-moroccan-entrepreneurs": {
+      "title": "The Best Social Network for Moroccan Entrepreneurs in 2026",
+      "excerpt": "Where Moroccan founders meet suppliers, swap tactics and find their first customers.",
+      "category": "marketing",
+      "read": "5 min read",
+      "date": "2026-11-27"
+    },
+    "personal-brand-moroccan-creator-abroad": {
+      "title": "Building a Personal Brand as a Moroccan Creator Abroad",
+      "excerpt": "Practical steps to turn your background into an advantage with a global audience.",
+      "category": "content",
+      "read": "6 min read",
+      "date": "2026-11-27"
+    },
+    "arabic-community-building-global-brands": {
+      "title": "Arabic Community Building: A Guide for Global Brands",
+      "excerpt": "Localisation is more than translation. How to earn trust in Arabic-speaking communities.",
+      "category": "marketing",
+      "read": "7 min read",
+      "date": "2026-11-27"
     }
   },
   "articleBodies": {
@@ -741,6 +769,38 @@
       "**6. Sponsorships** — collaborations with brands.",
       "**7. Premium** — Molos Empire has Premium so you can win.",
       "Start with 1-2 and expand."
+    ],
+    "arabic-social-network-diaspora": [
+      "The Arabic-speaking world is not a single market. It is a diaspora stretching from Casablanca to Paris, London and Dubai — and most social platforms treat it as an afterthought.",
+      "Molios Empire was built on a simple idea: give Arabic speakers, Moroccans in particular, a space where their language and culture are the default, not a filter.",
+      "A global community needs more than one language. That is why every page works in Arabic, English and French, with correct right-to-left and left-to-right layouts.",
+      "Groups, instant messages, stories and hashtags are the everyday tools that turn an audience into a community. Keep them in one place and the conversation compounds.",
+      "For brands, one profile can reach a local audience in Darija and an international audience in English or French — without running three separate networks.",
+      "Start with the language your audience thinks in. Trust, engagement and growth follow."
+    ],
+    "social-network-moroccan-entrepreneurs": [
+      "Every Moroccan merchant knows the problem: a good product, but no clear place to find customers and learn from other builders.",
+      "Global platforms bring traffic, but they miss the local context — payment methods, delivery realities and the language customers actually use.",
+      "Molios Empire brings those pieces together: merchant groups, supplier discussions and posts about what really happened, not theory.",
+      "First practical step: pick one group and show up consistently. People who give useful advice get customers later.",
+      "Second: treat your profile as a clear business card — what you sell, whether you deliver nationwide and which payment options you accept.",
+      "Third: link your account to the English and French versions so you can reach the Moroccan diaspora that wants to buy from home."
+    ],
+    "personal-brand-moroccan-creator-abroad": [
+      "Living abroad with Moroccan roots gives you an advantage most people overlook: you understand two cultures at once.",
+      "First, do not hide your background. Darija, Amazigh heritage and Moroccan context make your content stand out among millions of generic posts.",
+      "Second, write in the language of your audience. An English post reaches a global crowd; a French one reaches the diaspora in France, Belgium and Canada.",
+      "Third, tell real stories — your first day at work, your first client, your first mistake. People follow honesty, not perfection.",
+      "Fourth, use the same name and photo everywhere, and link them to your Molios Empire profile so people can find you in one place.",
+      "A personal brand is not built in a month. It is built with one post a day, a reply to every comment, and patience."
+    ],
+    "arabic-community-building-global-brands": [
+      "Many brands assume translation is enough to reach Arabic-speaking audiences. It moves the words, but it does not move trust.",
+      "The first mistake is tone: an Arabic post written like a classic advert. People want practical advice and honest replies, not slogans.",
+      "The second is ignoring the linguistic reality inside one community. A Moroccan reads Darija, a French-based reader uses French, and the diaspora often uses English.",
+      "The third is posting without a relationship. Join a group, take part in the discussion and answer questions before you mention a product.",
+      "Listening matters more than talking. Track what people ask and share, then build your content around exactly that.",
+      "In the end, a community does not buy from you because you translated a website. It buys because you showed up, were honest and were useful at the right moment."
     ]
   },
   "ui": {

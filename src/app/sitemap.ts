@@ -13,6 +13,8 @@ const posts = [
   'social-media-tips', 'moliosempire-features', 'dropshipping-guide',
   'content-marketing', 'grow-store', 'product-selection',
   'personal-brand', 'social-income',
+  'arabic-social-network-diaspora', 'social-network-moroccan-entrepreneurs',
+  'personal-brand-moroccan-creator-abroad', 'arabic-community-building-global-brands',
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {
