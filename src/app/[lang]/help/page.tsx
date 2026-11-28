@@ -13,10 +13,26 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 
 export default async function HelpPage({ params }: P) {
   const { lang } = await params
-  const t = getDictionary(hasLocale(lang) ? lang : 'ar')
+  const locale = hasLocale(lang) ? lang : 'ar'
+  const t = getDictionary(locale)
 
   return (
     <div className="min-h-screen bg-gray-900 text-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            inLanguage: locale,
+            mainEntity: t.help.faq.map((f) => ({
+              '@type': 'Question',
+              name: f.q,
+              acceptedAnswer: { '@type': 'Answer', text: f.a },
+            })),
+          }),
+        }}
+      />
       <header className="max-w-4xl mx-auto px-6 py-16 text-center">
         <div className="inline-block bg-blue-600/20 text-blue-300 text-sm px-4 py-1.5 rounded-full mb-6">
           {t.help.heading}

@@ -282,6 +282,9 @@ export default async function PostPage({ params }: { params: Promise<{ lang: str
   const title = local?.title ?? legacy?.title ?? t.meta.blogTitle
   const category = local?.category ?? legacy?.cat ?? t.blog.heading
   const isArabic = locale === 'ar'
+  const related = Object.entries(t.blogPosts as Record<string, { title: string }>)
+    .filter(([key]) => key !== slug)
+    .slice(0, 3)
 
   return (
     <div className="min-h-screen bg-gray-900 text-white">
@@ -306,6 +309,20 @@ export default async function PostPage({ params }: { params: Promise<{ lang: str
           }),
         }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Molios Empire', item: `https://www.moliosempire.com/${locale}` },
+              { '@type': 'ListItem', position: 2, name: t.nav.blog, item: `https://www.moliosempire.com/${locale}/blog` },
+              { '@type': 'ListItem', position: 3, name: title, item: `https://www.moliosempire.com/${locale}/blog/${slug}` },
+            ],
+          }),
+        }}
+      />
       <article className="max-w-3xl mx-auto px-6 py-16">
         <div className="flex items-center gap-3 mb-4 text-xs">
           <span className="bg-blue-600/20 text-blue-300 px-3 py-1 rounded-full">{category}</span>
@@ -326,6 +343,19 @@ export default async function PostPage({ params }: { params: Promise<{ lang: str
         <div className="mt-8 text-center">
           <Link href="/blog" className="text-blue-400 hover:text-blue-300">→ {t.nav.blog}</Link>
         </div>
+
+        {related.length > 0 && (
+          <section className="mt-16 border-t border-gray-700 pt-10">
+            <h2 className="text-2xl font-bold mb-6">{t.blog.title}</h2>
+            <div className="grid gap-4">
+              {related.map(([key, post]) => (
+                <Link key={key} href={`/blog/${key}`} className="rounded-xl border border-gray-700 bg-gray-800/40 p-5 hover:border-blue-500/50 transition">
+                  <span className="font-semibold text-blue-300">{post.title}</span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
       </article>
     </div>
   )
