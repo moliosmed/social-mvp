@@ -228,3 +228,4 @@ https://www.moliosempire.com/ar/blog/arabic-community-building-global-brands
 
 ### صور المشاركة (Open Graph)
 - `public/og-image-en.png` و `public/og-image-fr.png` ولاو كيتستعملو تلقائياً فـ `og:image` و `twitter:image` حسب لغة الصفحة. النسخة العربية باقية على `og-image.png`.
+- كل article من المقالات الأربعة عندو صورة OG مخصصة فـ `public/og/<slug>-en.png` و `<slug>-fr.png`، وكيتم إرسالها تلقائياً فـ `og:image` ديال صفحة المقال. مثال: `https://www.moliosempire.com/og/arabic-social-network-diaspora-en.png`.

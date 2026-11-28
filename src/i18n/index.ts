@@ -39,7 +39,7 @@ export function localizedPath(locale: Locale, path: string): string {
 const SITE = 'https://www.moliosempire.com'
 
 /** Locale-aware page metadata with canonical + hreflang alternates. */
-export function pageMeta(lang: string, title: string, description: string, path: string): Metadata {
+export function pageMeta(lang: string, title: string, description: string, path: string, image?: string): Metadata {
   const locale: Locale = hasLocale(lang) ? lang : 'ar'
   const languages: Record<string, string> = {
     ar: `${SITE}/ar${path}`,
@@ -58,6 +58,7 @@ export function pageMeta(lang: string, title: string, description: string, path:
       siteName: 'Molios Empire',
       locale: dictionaries[locale].meta.locale,
       type: 'website',
+      ...(image ? { images: [{ url: `${SITE}${image}`, width: 1200, height: 630, alt: title }] } : {}),
     },
   }
 }
