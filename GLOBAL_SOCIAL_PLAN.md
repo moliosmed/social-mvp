@@ -1,0 +1,213 @@
+# 🌍 خطة نشر عالمية — Molios Empire
+
+> 4 مقالات جديدة موجهة للجمهور الدولي. كل منصة عندها نسخة جاهزة (EN / FR / AR).
+> الروابط كاملة على `www.moliosempire.com` مع hreflang، يعني المشاركة كتفتح اللغة الصحيحة.
+
+الروابط:
+1. EN — https://www.moliosempire.com/en/blog/arabic-social-network-diaspora
+2. FR — https://www.moliosempire.com/fr/blog/arabic-social-network-diaspora
+3. EN — https://www.moliosempire.com/en/blog/social-network-moroccan-entrepreneurs
+4. FR — https://www.moliosempire.com/fr/blog/social-network-moroccan-entrepreneurs
+5. EN — https://www.moliosempire.com/en/blog/personal-brand-moroccan-creator-abroad
+6. FR — https://www.moliosempire.com/fr/blog/personal-brand-moroccan-creator-abroad
+7. EN — https://www.moliosempire.com/en/blog/arabic-community-building-global-brands
+8. FR — https://www.moliosempire.com/fr/blog/arabic-community-building-global-brands
+
+---
+
+## 1) المقال الأول — الشبكة العربية والشتات
+
+### Instagram / Facebook / TikTok — EN
+```
+The Arabic-speaking world isn't one market — it's a diaspora from Casablanca to Paris, London and Dubai.
+
+We built Molios Empire so Arabic, English and French speakers can share one space, with the right layout for each language.
+
+Read why language comes before growth 👇
+https://www.moliosempire.com/en/blog/arabic-social-network-diaspora
+
+#ArabicSocialNetwork #Morocco #Diaspora #MoliosEmpire #CommunityBuilding
+```
+
+### FR
+```
+Le monde arabophone n'est pas un marché unique : c'est une diaspora de Casablanca à Paris, Londres et Dubaï.
+
+Molios Empire rassemble les locuteurs en arabe, anglais et français dans un seul espace, avec une mise en page adaptée à chaque langue.
+
+Pourquoi la langue vient avant la croissance 👇
+https://www.moliosempire.com/fr/blog/arabic-social-network-diaspora
+
+#ReseauSocialArabe #Maroc #Diaspora #MoliosEmpire #Communaute
+```
+
+### AR (Darija)
+```
+العالم العربي ماشي سوق واحد، كاينشتات من الدار البيضاء لباريس ولندن ودبي.
+
+Molios Empire بنيناها باش العربية والإنجليزية والفرنسية كيتشاركو فبلاصة واحدة، بـ layout كيصلح لكل لغة.
+
+علاش اللغة كيجي قبل النمو 👇
+https://www.moliosempire.com/ar/blog/arabic-social-network-diaspora
+
+#شبكة_عربية #المغرب #الشتات #MoliosEmpire #مجتمع
+```
+
+### X / Threads — EN
+```
+Most social platforms treat Arabic speakers as an afterthought.
+
+We did the opposite: Arabic, English and French on equal footing, from Casablanca to the diaspora.
+
+https://www.moliosempire.com/en/blog/arabic-social-network-diaspora
+```
+
+### LinkedIn — EN
+```
+A global Arabic community cannot run on one language.
+
+Molios Empire is built for the Moroccan diaspora in Arabic, English and French — with correct RTL and LTR layouts, groups and instant messaging in one place.
+
+We wrote about what this means for brands and communities:
+https://www.moliosempire.com/en/blog/arabic-social-network-diaspora
+
+#CommunityBuilding #ArabicDigital #Morocco #Diaspora #Localization
+```
+
+---
+
+## 2) المقال الثاني — روّاد الأعمال المغاربة
+
+### Instagram / Facebook — EN
+```
+Good product, no customers? The missing piece is usually community, not ads.
+
+Moroccan merchants: supplier lists, real tactics and first customers — in one network.
+
+https://www.moliosempire.com/en/blog/social-network-moroccan-entrepreneurs
+
+#MoroccanEntrepreneurs #EcommerceMorocco #MoliosEmpire #BusinessGrowth
+```
+
+### FR
+```
+Bon produit, pas de clients ? Ce qui manque, c'est souvent la communauté, pas la pub.
+
+Commerçants marocains : fournisseurs, tactiques réelles et premiers clients au même endroit.
+
+https://www.moliosempire.com/fr/blog/social-network-moroccan-entrepreneurs
+
+#EntrepreneursMarocains #EcommerceMaroc #MoliosEmpire #Croissance
+```
+
+### AR
+```
+منتج مزيان و لا زبائن؟ المشكل غالباً فالمجتمع، ماشي فالإعلانات.
+
+التجار المغاربة: موردين، تكتيكات حقيقية، وأول زبون فشبكة واحدة.
+
+https://www.moliosempire.com/ar/blog/social-network-moroccan-entrepreneurs
+
+#التجارة_الإلكترونية #المغرب #ريادة_الأعمال #MoliosEmpire
+```
+
+### LinkedIn — EN
+```
+Global platforms bring traffic. Local communities bring context — payment methods, delivery realities and the language customers actually use.
+
+We wrote a practical guide for Moroccan founders in 2026:
+https://www.moliosempire.com/en/blog/social-network-moroccan-entrepreneurs
+
+#Entrepreneurship #Morocco #Ecommerce #Community
+```
+
+---
+
+## 3) المقال الثالث — العلامة الشخصية في الخارج
+
+### Instagram / TikTok — EN
+```
+Being Moroccan abroad is not a limitation. It's your content advantage.
+
+Darija, Amazigh heritage, two cultures — that's what makes a personal brand stand out.
+
+https://www.moliosempire.com/en/blog/personal-brand-moroccan-creator-abroad
+
+#PersonalBrand #MoroccanCreator #Diaspora #ContentCreator #MoliosEmpire
+```
+
+### FR
+```
+Être marocain à l'étranger n'est pas une limite : c'est votre avantage contenu.
+
+La darija, l'héritage amazigh et deux cultures font la différence.
+
+https://www.moliosempire.com/fr/blog/personal-brand-moroccan-creator-abroad
+
+#MarquePersonnelle #CreateurMarocain #Diaspora #MoliosEmpire
+```
+
+### X / Threads — EN
+```
+A personal brand isn't built in a month. One post a day. A reply to every comment. Patience.
+
+For Moroccan creators abroad:
+https://www.moliosempire.com/en/blog/personal-brand-moroccan-creator-abroad
+```
+
+---
+
+## 4) المقال الرابع — بناء مجتمع عربي للعلامات
+
+### LinkedIn — EN (الأهم لهاد المقال)
+```
+Translation moves words. It does not move trust.
+
+If your brand wants to reach Arabic-speaking communities: match the tone, respect the three-language reality (Darija / French / English), and show up before you sell.
+
+Full guide:
+https://www.moliosempire.com/en/blog/arabic-community-building-global-brands
+
+#Localization #CommunityBuilding #ArabicMarketing #BrandStrategy
+```
+
+### FR
+```
+Traduire déplace les mots, pas la confiance.
+
+Pour toucher les communautés arabophones : adaptez le ton, respectez la réalité trilingue (darija / français / anglais) et soyez présent avant de vendre.
+
+https://www.moliosempire.com/fr/blog/arabic-community-building-global-brands
+
+#Localisation #MarketingArabe #Marques #Communaute
+```
+
+### AR
+```
+الترجمة كتنقل الكلمات، وماشي الثقة.
+
+اللي باغي يوصل للمجتمعات العربية: خلّي النبرة مزيانة، احترم التعدد اللغوي (دارجة / فرنسية / إنجليزية)، وكون حاضر قبل ما تبيع.
+
+https://www.moliosempire.com/ar/blog/arabic-community-building-global-brands
+
+#تسويق_عربي #بناء_مجتمع #علامات_تجارية #MoliosEmpire
+```
+
+---
+
+## 📅 جدول مناسب (أسبوعان)
+
+| اليوم | المنصة | اللغة | المحتوى |
+|---|---|---|---|
+| الإثنين | LinkedIn | EN | المقال 4 (دليل العلامات) |
+| الإثنين | Instagram | FR | المقال 1 |
+| الثلاثاء | X / Threads | EN | المقال 3 (اقتباس قصير) |
+| الأربعاء | Facebook | AR | المقال 2 |
+| الخميس | Instagram | EN | المقال 2 |
+| الخميس | LinkedIn | FR | المقال 4 |
+| الجمعة | TikTok | AR/EN | فيديو 30 ثانية من المقال 3 |
+| السبت | Instagram | FR | المقال 3 |
+
+**أوقات مقترحة:** 09:00–11:00 بتوقيت المغرب لأيام الأسبوع، و18:00–20:00 للجمعة والسبت (شتات أوروبا كيكون فالعطلة).
+
+**قاعدة ذهبية:** كل منشور كيشير لرابط واحد من المقالات، وما كيتكررش نفس النص فكل المنصات.
