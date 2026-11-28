@@ -24,6 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const { lang } = await params
   if (!hasLocale(lang)) notFound()
   const t = getDictionary(lang)
+  const ogImage = lang === 'ar' ? `${BASE}/og-image.png` : `${BASE}/og-image-${lang}.png`
 
   return {
     metadataBase: new URL(BASE),
@@ -53,7 +54,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       description: t.meta.description,
       url: `${BASE}/${lang}`,
       siteName: t.meta.siteName,
-      images: [{ url: `${BASE}/og-image.png`, width: 1200, height: 630, alt: t.meta.siteName }],
+      images: [{ url: ogImage, width: 1200, height: 630, alt: t.meta.siteName }],
       locale: t.meta.locale,
       type: 'website',
     },
@@ -61,7 +62,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       card: 'summary_large_image',
       title: t.meta.title,
       description: t.meta.description,
-      images: [`${BASE}/og-image.png`],
+      images: [ogImage],
     },
     robots: { index: true, follow: true },
     manifest: '/site.webmanifest',

@@ -211,3 +211,20 @@ https://www.moliosempire.com/ar/blog/arabic-community-building-global-brands
 **أوقات مقترحة:** 09:00–11:00 بتوقيت المغرب لأيام الأسبوع، و18:00–20:00 للجمعة والسبت (شتات أوروبا كيكون فالعطلة).
 
 **قاعدة ذهبية:** كل منشور كيشير لرابط واحد من المقالات، وما كيتكررش نفس النص فكل المنصات.
+
+---
+
+## 🎨 الصور الجاهزة (1080×1080)
+
+فـ `public/social/global/` كاين 8 صور (EN/FR لكل مقال)، وكل وحدة كتستعمل كصورة منشور على Instagram وFacebook وLinkedIn:
+
+- `arabic-social-network-diaspora-en.png` / `-fr.png`
+- `social-network-moroccan-entrepreneurs-en.png` / `-fr.png`
+- `personal-brand-moroccan-creator-abroad-en.png` / `-fr.png`
+- `arabic-community-building-global-brands-en.png` / `-fr.png`
+
+الروابط المباشرة للصور (بعد النشر):
+`https://www.moliosempire.com/social/global/<filename>`
+
+### صور المشاركة (Open Graph)
+- `public/og-image-en.png` و `public/og-image-fr.png` ولاو كيتستعملو تلقائياً فـ `og:image` و `twitter:image` حسب لغة الصفحة. النسخة العربية باقية على `og-image.png`.
