@@ -125,6 +125,7 @@ export default async function RootLayout({ children, params }: Props) {
                 <li><Link href="/blog" className="hover:text-white">{t.nav.blog}</Link></li>
                 <li><Link href="/newsletter" className="hover:text-white">{t.nav.newsletter}</Link></li>
                 <li><Link href="/campaign" className="hover:text-white">{t.nav.freeCampaign}</Link></li>
+                <li><Link href="/challenge" className="hover:text-white">90 Yawm Challenge</Link></li>
               </ul>
             </div>
             <div>

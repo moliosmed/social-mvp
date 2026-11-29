@@ -4,7 +4,7 @@ const BASE = 'https://www.moliosempire.com'
 const locales = ['ar', 'en', 'fr'] as const
 const routes = [
   '', '/landing', '/pricing', '/about', '/help', '/privacy', '/terms',
-  '/newsletter', '/blog', '/campaign',
+  '/newsletter', '/blog', '/campaign', '/challenge',
 ]
 const posts = [
   'whatsapp-business-ma', 'instagram-reels-ma', 'email-marketing-ma',
