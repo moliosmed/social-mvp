@@ -265,7 +265,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const local = (t.blogPosts as Record<string, { title: string; excerpt: string; category: string; read: string; date: string }>)[slug]
   const title = local?.title ?? p?.title ?? t.meta.blogTitle
   const description = local?.excerpt ?? p?.body[0] ?? ''
-  const globalSlugs = ['arabic-social-network-diaspora', 'social-network-moroccan-entrepreneurs', 'personal-brand-moroccan-creator-abroad', 'arabic-community-building-global-brands']
+  const globalSlugs = ['arabic-social-network-diaspora', 'social-network-moroccan-entrepreneurs', 'personal-brand-moroccan-creator-abroad', 'arabic-community-building-global-brands', 'arabic-first-community-platform', 'marketing-to-moroccan-diaspora', 'localization-checklist-darija']
   const image = globalSlugs.includes(slug) && locale !== 'ar' ? `/og/${slug}-${locale}.png` : undefined
   return pageMeta(lang, `${title} | Molios Empire`, description, `/blog/${slug}`, image)
 }

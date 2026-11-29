@@ -229,3 +229,36 @@ https://www.moliosempire.com/ar/blog/arabic-community-building-global-brands
 ### صور المشاركة (Open Graph)
 - `public/og-image-en.png` و `public/og-image-fr.png` ولاو كيتستعملو تلقائياً فـ `og:image` و `twitter:image` حسب لغة الصفحة. النسخة العربية باقية على `og-image.png`.
 - كل article من المقالات الأربعة عندو صورة OG مخصصة فـ `public/og/<slug>-en.png` و `<slug>-fr.png`، وكيتم إرسالها تلقائياً فـ `og:image` ديال صفحة المقال. مثال: `https://www.moliosempire.com/og/arabic-social-network-diaspora-en.png`.
+
+---
+
+## 📣 دفعة ثانية — 3 مقالات إضافية (28 نونبر)
+
+روابط EN:
+- https://www.moliosempire.com/en/blog/arabic-first-community-platform
+- https://www.moliosempire.com/en/blog/marketing-to-moroccan-diaspora
+- https://www.moliosempire.com/en/blog/localization-checklist-darija
+
+روابط FR:
+- https://www.moliosempire.com/fr/blog/arabic-first-community-platform
+- https://www.moliosempire.com/fr/blog/marketing-to-moroccan-diaspora
+- https://www.moliosempire.com/fr/blog/localization-checklist-darija
+
+منشور LinkedIn جاهز (EN):
+```
+"Arabic" is not a translation setting. It's an architecture decision.
+
+We wrote the exact checklist we used to launch Molios Empire in Arabic, English and French — routes, hreflang, RTL/LTR, dictionary parity and human review.
+
+https://www.moliosempire.com/en/blog/localization-checklist-darija
+
+#Localization #ArabicUX #CommunityBuilding #MoliosEmpire
+```
+
+منشور X/Threads (EN):
+```
+Most platforms add Arabic as a menu option. We built Arabic-first, with English and French as equals.
+
+Here's what changed:
+https://www.moliosempire.com/en/blog/arabic-first-community-platform
+```

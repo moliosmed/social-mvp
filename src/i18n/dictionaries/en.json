@@ -608,6 +608,27 @@
       "category": "marketing",
       "read": "7 min read",
       "date": "2026-11-27"
+    },
+    "arabic-first-community-platform": {
+      "title": "Why an Arabic-First Community Platform Wins in 2026",
+      "excerpt": "Global networks translate Arabic as an afterthought. Here is why putting the language first changes everything.",
+      "category": "platform",
+      "read": "6 min read",
+      "date": "2026-11-28"
+    },
+    "marketing-to-moroccan-diaspora": {
+      "title": "How to Market to the Moroccan Diaspora Without Getting It Wrong",
+      "excerpt": "Three languages, one culture: a practical playbook for brands targeting Moroccans abroad.",
+      "category": "marketing",
+      "read": "7 min read",
+      "date": "2026-11-28"
+    },
+    "localization-checklist-darija": {
+      "title": "From Darija to Global: A Localisation Checklist",
+      "excerpt": "The exact steps we used to make a social platform work in Arabic, English and French.",
+      "category": "content",
+      "read": "8 min read",
+      "date": "2026-11-28"
     }
   },
   "articleBodies": {
@@ -801,6 +822,30 @@
       "The third is posting without a relationship. Join a group, take part in the discussion and answer questions before you mention a product.",
       "Listening matters more than talking. Track what people ask and share, then build your content around exactly that.",
       "In the end, a community does not buy from you because you translated a website. It buys because you showed up, were honest and were useful at the right moment."
+    ],
+    "arabic-first-community-platform": [
+      "Most social networks were designed around one language, then Arabic was added as a menu option. You can feel it in the settings — and in the culture of the platform.",
+      "The difference between an 'Arabic translation' and an 'Arabic-first platform' lives in the details: text direction, button order, and even what counts as natural content.",
+      "An Arabic speaker feels it on the first visit. If the page speaks Darija and carries the right context, they stay. If it feels translated, they leave.",
+      "In 2026, competition is no longer about features — everyone has them. It is about belonging.",
+      "Molios Empire did the opposite: Arabic and Darija first, with English and French as equals, not as an afterthought.",
+      "The result is a community that speaks in its own voice — and brands that reach an audience which trusts who is speaking."
+    ],
+    "marketing-to-moroccan-diaspora": [
+      "The Moroccan diaspora does not read in one language. People speak Darija at home, French at work and English online.",
+      "The first mistake is assuming 'Arabic' means a single version. Content that works in Casablanca does not automatically land with the community in Paris.",
+      "The second is ignoring timing. The European diaspora is online at different hours, and a message sent at 3pm can disappear unnoticed.",
+      "The third is selling too early. Trust is built by answering questions and giving useful advice before showing a product.",
+      "Start with a three-language landing page and let the visitor choose. There is no reason to force one language on them.",
+      "Then use a platform that keeps all three languages in one place — like Molios Empire — so your audience does not get lost between accounts."
+    ],
+    "localization-checklist-darija": [
+      "Localisation does not start with Google Translate. It starts with an architecture decision: does every language get its own route, or is there just a widget swapping words?",
+      "Step 1: clear `/ar`, `/en` and `/fr` routes, with hreflang and canonical tags, so Google knows which version to show in each country.",
+      "Step 2: correct `<html lang>` and `dir`. Arabic is RTL, the others are LTR — one mistake here shows up on every button.",
+      "Step 3: identical dictionary keys across languages. If a key is missing, the source text leaks into the translated page.",
+      "Step 4: internal links keep the locale. The language switcher changes the prefix but keeps you on the same page.",
+      "Step 5: long-form content needs human review. Machine translation gets you started, but Darija needs a person to sound natural."
     ]
   },
   "ui": {

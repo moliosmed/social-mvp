@@ -608,6 +608,27 @@
       "category": "marketing",
       "read": "7 min de lecture",
       "date": "2026-11-27"
+    },
+    "arabic-first-community-platform": {
+      "title": "Pourquoi une plateforme arabophone gagne en 2026",
+      "excerpt": "Les réseaux mondiaux traduisent l'arabe en dernier. Voici pourquoi mettre la langue d'abord change tout.",
+      "category": "platform",
+      "read": "6 min de lecture",
+      "date": "2026-11-28"
+    },
+    "marketing-to-moroccan-diaspora": {
+      "title": "Comment toucher la diaspora marocaine sans se tromper",
+      "excerpt": "Trois langues, une culture : un guide concret pour les marques qui ciblent les Marocains à l'étranger.",
+      "category": "marketing",
+      "read": "7 min de lecture",
+      "date": "2026-11-28"
+    },
+    "localization-checklist-darija": {
+      "title": "De la darija au mondial : checklist de localisation",
+      "excerpt": "Les étapes exactes utilisées pour faire fonctionner une plateforme sociale en arabe, anglais et français.",
+      "category": "content",
+      "read": "8 min de lecture",
+      "date": "2026-11-28"
     }
   },
   "articleBodies": {
@@ -801,6 +822,30 @@
       "La troisième est de publier sans relation. Rejoignez un groupe, participez à la discussion et répondez aux questions avant de mentionner un produit.",
       "Écouter compte plus que parler. Observez ce que les gens demandent et partagent, puis construisez votre contenu autour de cela.",
       "Au final, une communauté n'achète pas parce que vous avez traduit un site. Elle achète parce que vous étiez présent, honnête et utile au bon moment."
+    ],
+    "arabic-first-community-platform": [
+      "La plupart des réseaux sociaux ont été conçus autour d'une seule langue, puis l'arabe a été ajouté comme option de menu. Cela se sent dans les réglages — et dans la culture de la plateforme.",
+      "La différence entre une 'traduction arabe' et une 'plateforme arabophone' tient aux détails : sens d'écriture, ordre des boutons et même ce qui passe pour du contenu naturel.",
+      "Un locuteur arabe le ressent dès la première visite. Si la page parle la darija et porte le bon contexte, il reste. Si elle semble traduite, il part.",
+      "En 2026, la concurrence ne porte plus sur les fonctionnalités — tout le monde les a. Elle porte sur l'appartenance.",
+      "Molios Empire a fait l'inverse : l'arabe et la darija d'abord, avec l'anglais et le français comme égaux, pas comme un ajout.",
+      "Résultat : une communauté qui parle de sa voix — et des marques qui touchent un public qui fait confiance à celui qui parle."
+    ],
+    "marketing-to-moroccan-diaspora": [
+      "La diaspora marocaine ne lit pas dans une seule langue. On parle darija à la maison, français au travail et anglais en ligne.",
+      "La première erreur est de supposer que 'arabe' veut dire une seule version. Un contenu qui marche à Casablanca ne fonctionne pas forcément à Paris.",
+      "La deuxième est d'ignorer le fuseau horaire. La diaspora européenne est en ligne à d'autres heures ; un message envoyé à 15h peut passer inaperçu.",
+      "La troisième est de vendre trop tôt. La confiance se construit en répondant aux questions et en donnant des conseils avant de présenter un produit.",
+      "Commencez par une page d'accueil en trois langues et laissez le visiteur choisir. Rien ne justifie d'imposer une seule langue.",
+      "Utilisez ensuite une plateforme qui réunit les trois langues au même endroit — comme Molios Empire — pour ne pas perdre votre public entre plusieurs comptes."
+    ],
+    "localization-checklist-darija": [
+      "La localisation ne commence pas par Google Translate. Elle commence par un choix d'architecture : chaque langue a-t-elle sa propre route, ou existe-t-il juste un widget qui remplace les mots ?",
+      "Étape 1 : des routes claires `/ar`, `/en` et `/fr`, avec hreflang et canonical, pour que Google sache quelle version afficher dans chaque pays.",
+      "Étape 2 : un `<html lang>` et un `dir` corrects. L'arabe est RTL, les autres sont LTR — une seule erreur se voit sur chaque bouton.",
+      "Étape 3 : des clés de dictionnaire identiques dans toutes les langues. Si une clé manque, le texte source apparaît dans la page traduite.",
+      "Étape 4 : les liens internes conservent la langue. Le sélecteur change le préfixe mais reste sur la même page.",
+      "Étape 5 : les longs contenus nécessitent une relecture humaine. La traduction automatique aide, mais la darija a besoin d'une personne pour sonner naturelle."
     ]
   },
   "ui": {
