@@ -17,6 +17,14 @@ function preferredLocale(request: NextRequest): Locale {
 
 /** Next.js 16 file convention (formerly middleware.ts). */
 export function proxy(request: NextRequest) {
+  const host = (request.headers.get('host') ?? '').split(':')[0].toLowerCase()
+  if (host === 'app.moliosempire.com') {
+    const target = new URL('https://expense-tracker-murex-beta-21.vercel.app')
+    target.pathname = request.nextUrl.pathname
+    target.search = request.nextUrl.search
+    return NextResponse.redirect(target, 302)
+  }
+
   const { pathname } = request.nextUrl
   if ((locales as readonly string[]).includes(pathname.split('/')[1])) {
     return NextResponse.next()
