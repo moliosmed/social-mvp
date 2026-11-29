@@ -262,3 +262,82 @@ Most platforms add Arabic as a menu option. We built Arabic-first, with English 
 Here's what changed:
 https://www.moliosempire.com/en/blog/arabic-first-community-platform
 ```
+
+---
+
+## 🌍 صفحة تحدّي 90 يوم — جاهزة للنشر العالمي (EN / FR / AR)
+
+الصفحة تخصّ التحدّي اللي نتجو فالمذكّرة: 90 يوم، 3 مشاريع، 1 portfolio، 0 أعذار. كاينة بثلاث لغات مع hreflang، تتبّع التقدّم، شيك ليست، ومؤقّت الروتين اليومي.
+
+الروابط المباشرة:
+- AR — https://www.moliosempire.com/ar/challenge
+- EN — https://www.moliosempire.com/en/challenge
+- FR — https://www.moliosempire.com/fr/challenge
+
+### LinkedIn — EN (الأهم)
+```
+Most people don't fail because they lack talent. They fail because day 2 looks exactly like day 1 and nobody is keeping score.
+
+We turned the 90-day web development plan into a free tracker: 90 daily checkpoints, the 12-week roadmap, the 15/45/30/15/15 focus routine, and the exact resources we used.
+
+Arabic, English and French — same challenge, same progress.
+
+https://www.moliosempire.com/en/challenge
+
+#WebDevelopment #90DayChallenge #Morocco #Diaspora #LearningInPublic
+```
+
+### LinkedIn — FR
+```
+Le talent ne manque pas. Ce qui manque, c'est un système qui rend le jour 2 visible.
+
+On a transformé notre programme de 90 jours en suivi gratuit : 90 étapes cochables, la feuille de route sur 12 semaines, la routine 15/45/30/15/15 et les ressources exactes utilisées.
+
+Arabe, anglais et français — même défi, même progression.
+
+https://www.moliosempire.com/fr/challenge
+
+#Défi90Jours #DéveloppementWeb #Maroc #Diaspora #ApprendreEnPublic
+```
+
+### X / Threads — EN
+```
+90 days. 3 projects. 1 portfolio. 0 excuses.
+
+We built a free tracker for the whole plan — daily checkpoints, focus timer, resources. In Arabic, English and French.
+
+https://www.moliosempire.com/en/challenge
+```
+
+### Instagram / TikTok caption — EN
+```
+Day 1 → Day 90, one checkbox at a time.
+
+Free 90-day web dev tracker in 3 languages. Link in bio 👇
+https://www.moliosempire.com/en/challenge
+
+#90DayChallenge #CodeDaily #MoliosEmpire #Diaspora #WebDev
+```
+
+### AR (Darija)
+```
+90 يوم، 3 مشاريع، 1 portfolio، 0 أعذار.
+
+صاوبنا تتبّع مجاني للخطة كاملة: شيك ليست ديال كل يوم، مؤقّت الروتين، والمراجع اللي استعملناها. بثلاث لغات.
+
+https://www.moliosempire.com/ar/challenge
+
+#تحدي_90_يوم #تطوير_الويب #MoliosEmpire
+```
+
+---
+
+## ✅ فحص تقني للنشر العالمي (تم التحقق)
+
+- `sitemap.xml` فيه **105 رابط** = 3 لغات × (11 صفحة ثابتة + 24 مقال) — مطابق لمفاتيح `blogPosts` و`articleBodies` فالقواميس الثلاثة.
+- كل صفحة مقال عندها `hreflang` للغات الثلاث + `x-default` للعربية.
+- صور OG خاصة باللغة لكل مقال دولي: `og/<slug>-en.png` و `og/<slug>-fr.png`، وتم التأكد أن `og:image` وصورة `BlogPosting` كيشيروا ليها.
+- روابط "اقرأ أيضاً" كتعطي الأولوية للمقالات الدولية، وكلها تتبع اللغة الحالية (LocaleLink).
+- صفحة المساعدة كتبعت `FAQPage` JSON-LD، وصفحة المقال كتبعت `BlogPosting` + `BreadcrumbList`.
+- `robots.txt` كيسمح بالزحف للصفحات العامة وكيمنع المسارات الخاصة (`/messages`, `/profile`, `/groups`, `/admin`, `/api`).
+

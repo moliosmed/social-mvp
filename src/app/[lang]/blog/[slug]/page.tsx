@@ -250,6 +250,14 @@ const POSTS: Record<string, { title: string; cat: string; date: string; body: st
   },
 }
 
+/** Articles written for international search intent; they have locale-specific OG cards. */
+const GLOBAL_SLUGS = [
+  'arabic-social-network-diaspora', 'social-network-moroccan-entrepreneurs',
+  'personal-brand-moroccan-creator-abroad', 'arabic-community-building-global-brands',
+  'arabic-first-community-platform', 'marketing-to-moroccan-diaspora',
+  'localization-checklist-darija',
+] as const
+
 export function generateStaticParams() {
   const extra = Object.keys(getDictionary('ar').blogPosts as Record<string, unknown>)
   return ['ar', 'en', 'fr'].flatMap((lang) =>
@@ -265,8 +273,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const local = (t.blogPosts as Record<string, { title: string; excerpt: string; category: string; read: string; date: string }>)[slug]
   const title = local?.title ?? p?.title ?? t.meta.blogTitle
   const description = local?.excerpt ?? p?.body[0] ?? ''
-  const globalSlugs = ['arabic-social-network-diaspora', 'social-network-moroccan-entrepreneurs', 'personal-brand-moroccan-creator-abroad', 'arabic-community-building-global-brands', 'arabic-first-community-platform', 'marketing-to-moroccan-diaspora', 'localization-checklist-darija']
-  const image = globalSlugs.includes(slug) && locale !== 'ar' ? `/og/${slug}-${locale}.png` : undefined
+  const image = GLOBAL_SLUGS.includes(slug as (typeof GLOBAL_SLUGS)[number]) && locale !== 'ar'
+    ? `/og/${slug}-${locale}.png`
+    : undefined
   return pageMeta(lang, `${title} | Molios Empire`, description, `/blog/${slug}`, image)
 }
 
@@ -282,9 +291,14 @@ export default async function PostPage({ params }: { params: Promise<{ lang: str
   const title = local?.title ?? legacy?.title ?? t.meta.blogTitle
   const category = local?.category ?? legacy?.cat ?? t.blog.heading
   const isArabic = locale === 'ar'
-  const related = Object.entries(t.blogPosts as Record<string, { title: string }>)
+  // International articles first, so every post passes link equity to the
+  // pages that target global search intent. Locale-aware Link keeps hreflang.
+  const allPosts = Object.entries(t.blogPosts as Record<string, { title: string }>)
     .filter(([key]) => key !== slug)
-    .slice(0, 3)
+  const related = [
+    ...allPosts.filter(([key]) => (GLOBAL_SLUGS as readonly string[]).includes(key)),
+    ...allPosts.filter(([key]) => !(GLOBAL_SLUGS as readonly string[]).includes(key)),
+  ].slice(0, 3)
 
   return (
     <div className="min-h-screen bg-gray-900 text-white">
@@ -304,7 +318,9 @@ export default async function PostPage({ params }: { params: Promise<{ lang: str
               name: 'Molios Empire',
               logo: { '@type': 'ImageObject', url: 'https://www.moliosempire.com/android-chrome-192x192.png' },
             },
-            image: 'https://www.moliosempire.com/og-image.png',
+            image: (GLOBAL_SLUGS as readonly string[]).includes(slug) && locale !== 'ar'
+              ? `https://www.moliosempire.com/og/${slug}-${locale}.png`
+              : 'https://www.moliosempire.com/og-image.png',
             mainEntityOfPage: `https://www.moliosempire.com/${locale}/blog/${slug}`,
           }),
         }}
