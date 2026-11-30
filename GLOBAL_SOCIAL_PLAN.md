@@ -371,3 +371,149 @@ https://www.moliosempire.com/en/blog/learn-to-code-in-arabic
 Free tracker in 3 languages → https://www.moliosempire.com/en/challenge
 ```
 
+### 📣 حشد المحتوى (Campaign plan — LinkedIn + Instagram)
+
+### 1️⃣ تحدّي 90 يوم — `90-day-web-dev-challenge`
+
+**LinkedIn — English**
+```
+Most people don't finish 90 days. They quit in week 3 because no one is keeping score.
+
+Here's the full 12-week plan behind three real projects and one portfolio:
+
+https://www.moliosempire.com/en/blog/90-day-web-dev-challenge
+
+#90DayChallenge #WebDev #CodingJourney #MoliosEmpire #LearnInPublic
+```
+
+**LinkedIn — French**
+```
+Peu de monde termine 90 jours. On abandonne vers la semaine 3 parce que personne ne suit la progression.
+
+Voici la feuille de route complète sur 12 semaines pour construire 3 projets et 1 portfolio :
+
+https://www.moliosempire.com/fr/blog/90-day-web-dev-challenge
+
+#Défi90Jours #DéveloppementWeb #ApprendreA coder #MoliosEmpire #ApprendreEnPublic
+```
+
+**Instagram — English**
+```
+Day 12/90 ✅ — 3 projects. 1 portfolio. No excuses. 🔥
+Free 90-day web dev tracker in 3 languages 👇
+https://www.moliosempire.com/en/blog/90-day-web-dev-challenge
+
+#webdev #codingjourney #developer #learnoninstagram #moliosempire
+```
+
+**Instagram — French**
+```
+Jour 12/90 ✅ — 3 projets. 1 portfolio. Ni excuses.
+Suivi gratuit de 90 jours de dev web, en 3 langues 👇
+https://www.moliosempire.com/fr/blog/90-day-web-dev-challenge
+
+#développementweb #codage #développeur #apprenerininstagram #moliosempire
+```
+
+### 2️⃣ Portfolio qui jette un baiser l'embauche — `developer-portfolio-that-gets-hired`
+
+**LinkedIn — English**
+```
+A portfolio is not a gallery. It's proof you can finish things.
+
+3 rules that actually get recruiters to click:
+1. 3 projects, each with the problem, solution and what you learned.
+2. A link that opens in 2 seconds — live demo, GitHub repo, clear screenshot.
+3. Short case studies in EN + FR so you're readable beyond Morocco.
+
+https://www.moliosempire.com/en/blog/developer-portfolio-that-gets-hired
+
+#DevPortfolio #Hiring #WebDev #CareerAdvice #MoliosEmpire
+```
+
+**LinkedIn — French**
+```
+Un portfolio n'est pas une galerie. C'est la preuve que vous savez finir des choses.
+
+3 règles qui font vraiment cliquer les recruteurs :
+1. 3 projets avec le problème, la solution et ce que vous avez appris.
+2. Un lien qui s'ouvre en 2 secondes — démo live, repo GitHub, capture claire.
+3. Des études de cas en anglais ET français pour être lisible au-delà du Maroc.
+
+https://www.moliosempire.com/fr/blog/developer-portfolio-that-gets-hired
+
+#PortfolioDeDéveloppeur #Recrutement #DéveloppementWeb #ConseilsCarrière #MoliosEmpire
+```
+
+**Instagram — English**
+```
+Your portfolio should answer one question in under 8 seconds:
+"Can this person build and finish what we need?"
+
+Show 3 projects. Write them clearly. Translate the basics.
+
+https://www.moliosempire.com/en/blog/developer-portfolio-that-gets-hired
+```
+
+**Instagram — French**
+```
+Votre portfolio doit répondre à une question en moins de 8 secondes :
+"Ce genre de personne peut-il construire et finir ce dont on a besoin ?"
+
+Montrez 3 projets. Ecrivez-les clairement. Traduisez l'essentiel.
+
+https://www.moliosempire.com/fr/blog/developer-portfolio-that-gets-hired
+```
+
+### 3️⃣ تعلّم البرمجة بالعربية — `learn-to-code-in-arabic`
+
+**LinkedIn — English**
+```
+You don't need to abandon Arabic to become a developer.
+
+Start here: learn the idea in Arabic, look up the details in MDN/JavaScript.info in English.
+
+Full guide in 3 languages 👇
+https://www.moliosempire.com/en/blog/learn-to-code-in-arabic
+
+#LearnToCode #Arabic #WebDev #Diaspora #MoliosEmpire
+```
+
+**LinkedIn — French**
+```
+Vous n'avez pas à abandonner l'arabe pour devenir développeur.
+
+Commencez par l'idée en arabe, regardez les détails dans MDN/JavaScript.info en anglais.
+
+Guide complet en 3 langues 👇
+https://www.moliosempire.com/fr/blog/learn-to-code-in-arabic
+
+#LearnToCode #Arabe #DéveloppementWeb #Diaspora #MoliosEmpire
+```
+
+**Instagram — English**
+```
+Learning to code in Arabic? Yes, it's possible. 🤲
+
+1. Arabic first: the idea.
+2. English when you need the exact details.
+3. Build something small every day.
+
+https://www.moliosempire.com/en/blog/learn-to-code-in-arabic
+```
+
+**Instagram — French**
+```
+Apprendre à coder en arabe ? C'est possible. 🤲
+
+1. L'idée d'abord en arabe.
+2. Les détails précis quand c'est besoin par MDN/JavaScript.info en anglais.
+3. Construisez quelque chose de petit chaque jour.
+
+https://www.moliosempire.com/fr/blog/learn-to-code-in-arabic
+```
+
+### Verification steps
+- Channel blocked: Instagram and LinkedIn require logged-in accounts (no login in the vault). Report as `blocked: no Instagram/LinkedIn login` — do not retry.
+- GSC indexing: `https://www.moliosempire.com/sitemap.xml` is live (200, 114 URLs); requesting indexing in Search Console is blocked until a signed-in GSC account is available.
+
