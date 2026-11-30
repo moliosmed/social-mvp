@@ -341,3 +341,33 @@ https://www.moliosempire.com/ar/challenge
 - صفحة المساعدة كتبعت `FAQPage` JSON-LD، وصفحة المقال كتبعت `BlogPosting` + `BreadcrumbList`.
 - `robots.txt` كيسمح بالزحف للصفحات العامة وكيمنع المسارات الخاصة (`/messages`, `/profile`, `/groups`, `/admin`, `/api`).
 
+---
+
+## 📚 محتوى جديد: عنقود المحتوى حول تعلّم البرمجة (منشور فالإنتاج)
+
+3 مقالات دولية جديدة، كل واحدة بـ AR/EN/FR، صور OG خاصة باللغة، وروابط داخلية لصفحة التحدّي:
+
+| المقال | EN | FR |
+|---|---|---|
+| تحدّي 90 يوم | https://www.moliosempire.com/en/blog/90-day-web-dev-challenge | https://www.moliosempire.com/fr/blog/90-day-web-dev-challenge |
+| portfolio كيجيب الخدمة | https://www.moliosempire.com/en/blog/developer-portfolio-that-gets-hired | https://www.moliosempire.com/fr/blog/developer-portfolio-that-gets-hired |
+| تعلّم البرمجة بالعربية | https://www.moliosempire.com/en/blog/learn-to-code-in-arabic | https://www.moliosempire.com/fr/blog/learn-to-code-in-arabic |
+
+الـ sitemap ولا 114 رابط (3 × 38). المقالات كيربطو بصفحة التحدّي، والصفحة كتربط بالمقالات — نفس العنقود الداخلي فالثلاث لغات.
+
+### X thread جاهز (EN)
+```
+1/ Most portfolios get closed in 8 seconds. Not because the developer can't code — because they never explained what they built.
+
+Here's the 3-project framework we use 👇
+https://www.moliosempire.com/en/blog/developer-portfolio-that-gets-hired
+
+2/ And if you're starting from zero, this is the 90-day plan behind those 3 projects:
+https://www.moliosempire.com/en/blog/90-day-web-dev-challenge
+
+3/ You don't have to drop Arabic to learn to code. Our complete guide for Arabic speakers:
+https://www.moliosempire.com/en/blog/learn-to-code-in-arabic
+
+Free tracker in 3 languages → https://www.moliosempire.com/en/challenge
+```
+
