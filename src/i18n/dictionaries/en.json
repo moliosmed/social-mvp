@@ -629,6 +629,27 @@
       "category": "content",
       "read": "8 min read",
       "date": "2026-11-28"
+    },
+    "90-day-web-dev-challenge": {
+      "title": "The 90-Day Web Development Challenge: From Zero to Your First Job",
+      "excerpt": "A 12-week roadmap with a daily checklist, three projects and one portfolio.",
+      "category": "Learning",
+      "read": "7 min read",
+      "date": "2026-11-29"
+    },
+    "developer-portfolio-that-gets-hired": {
+      "title": "How to Build a Developer Portfolio That Actually Gets You Hired",
+      "excerpt": "Three projects, clear case studies and a link that opens in two seconds.",
+      "category": "Career",
+      "read": "6 min read",
+      "date": "2026-11-29"
+    },
+    "learn-to-code-in-arabic": {
+      "title": "Learning to Code in Arabic: A Global Guide for Arabic Speakers",
+      "excerpt": "You don’t have to abandon your language to become a developer.",
+      "category": "Learning",
+      "read": "6 min read",
+      "date": "2026-11-29"
     }
   },
   "articleBodies": {
@@ -846,6 +867,34 @@
       "Step 3: identical dictionary keys across languages. If a key is missing, the source text leaks into the translated page.",
       "Step 4: internal links keep the locale. The language switcher changes the prefix but keeps you on the same page.",
       "Step 5: long-form content needs human review. Machine translation gets you started, but Darija needs a person to sound natural."
+    ],
+    "90-day-web-dev-challenge": [
+      "Most people who want to learn web development never ship anything. They collect tutorials, restart in week three and quit before the first project works.",
+      "**The fix is a checklist, not another course.** Ninety days, one visible result per day, and three projects you can actually show.",
+      "**Weeks 1–4:** HTML, CSS, JavaScript, Git and responsive layout. Build three small sites by hand — a CV, a landing page and a phone store.",
+      "**Weeks 5–8:** React, then Node.js, an API and a database. Learn components, props and state by building, not by watching.",
+      "**Weeks 9–12:** a complete e-commerce store, a second project and a portfolio. This is where a learner becomes a developer.",
+      "**The daily routine is what makes it stick:** 15 minutes reading, 45 writing code, 30 breaking and fixing it, 15 asking questions, 15 writing down what you learned.",
+      "We built a free tracker with all 90 checkpoints, the routine timer and the exact resources: https://www.moliosempire.com/en/challenge",
+      "Start day one today. The only bad day is the one you skip."
+    ],
+    "developer-portfolio-that-gets-hired": [
+      "Most portfolios get closed after eight seconds. Not because the developer can’t code, but because they never explained what they built.",
+      "**Three projects are enough — if they are written well.** For each one: the problem, the solution, and what you learned. Plain language beats clever words.",
+      "**Make the link open in two seconds.** A live demo, a GitHub repo and a clear screenshot. Don’t make the visitor hunt for the point.",
+      "**Show the process, not just the result.** A code snippet, a hard technical decision, a mistake you learned from — that matters more than a glossy template.",
+      "**Translate the essentials.** Title, summary and project notes in EN and FR open doors to companies outside Morocco. You don’t need to translate the code.",
+      "**Connect it to the 90-day challenge.** Writing how you built the projects proves consistency and the ability to finish — the two traits hiring managers actually look for.",
+      "Start with a plain page today and improve it every week. Polish comes from repetition, not from waiting."
+    ],
+    "learn-to-code-in-arabic": [
+      "There’s a common myth: to become a developer you must think and read only in English. That’s wrong. Your first language gives you speed of understanding; English comes next.",
+      "**Start with what you already understand.** Elzero’s Arabic lessons explain HTML, CSS and JavaScript with examples that feel close to home. The idea first, the jargon later.",
+      "**Then keep an English reference beside you.** MDN and JavaScript.info explain the details Arabic lessons often skip. Use them as a dictionary, not as another course.",
+      "**Arabizi is a stage, not a destination.** Name your variables in English and explain the concept to yourself in Darija. That mix lets you understand and ship at the same time.",
+      "**Build something real.** A CV, a store page, a calculator — small projects teach more than fifty tutorials.",
+      "**Find a community in your language.** Moroccans abroad are quick to help someone reading in Darija. Community is what keeps you going on the hard days.",
+      "Start from our challenge page and pick the language you feel at home in: https://www.moliosempire.com/en/challenge"
     ]
   },
   "ui": {

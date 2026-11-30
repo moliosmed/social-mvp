@@ -256,6 +256,7 @@ const GLOBAL_SLUGS = [
   'personal-brand-moroccan-creator-abroad', 'arabic-community-building-global-brands',
   'arabic-first-community-platform', 'marketing-to-moroccan-diaspora',
   'localization-checklist-darija',
+  '90-day-web-dev-challenge', 'developer-portfolio-that-gets-hired', 'learn-to-code-in-arabic',
 ] as const
 
 export function generateStaticParams() {

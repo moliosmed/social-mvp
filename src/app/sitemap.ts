@@ -16,6 +16,7 @@ const posts = [
   'arabic-social-network-diaspora', 'social-network-moroccan-entrepreneurs',
   'personal-brand-moroccan-creator-abroad', 'arabic-community-building-global-brands',
   'arabic-first-community-platform', 'marketing-to-moroccan-diaspora', 'localization-checklist-darija',
+  '90-day-web-dev-challenge', 'developer-portfolio-that-gets-hired', 'learn-to-code-in-arabic',
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {

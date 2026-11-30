@@ -629,6 +629,27 @@
       "category": "content",
       "read": "8 min de lecture",
       "date": "2026-11-28"
+    },
+    "90-day-web-dev-challenge": {
+      "title": "Le défi 90 jours en développement web : de zéro à votre premier emploi",
+      "excerpt": "Une feuille de route sur 12 semaines, une case par jour, trois projets et un portfolio.",
+      "category": "Apprentissage",
+      "read": "7 min de lecture",
+      "date": "2026-11-29"
+    },
+    "developer-portfolio-that-gets-hired": {
+      "title": "Construire un portfolio de développeur qui vous fait vraiment embaucher",
+      "excerpt": "Trois projets, des études de cas claires et un lien qui s’ouvre en deux secondes.",
+      "category": "Carrière",
+      "read": "6 min de lecture",
+      "date": "2026-11-29"
+    },
+    "learn-to-code-in-arabic": {
+      "title": "Apprendre à coder en arabe : un guide global pour les arabophones",
+      "excerpt": "Vous n’avez pas à abandonner votre langue pour devenir développeur.",
+      "category": "Apprentissage",
+      "read": "6 min de lecture",
+      "date": "2026-11-29"
     }
   },
   "articleBodies": {
@@ -846,6 +867,34 @@
       "Étape 3 : des clés de dictionnaire identiques dans toutes les langues. Si une clé manque, le texte source apparaît dans la page traduite.",
       "Étape 4 : les liens internes conservent la langue. Le sélecteur change le préfixe mais reste sur la même page.",
       "Étape 5 : les longs contenus nécessitent une relecture humaine. La traduction automatique aide, mais la darija a besoin d'une personne pour sonner naturelle."
+    ],
+    "90-day-web-dev-challenge": [
+      "La plupart des gens qui veulent apprendre le développement web ne publient jamais rien. Ils accumulent les tutoriels, repartent de zéro en semaine 3 et abandonnent avant que leur premier projet fonctionne.",
+      "**La solution n’est pas un énième cours — c’est une liste de contrôle.** 90 jours, un résultat visible par jour et trois projets vraiment montrables.",
+      "**Semaines 1–4 :** HTML, CSS, JavaScript, Git et mise en page responsive. Construisez trois petits sites à la main : un CV, une page d’accueil et une boutique de téléphones.",
+      "**Semaines 5–8 :** React, puis Node.js, une API et une base de données. Apprenez les composants, props et state en construisant, pas en regardant.",
+      "**Semaines 9–12 :** une boutique e-commerce complète, un deuxième projet et un portfolio. C’est là qu’on passe de débutant à développeur.",
+      "**La routine quotidienne fait la différence :** 15 minutes de lecture, 45 de code, 30 pour casser et réparer, 15 pour poser des questions, 15 pour noter ce que vous avez appris.",
+      "Nous avons créé un suivi gratuit avec les 90 étapes, le minuteur et les ressources exactes : https://www.moliosempire.com/fr/challenge",
+      "Commencez le jour 1 aujourd’hui. Le seul mauvais jour est celui que vous sautez."
+    ],
+    "developer-portfolio-that-gets-hired": [
+      "La plupart des portfolios sont fermés après huit secondes. Non pas parce que le développeur ne sait pas coder, mais parce qu’il n’a jamais expliqué ce qu’il a construit.",
+      "**Trois projets suffisent — à condition d’être bien écrits.** Pour chacun : le problème, la solution et ce que vous avez appris. La simplicité vaut mieux que les mots recherchés.",
+      "**Le lien doit s’ouvrir en deux secondes.** Une démo en ligne, un dépôt GitHub et une capture claire. Ne forcez pas le visiteur à chercher.",
+      "**Montrez le processus, pas seulement le résultat.** Un extrait de code, un choix technique difficile, une erreur formatrice : cela compte plus qu’un template brillant.",
+      "**Traduisez l’essentiel.** Titre, résumé et notes de projet en anglais et en français ouvrent les portes des entreprises hors du Maroc. Inutile de traduire le code.",
+      "**Reliez-le au défi 90 jours.** Raconter comment vous avez construit les projets prouve la régularité et la capacité à finir — les deux qualités que les recruteurs cherchent vraiment.",
+      "Commencez par une page simple aujourd’hui et améliorez-la chaque semaine. La finition vient de la répétition, pas de l’attente."
+    ],
+    "learn-to-code-in-arabic": [
+      "Idée reçue : pour devenir développeur, il faudrait penser et lire uniquement en anglais. C’est faux. Votre langue maternelle accélère la compréhension ; l’anglais vient ensuite.",
+      "**Commencez par ce que vous comprenez déjà.** Les cours en arabe d’Elzero expliquent HTML, CSS et JavaScript avec des exemples proches de vous. L’idée d’abord, le jargon ensuite.",
+      "**Gardez ensuite une référence anglaise à côté.** MDN et JavaScript.info détaillent ce que les cours arabes passent souvent sous silence. Utilisez-les comme dictionnaire, pas comme un énième cours.",
+      "**L’Arabizi est une étape, pas une fin.** Nommez vos variables en anglais et expliquez-vous le concept en darija. Ce mélange permet de comprendre et de produire en même temps.",
+      "**Construisez quelque chose de réel.** Un CV, une page de boutique, une calculatrice : les petits projets apprennent plus que cinquante tutoriels.",
+      "**Trouvez une communauté dans votre langue.** Les Marocains à l’étranger aident volontiers quelqu’un qui lit en darija. La communauté est ce qui vous fait continuer les jours difficiles.",
+      "Commencez par notre page défi et choisissez la langue qui vous est familière : https://www.moliosempire.com/fr/challenge"
     ]
   },
   "ui": {
