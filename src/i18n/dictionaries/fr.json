@@ -650,6 +650,27 @@
       "category": "Apprentissage",
       "read": "6 min de lecture",
       "date": "2026-11-29"
+    },
+    "cross-border-freelance-morocco": {
+      "title": "Freelance transfrontalier depuis le Maroc : atteindre des clients internationaux",
+      "excerpt": "Guide pour les développeurs marocains : comment atteindre des clients en Europe et en Amérique et se faire payer.",
+      "category": "Freelance",
+      "read": "7 min de lecture",
+      "date": "2026-11-29"
+    },
+    "arabic-rtl-ux-design": {
+      "title": "Design UX RTL pour l'arabe : guide du développeur",
+      "excerpt": "Comment concevoir des interfaces qui fonctionnent pour l'arabe, avec des exemples pratiques de Molios Empire.",
+      "category": "Design",
+      "read": "6 min de lecture",
+      "date": "2026-11-29"
+    },
+    "diaspora-business-network": {
+      "title": "Réseau d'affaires de la diaspora marocaine : bâtir des relations internationales",
+      "excerpt": "Guide pour les Marocains à l'étranger : comment distribuer vos services et atteindre des clients en Europe et en Amérique.",
+      "category": "Réseautage",
+      "read": "6 min de lecture",
+      "date": "2026-11-29"
     }
   },
   "articleBodies": {
@@ -895,6 +916,33 @@
       "**Construisez quelque chose de réel.** Un CV, une page de boutique, une calculatrice : les petits projets apprennent plus que cinquante tutoriels.",
       "**Trouvez une communauté dans votre langue.** Les Marocains à l’étranger aident volontiers quelqu’un qui lit en darija. La communauté est ce qui vous fait continuer les jours difficiles.",
       "Commencez par notre page défi et choisissez la langue qui vous est familière : https://www.moliosempire.com/fr/challenge"
+    ],
+    "cross-border-freelance-morocco": [
+      "La plupart des développeurs marocains restent locaux. Clients locaux uniquement, dirham uniquement — et cela plafonne les revenus en dollars ou en euros.",
+      "**Le freelance transfrontalier ouvre le marché mondial.** Les clients à Londres, Paris ou Dubaï recherchent des talents marocains à coût compétitif avec haute qualité.",
+      "**Étape 1 : Construisez un portfolio solide.** Projets réels, GitHub propre, et présentez votre travail en anglais et français.",
+      "**Étape 2 : Choisissez la bonne plateforme.** Upwork, Malt, Fiverr, ou prospection directe via LinkedIn.",
+      "**Étape 3 : Soyez payé.** PayPal, Wise, Payoneer, ou virement bancaire international.",
+      "**Conseil d’or :** Commencez par un petit projet à prix compétitif, collectez des avis, puis augmentez les tarifs progressivement.",
+      "La plateforme Molios Empire vous connecte avec des commerçants et développeurs marocains à l’étranger — rejoignez gratuitement : https://www.moliosempire.com/fr/challenge"
+    ],
+    "arabic-rtl-ux-design": [
+      "La plupart des sites web arabes souffrent de problèmes RTL. Le texte bascule à gauche, les images restent en place, et l'expérience devient frustrante.",
+      "**Concevoir pour l'arabe est un instrument, plus qu'une simple traduction.** La direction de droite à gauche (RTL) nécessite d'ajuster chaque élément.",
+      "**Étape 1 : Direction du texte.** Utilisez `dir=\"rtl\"` en HTML et `text-align: right` en CSS.",
+      "**Étape 2 : Miroir visuel.** Icônes, flèches et menus basculent vers la droite.",
+      "**Étape 3 : Typographie.** Utilisez des polices arabes claires comme \"DM Sans\" avec support des caractères arabes.",
+      "**Exemple pratique :** La plateforme Molios Empire utilise le RTL pour l'arabe et le LTR pour l'anglais et le français sur la même page.",
+      "Commencez à appliquer le RTL dans votre prochain projet et voyez la différence d'expérience utilisateur : https://www.moliosempire.com/fr/challenge"
+    ],
+    "diaspora-business-network": [
+      "Les Marocains à l'étranger souffrent d'isolement professionnel. Ils ne savent pas où trouver des clients, ni comment faire confiance à de nouveaux partenaires.",
+      "**Le réseau d'affaires de la diaspora marocaine résout ce problème.** Commerçants, développeurs et créateurs de contenu de Casablanca, Paris, Londres et Dubaï.",
+      "**Étape 1 : Construisez votre présence numérique.** LinkedIn à jour, portfolio dans la langue que votre client comprend, photo professionnelle.",
+      "**Étape 2 : Rejoignez les communautés.** Groupes Facebook, salons Discord et événements locaux pour les Marocains à l'étranger.",
+      "**Étape 3 : Apportez de la valeur avant de vendre.** Contenu gratuit, conseils pratiques et aide réelle.",
+      "**La plateforme Molios Empire rassemble la communauté marocaine en un seul endroit.** Publications, groupes et messagerie instantanée entre les membres de la diaspora.",
+      "Rejoignez le réseau et commencez à bâtir vos relations internationales dès aujourd’hui : https://www.moliosempire.com/fr/challenge"
     ]
   },
   "ui": {

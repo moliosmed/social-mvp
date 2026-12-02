@@ -650,6 +650,27 @@
       "category": "Learning",
       "read": "6 min read",
       "date": "2026-11-29"
+    },
+    "cross-border-freelance-morocco": {
+      "title": "Cross-Border Freelancing from Morocco: Reach International Clients",
+      "excerpt": "A guide for Moroccan developers: how to reach clients in Europe and America and get paid.",
+      "category": "Freelancing",
+      "read": "7 min read",
+      "date": "2026-11-29"
+    },
+    "arabic-rtl-ux-design": {
+      "title": "Arabic RTL UX Design: A Developer's Guide",
+      "excerpt": "How to design interfaces that work for Arabic, with practical examples from Molios Empire.",
+      "category": "Design",
+      "read": "6 min read",
+      "date": "2026-11-29"
+    },
+    "diaspora-business-network": {
+      "title": "Moroccan Diaspora Business Network: Build International Relationships",
+      "excerpt": "A guide for Moroccans abroad: how to distribute your services and reach clients in Europe and America.",
+      "category": "Networking",
+      "read": "6 min read",
+      "date": "2026-11-29"
     }
   },
   "articleBodies": {
@@ -895,6 +916,33 @@
       "**Build something real.** A CV, a store page, a calculator — small projects teach more than fifty tutorials.",
       "**Find a community in your language.** Moroccans abroad are quick to help someone reading in Darija. Community is what keeps you going on the hard days.",
       "Start from our challenge page and pick the language you feel at home in: https://www.moliosempire.com/en/challenge"
+    ],
+    "cross-border-freelance-morocco": [
+      "Most Moroccan developers stay local. Local clients only, Moroccan dirham only — and that caps earnings in dollars or euros.",
+      "**Cross-border freelancing opens the global market.** Clients in London, Paris or Dubai look for Moroccan talent at competitive cost with high quality.",
+      "**Step 1: Build a strong portfolio.** Real projects, clean GitHub, and present your work in English and French.",
+      "**Step 2: Choose the right platform.** Upwork, Malt, Fiverr, or direct outreach via LinkedIn.",
+      "**Step 3: Get paid.** PayPal, Wise, Payoneer, or international bank transfer.",
+      "**Golden tip:** Start with a small project at a competitive price, collect reviews, then raise rates gradually.",
+      "The Molios Empire platform connects you with Moroccan merchants and developers abroad — join free: https://www.moliosempire.com/en/challenge"
+    ],
+    "arabic-rtl-ux-design": [
+      "Most Arabic websites suffer from RTL issues. Text flips left, images stay put, and the experience becomes frustrating.",
+      "**Designing for Arabic is an instrument, more than mere translation.** Right-to-left (RTL) direction requires adjusting every element.",
+      "**Step 1: Text direction.** Use `dir=\"rtl\"` in HTML and `text-align: right` in CSS.",
+      "**Step 2: Visual mirroring.** Icons, arrows, and menus flip to the right side.",
+      "**Step 3: Typography.** Use clear Arabic fonts like \"DM Sans\" with Arabic character support.",
+      "**Practical example:** The Molios Empire platform uses RTL for Arabic and LTR for English and French on the same page.",
+      "Start applying RTL in your next project and see the difference in user experience: https://www.moliosempire.com/en/challenge"
+    ],
+    "diaspora-business-network": [
+      "Moroccans abroad suffer from professional isolation. They don’t know where to find clients, or how to trust new partners.",
+      "**The Moroccan diaspora business network solves this.** Merchants, developers, and content creators from Casablanca, Paris, London and Dubai.",
+      "**Step 1: Build your digital presence.** Updated LinkedIn, portfolio in the language your client understands, professional photo.",
+      "**Step 2: Join communities.** Facebook groups, Discord rooms, and local events for Moroccans abroad.",
+      "**Step 3: Give value before you sell.** Free content, practical tips, and real help.",
+      "**The Molios Empire platform gathers the Moroccan community in one place.** Posts, groups, and instant messaging among diaspora members.",
+      "Join the network and start building your international relationships today: https://www.moliosempire.com/en/challenge"
     ]
   },
   "ui": {
