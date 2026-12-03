@@ -39,7 +39,11 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     },
     title: t.meta.homeTitle,
     description: t.meta.description,
-    keywords: ['social network', 'شبكة اجتماعية', 'réseau social', 'molios empire', 'منصة اجتماعية', 'مشاركة صور'],
+    keywords: [
+      'social network', 'شبكة اجتماعية', 'réseau social', 
+      'Molios Empire', 'Morocco', 'المغرب', 'Maroc',
+      'E-commerce', 'تجارة إلكترونية', 'مغاربة العالم', 'Moroccan diaspora'
+    ],
     authors: [{ name: 'Molios Empire' }],
     icons: {
       icon: [
