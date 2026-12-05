@@ -98,8 +98,8 @@ export default function RafiqPage() {
                 {m.text}
               </div>
               {m.data?.options?.map((opt) => (
-                <div key={opt.id} className="bg-white border rounded-xl p-3 shadow-sm text-sm mt-2">
-                  <h3 className="font-bold">{opt.title}</h3>
+                <div key={opt.id} className={`bg-white border rounded-xl p-3 shadow-sm text-sm mt-2 ${m.data?.recommendation?.option_id === opt.id ? 'border-indigo-500 bg-indigo-50' : 'border-slate-200'}`}>
+                  <h3 className="font-bold">{opt.title}{m.data?.recommendation?.option_id === opt.id ? ' ⭐' : ''}</h3>
                   <p className="text-slate-600">✓ {opt.pro}</p>
                   <p className="text-slate-600">✗ {opt.con}</p>
                   {opt.location && (

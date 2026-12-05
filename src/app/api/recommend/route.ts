@@ -35,7 +35,7 @@ export async function POST(request: Request) {
     const body = await request.json();
     const message = (body.message || '').toLowerCase();
     let data;
-    if (message.includes('قهوة') || message.includes('coffee')) {
+    if (message.includes('قهوة') || message.includes('coffee') || message.includes('qahwa') || message.includes('قهى') || message.includes('قهي')) {
       data = RESPONSES.coffee;
     } else if (message.includes('مطعم') || message.includes('food') || message.includes('eat')) {
       data = RESPONSES.food;

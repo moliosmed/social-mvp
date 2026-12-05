@@ -1,0 +1,71 @@
+npm notice run social-mvp@0.1.0 dev
+npm notice run next dev
+▲ Next.js 16.4.6 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.56.1:3000
+- Environments: .env.local
+✓ Ready in 726ms
+✓ Running next.config.ts took 225ms
+- Cache Components enabled
+- Partial Prefetching enabled
+
+[browser] Uncaught Error: ./src/app/[lang]/rafiq/page.tsx:65:6
+Error: 'const' declarations must be initialized
+  63 |       recognition.current.onend = () => setIsListening(false)
+  64 |     }
+> 65 |   }, [locale])
+     |      ^^^^^^^^
+  66 |
+  67 |   const toggleListening = () => {
+  68 |     if (!recognition.current) {
+
+Parsing ecmascript source code failed
+
+Import traces:
+  Client Component Browser:
+    ./src/app/[lang]/rafiq/page.tsx [Client Component Browser]
+    ./src/app/[lang]/rafiq/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/[lang]/rafiq/page.tsx [Client Component SSR]
+    ./src/app/[lang]/rafiq/page.tsx [Server Component]
+
+
+ POST /api/recommend 200 in 528ms (next.js: 324ms, application-code: 204ms)
+⨯ The directory at "C:\Users\FTRTTSPWBF\social-mvp\.next\dev" was deleted.
+
+Deleting this directory removes caches and will cause slower performance.
+
+Deleting this directory while Next.js is running can lead to undefined behavior. Restarting the server to recover...
+▲ Next.js 16.4.6 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.56.1:3000
+- Environments: .env.local
+✓ Ready in 822ms
+✓ Running next.config.ts took 123ms
+- Cache Components enabled
+- Partial Prefetching enabled
+
+[browser] Uncaught Error: ./src/app/[lang]/rafiq/page.tsx:65:6
+Error: 'const' declarations must be initialized
+  63 |       recognition.current.onend = () => setIsListening(false)
+  64 |     }
+> 65 |   }, [locale])
+     |      ^^^^^^^^
+  66 |
+  67 |   const toggleListening = () => {
+  68 |     if (!recognition.current) {
+
+Parsing ecmascript source code failed
+
+Import traces:
+  Client Component Browser:
+    ./src/app/[lang]/rafiq/page.tsx [Client Component Browser]
+    ./src/app/[lang]/rafiq/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/[lang]/rafiq/page.tsx [Client Component SSR]
+    ./src/app/[lang]/rafiq/page.tsx [Server Component]
+
+
+ POST /api/recommend 200 in 200ms (next.js: 149ms, application-code: 51ms)
