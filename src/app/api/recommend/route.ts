@@ -68,3 +68,10 @@ export async function POST(request: Request) {
     const jsonMatch = text.match(/\{[\s\S]*\}/);
     const jsonStr = jsonMatch ? jsonMatch[0] : '{}';
     const parsed = JSON.parse(jsonStr);
+
+    return NextResponse.json(parsed);
+  } catch (error) {
+    console.error('RECOMMEND_ERR:', error instanceof Error ? error.message : String(error));
+    return NextResponse.json({ error: 'Failed to process request', detail: error instanceof Error ? error.message : String(error) }, { status: 500 });
+  }
+}
