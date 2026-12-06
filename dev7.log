@@ -1,35 +1,19 @@
 npm notice run social-mvp@0.1.0 dev
 npm notice run next dev
+⚠ Port 3000 is in use by an unknown process, using available port 3001 instead.
 ▲ Next.js 16.4.6 (Turbopack)
-- Local:         http://localhost:3000
-- Network:       http://192.168.56.1:3000
+- Local:         http://localhost:3001
+- Network:       http://192.168.56.1:3001
 - Environments: .env.local
-✓ Ready in 4.8s
-✓ Running next.config.ts took 1471ms
-- Cache Components enabled
-- Partial Prefetching enabled
+✓ Ready in 4.3s
+✓ Running next.config.ts took 1412ms
+⨯ Another next dev server is already running.
 
-[browser] Uncaught Error: ./src/app/[lang]/rafiq/page.tsx:65:6
-Error: 'const' declarations must be initialized
-  63 |       recognition.current.onend = () => setIsListening(false)
-  64 |     }
-> 65 |   }, [locale])
-     |      ^^^^^^^^
-  66 |
-  67 |   const toggleListening = () => {
-  68 |     if (!recognition.current) {
+- Local:        http://localhost:3000
+- PID:          4324
+- Dir:          C:\Users\FTRTTSPWBF\social-mvp
+- Log:          .next\dev\logs\next-development.log
 
-Parsing ecmascript source code failed
-
-Import traces:
-  Client Component Browser:
-    ./src/app/[lang]/rafiq/page.tsx [Client Component Browser]
-    ./src/app/[lang]/rafiq/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./src/app/[lang]/rafiq/page.tsx [Client Component SSR]
-    ./src/app/[lang]/rafiq/page.tsx [Server Component]
-
-
- POST /api/recommend 200 in 565ms (next.js: 484ms, application-code: 81ms)
- POST /api/recommend 200 in 15ms (next.js: 2ms, application-code: 13ms)
+You can access the existing server at http://localhost:3000,
+or run taskkill /PID 4324 /F to stop it and start a new one.
+[?25h
