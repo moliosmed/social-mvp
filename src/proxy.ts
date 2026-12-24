@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server'
 
-const locales = ['ar', 'en', 'fr'] as const
+const locales = ['ar', 'en', 'fr', 'es'] as const
 type Locale = (typeof locales)[number]
 const DEFAULT: Locale = 'ar'
 

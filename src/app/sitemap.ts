@@ -1,10 +1,10 @@
 import type { MetadataRoute } from 'next'
 
 const BASE = 'https://www.moliosempire.com'
-const locales = ['ar', 'en', 'fr'] as const
+const locales = ['ar', 'en', 'fr', 'es'] as const
 const routes = [
   '', '/landing', '/pricing', '/about', '/help', '/privacy', '/terms',
-  '/newsletter', '/blog', '/campaign', '/challenge',
+  '/newsletter', '/blog', '/campaign', '/challenge', '/rafiq',
 ]
 const posts = [
   'whatsapp-business-ma', 'instagram-reels-ma', 'email-marketing-ma',

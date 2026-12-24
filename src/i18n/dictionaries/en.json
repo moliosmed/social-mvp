@@ -8,7 +8,22 @@
     "helpTitle": "🐴 Help Center | Molios Empire — FAQs and guides",
     "aboutTitle": "About Molios Empire | A Global Arabic Social Network from Morocco",
     "pricingTitle": "Pricing & plans | Molios Empire — Free and Premium",
-    "blogTitle": "Blog | Molios Empire — Marketing, E-commerce & Growth"
+    "blogTitle": "Blog | Molios Empire — Marketing, E-commerce & Growth",
+    "keywords": [
+      "social network",
+      "social media",
+      "social commerce",
+      "Molios Empire",
+      "Morocco",
+      "Moroccan diaspora",
+      "diaspora",
+      "e-commerce",
+      "E-commerce",
+      "groups",
+      "messages",
+      "posts",
+      "online platform"
+    ]
   },
   "nav": {
     "pages": "Pages",
@@ -455,7 +470,14 @@
     "youArePremium": "You are Premium ✓",
     "paypal": "Pay with PayPal",
     "paypalMissing": "PayPal not configured yet — add NEXT_PUBLIC_PAYPAL_CLIENT_ID",
-    "secureNote": "Secure, encrypted payment by"
+    "secureNote": "Secure, encrypted payment by",
+    "manualTitle": "Manual payment — Bank transfer or PayPal",
+    "manualIntro": "Card payments are coming soon. For now you can subscribe by bank transfer (29.90 MAD) or PayPal, send us the receipt and we will activate Premium within 24 hours.",
+    "manualStep1": "1. Transfer 29.90 MAD",
+    "manualStep2": "2. Send the receipt + your Molios Empire account email",
+    "manualStep3": "3. We activate Premium within 24 hours",
+    "manualButton": "Send activation request by email",
+    "manualNote": "Manual activation for now — card payments (PayZone) are coming back soon."
   },
   "article": {
     "notice": "The full version of this article is currently available in Arabic only.",

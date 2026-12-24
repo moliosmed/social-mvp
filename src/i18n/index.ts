@@ -2,11 +2,12 @@ import type { Metadata } from 'next'
 import ar from './dictionaries/ar.json'
 import en from './dictionaries/en.json'
 import fr from './dictionaries/fr.json'
+import es from './dictionaries/es.json'
 
-export const locales = ['ar', 'en', 'fr'] as const
+export const locales = ['ar', 'en', 'fr', 'es'] as const
 export type Locale = (typeof locales)[number]
 
-export const dictionaries = { ar, en, fr }
+export const dictionaries = { ar, en, fr, es }
 export type Dictionary = typeof ar
 
 export function hasLocale(value: string): value is Locale {
@@ -26,7 +27,7 @@ export function direction(locale: Locale): 'rtl' | 'ltr' {
 }
 
 export function localeLabels(locale: Locale): string {
-  return locale === 'ar' ? 'العربية' : locale === 'en' ? 'English' : 'Français'
+  return locale === 'ar' ? 'العربية' : locale === 'en' ? 'English' : locale === 'fr' ? 'Français' : 'Español'
 }
 
 export function localizedPath(locale: Locale, path: string): string {
@@ -45,6 +46,7 @@ export function pageMeta(lang: string, title: string, description: string, path:
     ar: `${SITE}/ar${path}`,
     en: `${SITE}/en${path}`,
     fr: `${SITE}/fr${path}`,
+    es: `${SITE}/es${path}`,
     'x-default': `${SITE}/ar${path}`,
   }
   return {

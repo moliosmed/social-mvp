@@ -212,6 +212,34 @@ export default function Pricing() {
           </div>
         </div>
 
+        {!isPremium && (
+          <div className="bg-white border border-amber-200 rounded-2xl p-6 mt-8 shadow-sm">
+            <h3 className="text-xl font-bold text-gray-900 mb-2">{t.manualTitle}</h3>
+            <p className="text-gray-600 mb-4">{t.manualIntro}</p>
+            <ol className="space-y-2 text-gray-700 mb-4 list-none">
+              <li>{t.manualStep1}</li>
+              <li>{t.manualStep2}</li>
+              <li>{t.manualStep3}</li>
+            </ol>
+            <div className="bg-gray-50 rounded-xl p-4 mb-4 text-sm text-gray-700 space-y-1" dir="ltr">
+              <p><span className="font-semibold">Account holder:</span> BENNAH MOHAMED</p>
+              <p><span className="font-semibold">RIB:</span> 230 010 3083661211000200 89</p>
+              <p><span className="font-semibold">IBAN:</span> MA64 2300 1030 8366 1211 0002 0089</p>
+              <p><span className="font-semibold">SWIFT:</span> CIHMMAMC</p>
+              <p><span className="font-semibold">PayPal.Me:</span> <a href="https://paypal.me/mohamedbennah1" target="_blank" rel="noreferrer" className="text-blue-600 underline">paypal.me/mohamedbennah1</a></p>
+              <p><span className="font-semibold">Amount:</span> 29.90 MAD</p>
+              <p><span className="font-semibold">Reference:</span> Premium + your account email</p>
+            </div>
+            <a
+              href={`mailto:mohamedbennah1@gmail.com?subject=${encodeURIComponent('Premium activation — ' + (user?.email || ''))}&body=${encodeURIComponent('I paid 29.90 MAD for Premium. My Molios Empire email: ' + (user?.email || ''))}`}
+              className="inline-block w-full text-center py-3 rounded-xl bg-amber-500 text-white font-semibold hover:bg-amber-600"
+            >
+              {t.manualButton}
+            </a>
+            <p className="text-center text-gray-400 text-xs mt-3">{t.manualNote}</p>
+          </div>
+        )}
+
         <p className="text-center text-gray-400 text-sm mt-8">
           {t.secureNote} <span className="font-semibold">PayPal</span>
         </p>

@@ -261,7 +261,7 @@ const GLOBAL_SLUGS = [
 
 export function generateStaticParams() {
   const extra = Object.keys(getDictionary('ar').blogPosts as Record<string, unknown>)
-  return ['ar', 'en', 'fr'].flatMap((lang) =>
+  return ['ar', 'en', 'fr', 'es'].flatMap((lang) =>
     [...new Set([...Object.keys(POSTS), ...extra])].map((slug) => ({ lang, slug }))
   )
 }

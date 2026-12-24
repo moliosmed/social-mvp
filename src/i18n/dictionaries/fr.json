@@ -8,7 +8,21 @@
     "helpTitle": "🐴 Centre d'aide | Molios Empire — FAQ et guides",
     "aboutTitle": "À propos de Molios Empire | Un réseau social arabe né au Maroc",
     "pricingTitle": "Tarifs et offres | Molios Empire — Gratuit et Premium",
-    "blogTitle": "Blog | Molios Empire — Marketing, e-commerce et croissance"
+    "blogTitle": "Blog | Molios Empire — Marketing, e-commerce et croissance",
+    "keywords": [
+      "réseau social",
+      "réseau social",
+      "Molios Empire",
+      "Morocco",
+      "Maroc",
+      "diaspora",
+      "e-commerce",
+      "commerce en ligne",
+      "groupes",
+      "messages",
+      "publications",
+      "plateforme sociale"
+    ]
   },
   "nav": {
     "pages": "Pages",
@@ -455,7 +469,14 @@
     "youArePremium": "Vous êtes Premium ✓",
     "paypal": "Payer avec PayPal",
     "paypalMissing": "PayPal non configuré — ajoutez NEXT_PUBLIC_PAYPAL_CLIENT_ID",
-    "secureNote": "Paiement sécurisé et chiffré par"
+    "secureNote": "Paiement sécurisé et chiffré par",
+    "manualTitle": "Paiement manuel — Virement bancaire ou PayPal",
+    "manualIntro": "Le paiement par carte arrive bientôt. Pour l'instant, abonnez-vous par virement (29,90 MAD) ou PayPal, envoyez le reçu et nous activons Premium sous 24 heures.",
+    "manualStep1": "1. Virez 29,90 MAD",
+    "manualStep2": "2. Envoyez le reçu + l'e-mail de votre compte Molios Empire",
+    "manualStep3": "3. Nous activons Premium sous 24 heures",
+    "manualButton": "Envoyer la demande par e-mail",
+    "manualNote": "Activation manuelle pour le moment — le paiement par carte (PayZone) revient bientôt."
   },
   "article": {
     "notice": "La version complète de cet article est actuellement disponible en arabe uniquement.",

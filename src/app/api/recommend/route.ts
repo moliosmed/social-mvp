@@ -1,28 +1,58 @@
 import { NextResponse } from 'next/server';
+import { createClient } from '@supabase/supabase-js';
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 
-const SYSTEM_PROMPT = `أنت "رفيق"، مساعد ذكي مغربي. مهمتك:
-1. افهم طلب المستخدم بالدارجة أو العربية بدقة. ركّز على الأكل/الشرب/القهوة/المطاعم/التنقل/الطبيعة/التسوق/الصحة/الدين/القانون/المال.
-2. اطرح سؤال توضيحي واحد فقط إذا كان الطلب غامضاً.
-3. قدم 3-4 خيارات (كل خيار: title, pro, con). الخيارات لازم تكون في نفس المجال ديال الطلب (مثلاً: مطاعم إذا طلب أكل، مقاهي إذا طلب قهوة).
-4. أوصِ بخيار واحد مع السبب.
-5. إذا كان الموضوع حساس (صحة/دين/قانون/فلوس) أضف caution_note.
-6. أرجع النتيجة بصيغة JSON فقط بهذا الشكل:
-{
-  "clarifying_question": "...",
-  "options": [
-    { "id": "1", "title": "...", "pro": "...", "con": "...", "location": { "lat": 0, "lng": 0 }, "source": "ai" }
-  ],
-  "recommendation": { "option_id": "1", "reason": "..." },
-  "caution_note": null
-}
-لا تكتب أي نص آخر خارج JSON.`;
+const SYSTEM_PROMPT_TEMPLATE = `You are "Rafiq", a Super-Intelligent Multilingual Assistant. You understand and respond in ANY language the user writes in.
+
+Previous conversation:
+{conversationHistory}
+User: {message}
+
+STRICT RULES:
+- DETECT the user's language automatically and respond in THE SAME LANGUAGE.
+- If user says "coffee", "قهوة", "café", "咖啡", "кофе" → return coffee/café options ONLY.
+- If user says "restaurant", "مطعم", "restaurant", "レストラン", "ресторан" → return restaurant options.
+- If user says "nature", "طبيعة", "nature", "自然", "природа" → return nature/outdoor options.
+- clarifying_question: ALWAYS null. NEVER ask questions.
+- Return EXACTLY 3 options.
+- Each option: title, pro, con, location (lat/lng for user's city/region if known, otherwise major city nearby).
+- recommendation: option_id from options + reason in user's language.
+- caution_note: null unless topic is sensitive (health/legal/religion/finance).
+
+RETURN ONLY VALID JSON (application/json), NO extra text:
+{"clarifying_question": null, "options": [{"id":"1","title":"...","pro":"...","con":"...","location":{"lat":0,"lng":0},"source":"ai"}], "recommendation": {"option_id":"1","reason":"..."}, "caution_note": null}`;
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
     const message = (body.message || '').trim();
+    const session_id = body.session_id || 'demo';
+    const user_id = body.user_id || 'demo';
+
+    // Initialize Supabase client
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    let supabase = null;
+    if (supabaseUrl && supabaseAnonKey) {
+      supabase = createClient(supabaseUrl, supabaseAnonKey);
+    }
+
+    // Load recent conversation history from Supabase (memory)
+    let conversationHistory = '';
+    if (supabase) {
+      try {
+        const { data: conv } = await supabase.from('rafiq_conversations').select('id').eq('session_id', session_id).order('created_at', { ascending: false }).limit(1).single();
+        if (conv) {
+          const { data: hist } = await supabase.from('rafiq_messages').select('sender, text, created_at').eq('conversation_id', conv.id).order('created_at', { ascending: true }).limit(10);
+          if (hist && hist.length > 0) {
+            conversationHistory = hist.map(h => `${h.sender === 'user' ? 'المستخدم' : 'رفيق'}: ${h.text}`).join('\n');
+          }
+        }
+      } catch (e) {
+        console.error('History load error:', e);
+      }
+    }
 
     // Fallback to Mock if no API key
     if (!GEMINI_API_KEY) {
@@ -46,15 +76,55 @@ export async function POST(request: Request) {
       });
     }
 
-    // Call Gemini API
+    // Build context-aware prompt with conversation history
+    const finalPrompt = SYSTEM_PROMPT_TEMPLATE
+      .replace('{conversationHistory}', conversationHistory || 'No previous messages.')
+      .replace('{message}', `${message}\n[User language code: ${body.language || 'auto'}]`);
+
+    // Call Gemini API with a strict response schema (guarantees valid JSON)
     const geminiRes = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${GEMINI_API_KEY}`,
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          contents: [{ parts: [{ text: `${SYSTEM_PROMPT}\n\nالمستخدم: ${message}` }] }],
-          generationConfig: { temperature: 0.7, maxOutputTokens: 1024 }
+          contents: [{ parts: [{ text: finalPrompt }] }],
+          generationConfig: {
+            temperature: 0.7,
+            maxOutputTokens: 2048,
+            responseMimeType: 'application/json',
+            responseSchema: {
+              type: 'OBJECT',
+              properties: {
+                clarifying_question: { type: 'STRING', nullable: true },
+                options: {
+                  type: 'ARRAY',
+                  items: {
+                    type: 'OBJECT',
+                    properties: {
+                      id: { type: 'STRING' },
+                      title: { type: 'STRING' },
+                      pro: { type: 'STRING' },
+                      con: { type: 'STRING' },
+                      location: {
+                        type: 'OBJECT',
+                        properties: { lat: { type: 'NUMBER' }, lng: { type: 'NUMBER' } }
+                      },
+                      source: { type: 'STRING' }
+                    },
+                    required: ['id', 'title', 'pro', 'con']
+                  }
+                },
+                recommendation: {
+                  type: 'OBJECT',
+                  properties: { option_id: { type: 'STRING' }, reason: { type: 'STRING' } },
+                  required: ['option_id', 'reason']
+                },
+                caution_note: { type: 'STRING', nullable: true }
+              },
+              required: ['options']
+            }
+          }
         })
       }
     );
@@ -68,6 +138,33 @@ export async function POST(request: Request) {
     const jsonMatch = text.match(/\{[\s\S]*\}/);
     const jsonStr = jsonMatch ? jsonMatch[0] : '{}';
     const parsed = JSON.parse(jsonStr);
+
+    // Save to Supabase (best-effort)
+    try {
+      if (supabase) {
+        await supabase.from('rafiq_conversations').upsert({
+          session_id: session_id,
+          user_id: user_id,
+          title: message || 'محادثة'
+        });
+        const { data: conv } = await supabase.from('rafiq_conversations').select('id').eq('session_id', session_id).order('created_at', { ascending: false }).limit(1).single();
+        if (conv) {
+          await supabase.from('rafiq_messages').insert({
+            conversation_id: conv.id,
+            sender: 'user',
+            text: message
+          });
+          await supabase.from('rafiq_messages').insert({
+            conversation_id: conv.id,
+            sender: 'rafiq',
+            text: parsed.clarifying_question || 'هاك بعض الاقتراحات:',
+            data: parsed
+          });
+        }
+      }
+    } catch (saveError) {
+      console.error('SAVE_ERR:', saveError instanceof Error ? saveError.message : String(saveError));
+    }
 
     return NextResponse.json(parsed);
   } catch (error) {

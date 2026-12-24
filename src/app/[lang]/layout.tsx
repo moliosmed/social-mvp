@@ -9,7 +9,7 @@ import { direction, getDictionary, hasLocale } from '@/i18n'
 import '@/app/globals.css'
 
 const BASE = 'https://www.moliosempire.com'
-const LOCALES = ['ar', 'en', 'fr'] as const
+const LOCALES = ['ar', 'en', 'fr', 'es'] as const
 
 type Props = { children: React.ReactNode; params: Promise<{ lang: string }> }
 
@@ -34,12 +34,13 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
         ar: `${BASE}/ar`,
         en: `${BASE}/en`,
         fr: `${BASE}/fr`,
+        es: `${BASE}/es`,
         'x-default': `${BASE}/ar`,
       },
     },
     title: t.meta.homeTitle,
     description: t.meta.description,
-    keywords: [
+    keywords: t.meta.keywords || [
       'social network', 'شبكة اجتماعية', 'réseau social', 
       'Molios Empire', 'Morocco', 'المغرب', 'Maroc',
       'E-commerce', 'تجارة إلكترونية', 'مغاربة العالم', 'Moroccan diaspora'
@@ -92,7 +93,7 @@ export default async function RootLayout({ children, params }: Props) {
               name: 'Molios Empire',
               alternateName: 'موليوس إمباير',
               url: `${BASE}/${lang}`,
-              inLanguage: ['ar', 'en', 'fr'],
+              inLanguage: ['ar', 'en', 'fr', 'es'],
               publisher: {
                 '@type': 'Organization',
                 name: 'Molios Empire',

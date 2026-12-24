@@ -8,7 +8,24 @@
     "helpTitle": "🐴 مركز المساعدة | Molios Empire — أسئلة شائعة و أدلة",
     "aboutTitle": "🐴 من نحن | Molios Empire — الشبكة الاجتماعية العربية المغربية",
     "pricingTitle": "الأسعار و الخطط | Molios Empire — مجاني و Premium",
-    "blogTitle": "🐴 المدونة | Molios Empire — التسويق و التجارة فالمغرب"
+    "blogTitle": "🐴 المدونة | Molios Empire — التسويق و التجارة فالمغرب",
+    "keywords": [
+      "social network",
+      "شبكة اجتماعية",
+      "réseau social",
+      "Molios Empire",
+      "Morocco",
+      "المغرب",
+      "Maroc",
+      "E-commerce",
+      "تجارة إلكترونية",
+      "مغاربة العالم",
+      "Moroccan diaspora",
+      "منصة اجتماعية",
+      "منشورات",
+      "تفاعلات",
+      "رسائل فورية"
+    ]
   },
   "nav": {
     "pages": "الصفحات",
@@ -455,7 +472,14 @@
     "youArePremium": "أنت Premium ✓",
     "paypal": "الدفع عبر PayPal",
     "paypalMissing": "PayPal غير مُعد بعد — أضف NEXT_PUBLIC_PAYPAL_CLIENT_ID",
-    "secureNote": "الدفع آمن و مشفر بواسطة"
+    "secureNote": "الدفع آمن و مشفر بواسطة",
+    "manualTitle": "الدفع اليدوي — تحويل بنكي أو PayPal",
+    "manualIntro": "الدفع الأوتوماتيكي بالكارت قريب يخدم. دابا تقدر تشترك بالتحويل البنكي (29.90 درهم) أو PayPal، وصيفط لينا الإيصال باش نفعّلو ليك Premium في أقل من 24 ساعة.",
+    "manualStep1": "1. حوّل 29.90 درهم",
+    "manualStep2": "2. صيفط الإيصال + الإيميل ديال حساب Molios Empire ديالك",
+    "manualStep3": "3. غادي نفعّلو ليك Premium في أقل من 24 ساعة",
+    "manualButton": "صيفط طلب التفعيل بالإيميل",
+    "manualNote": "التفعيل يدوي حالياً — الدفع بالكارت (PayZone) غادي يرجع قريباً."
   },
   "article": {
     "notice": "النسخة الكاملة ديال هاد المقال متوفرة حالياً بالعربية فقط.",
