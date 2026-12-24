@@ -1,7 +1,6 @@
 import { useState } from 'react';
-import { supabase } from '../utils/supabase';
+import { createClient } from '@/utils/supabase/client';
 
-// نوع البيانات ديال المستخدم
 interface UserProfile {
   id: string;
   username: string;
@@ -9,26 +8,23 @@ interface UserProfile {
   influencer_niche?: string;
 }
 
-// قائمة المجالات المتاحة
-const NICHES = ['موضة', 'طبخ', 'تقنية', 'رياضة', 'سياحة', 'أخرى'];
-
 export function InfluencerToggle({ user, onUpdate }: { user: UserProfile; onUpdate: () => void }) {
   const [isSaving, setIsSaving] = useState(false);
-  const [niche, setNiche] = useState(user.influencer_niche || 'موضة');
 
   const toggleInfluencer = async () => {
     setIsSaving(true);
     try {
+      const supabase = createClient();
       const { error } = await supabase
         .from('profiles')
         .update({ 
           is_influencer: !user.is_influencer,
-          influencer_niche: !user.is_influencer ? niche : null 
+          influencer_niche: !user.is_influencer ? user.influencer_niche || 'غير مصنف' : null 
         })
         .eq('id', user.id);
 
       if (error) throw error;
-      onUpdate(); // باش ن refresho الواجهة
+      onUpdate();
     } catch (err) {
       console.error(err);
       alert('خطأ فالتحديث، حاول مرة أخرى');
@@ -46,21 +42,26 @@ export function InfluencerToggle({ user, onUpdate }: { user: UserProfile; onUpda
         <button
           onClick={toggleInfluencer}
           disabled={isSaving}
-          className={`px-3 py-1 rounded text-sm ${
-            user.is_influencer ? 'bg-red-100 text-red-700' : 'bg-blue-100 text-blue-700'
+          className={`px-3 py-1 rounded text-sm transition-colors ${
+            user.is_influencer ? 'bg-red-100 text-red-700 hover:bg-red-200' : 'bg-blue-100 text-blue-700 hover:bg-blue-200'
           }`}
         >
-          {isSaving ? '...' : user.is_influencer ? 'إلغاء' : 'ترقية لمؤثر'}
+          {isSaving ? 'جاري...' : user.is_influencer ? 'ألغِ التأثير' : 'اجعل مؤثراً'}
         </button>
       </div>
       
       {user.is_influencer && (
         <select 
-          value={niche} 
-          onChange={(e) => setNiche(e.target.value)}
+          defaultValue={user.influencer_niche || 'موضة'} 
+          onChange={(e) => {/* يمكننا إضافة حالة هنا إذا أردنا */}}
           className="text-sm p-1 border rounded"
         >
-          {NICHES.map(n => <option key={n} value={n}>{n}</option>)}
+          <option value="موضة">موضة</option>
+          <option value="طبخ">طبخ</option>
+          <option value="تقنية">تقنية</option>
+          <option value="رياضة">رياضة</option>
+          <option value="سياحة">سياحة</option>
+          <option value="أخرى">أخرى</option>
         </select>
       )}
     </div>
